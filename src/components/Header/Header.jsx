@@ -5,9 +5,9 @@
  * Contains the app title, banner message, and control buttons
  */
 
-import { useState } from 'react';
 import { APP_VERSION, BANNER_MESSAGE, TRANSLATIONS } from '../../utils/constants';
 import RefreshIndicator from './RefreshIndicator';
+import SoundToggle from './SoundToggle';
 
 /**
  * Styles for the header component
@@ -161,6 +161,8 @@ const mobileStyles = `
  * @param {number} props.refreshCount - Counter for refresh cycles
  * @param {Function} props.onAboutClick - Handler for About button
  * @param {Function} props.onMenuClick - Handler for mobile menu
+ * @param {boolean} props.isMuted - Whether sound is muted
+ * @param {Function} props.onSoundToggle - Handler for sound toggle
  * @returns {JSX.Element} Header component
  */
 const Header = ({
@@ -170,7 +172,9 @@ const Header = ({
   isRefreshing,
   refreshCount,
   onAboutClick,
-  onMenuClick
+  onMenuClick,
+  isMuted = true,
+  onSoundToggle
 }) => {
   return (
     <>
@@ -191,6 +195,9 @@ const Header = ({
 
           {/* Control buttons */}
           <div style={styles.controls} className="header-controls">
+            {/* Sound toggle button */}
+            <SoundToggle isMuted={isMuted} onToggle={onSoundToggle} />
+
             {/* About button */}
             <button
               style={styles.button}

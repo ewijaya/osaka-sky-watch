@@ -12,9 +12,12 @@ import { API_CONFIG, TRAIL_CONFIG, TRANSLATIONS } from '../utils/constants';
 /**
  * Main hook for managing flight data state
  *
+ * @param {Object} options - Hook options
+ * @param {Function} options.onRefresh - Callback called on each data refresh
+ * @param {Function} options.onNewAircraft - Callback called when new aircraft detected, receives count
  * @returns {Object} Flight data state and control functions
  */
-export const useFlightData = () => {
+export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
   // Current flight data
   const [flights, setFlights] = useState([]);
 
@@ -38,6 +41,15 @@ export const useFlightData = () => {
 
   // Count of refresh cycles
   const [refreshCount, setRefreshCount] = useState(0);
+
+  // Track known aircraft for new detection
+  const knownAircraft = useRef(new Set());
+
+  // Refs for callbacks to avoid dependency issues
+  const onRefreshRef = useRef(onRefresh);
+  const onNewAircraftRef = useRef(onNewAircraft);
+  onRefreshRef.current = onRefresh;
+  onNewAircraftRef.current = onNewAircraft;
 
   /**
    * Updates trail history for all current flights
@@ -97,10 +109,28 @@ export const useFlightData = () => {
       // Update trail history before setting new flights
       updateTrailHistory(processed.flights);
 
+      // Detect new aircraft (before updating known set)
+      const hadPriorKnowledge = knownAircraft.current.size > 0;
+      const newAircraftCount = processed.flights.filter(
+        f => !knownAircraft.current.has(f.icao24)
+      ).length;
+
+      // Update known aircraft set
+      knownAircraft.current = new Set(processed.flights.map(f => f.icao24));
+
       setFlights(processed.flights);
       setLastUpdated(processed.time);
       setIsLoading(false);
       setRefreshCount(prev => prev + 1);
+
+      // Call callbacks via refs to avoid stale closures
+      if (onRefreshRef.current) {
+        onRefreshRef.current();
+      }
+      if (onNewAircraftRef.current && newAircraftCount > 0 && hadPriorKnowledge) {
+        // Only trigger when we have prior knowledge of aircraft (not initial load)
+        onNewAircraftRef.current(newAircraftCount);
+      }
 
     } catch (err) {
       console.error('Error fetching flight data:', err);

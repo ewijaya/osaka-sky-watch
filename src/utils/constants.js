@@ -43,6 +43,11 @@ export const API_CONFIG = {
   tokenExpiryBuffer: 60    // Refresh token 60 seconds before expiry
 };
 
+// Weather API configuration
+export const WEATHER_CONFIG = {
+  refreshInterval: 300000  // 5 minutes between weather updates
+};
+
 // Trail configuration for flight paths
 export const TRAIL_CONFIG = {
   maxPositions: 5,     // Number of positions to store per aircraft
@@ -84,11 +89,20 @@ export const TRANSLATIONS = {
   updateIn: 'Pembaruan dalam',
   seconds: 'detik',
   aircraft: 'pesawat',
-  flights: 'Penerbangan'
+  flights: 'Penerbangan',
+  // Weather translations
+  weatherTitle: 'CUACA KIX',
+  weatherLoading: 'Memuat cuaca...',
+  wind: 'Angin',
+  visibility: 'Jarak Pandang',
+  humidity: 'Kelembaban',
+  // Sound translations
+  soundMute: 'Matikan suara',
+  soundUnmute: 'Nyalakan suara'
 };
 
 // Banner message for Alex
 export const BANNER_MESSAGE = 'Hai Alex, ini baru awal. Mau coba bareng?';
 
 // App version
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';

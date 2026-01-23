@@ -12,7 +12,10 @@ import FlightMap from './components/Map/FlightMap';
 import AboutModal from './components/Modal/AboutModal';
 import LoadingSpinner from './components/common/LoadingSpinner';
 import ErrorMessage from './components/common/ErrorMessage';
+import WeatherPanel from './components/Weather/WeatherPanel';
 import { useFlightData } from './hooks/useFlightData';
+import { useWeatherData } from './hooks/useWeatherData';
+import { useSound } from './hooks/useSound';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import './styles/globals.css';
 
@@ -86,6 +89,17 @@ function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // ==========================================
+  // Sound Hook
+  // ==========================================
+
+  const {
+    isMuted,
+    toggleMute,
+    playSweep,
+    playMultiplePings
+  } = useSound();
+
+  // ==========================================
   // Flight Data Hook
   // ==========================================
 
@@ -98,7 +112,20 @@ function App() {
     refreshData,
     refreshCount,
     getTrailPositions
-  } = useFlightData();
+  } = useFlightData({
+    onRefresh: playSweep,
+    onNewAircraft: playMultiplePings
+  });
+
+  // ==========================================
+  // Weather Data Hook
+  // ==========================================
+
+  const {
+    weather,
+    isLoading: weatherLoading,
+    error: weatherError
+  } = useWeatherData();
 
   // ==========================================
   // Computed Values
@@ -165,6 +192,8 @@ function App() {
         refreshCount={refreshCount}
         onAboutClick={handleAboutOpen}
         onMenuClick={handleMobileMenuToggle}
+        isMuted={isMuted}
+        onSoundToggle={toggleMute}
       />
 
       {/* Main content area */}
@@ -206,6 +235,15 @@ function App() {
                 onRetry={refreshData}
               />
             </div>
+          )}
+
+          {/* Weather panel */}
+          {!isLoading && (
+            <WeatherPanel
+              weather={weather}
+              isLoading={weatherLoading}
+              error={weatherError}
+            />
           )}
         </div>
       </main>
