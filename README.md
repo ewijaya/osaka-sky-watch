@@ -2,6 +2,8 @@
 
 Real-time flight tracking for Kansai International Airport (KIX) with a classic radar-style visualization.
 
+**[Live Demo](https://osaka-sky-watch.vercel.app)**
+
 ## Features
 
 - **Live Aircraft Tracking**: Real-time positions of aircraft around KIX airport
