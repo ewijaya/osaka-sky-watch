@@ -1,0 +1,224 @@
+/**
+ * Sidebar.jsx
+ *
+ * Main sidebar container component
+ * Contains flight list and filter controls
+ * Responsive: side panel on desktop, bottom drawer on mobile
+ */
+
+import { useState } from 'react';
+import FlightList from './FlightList';
+import AirlineFilter from '../Filters/AirlineFilter';
+import { TRANSLATIONS } from '../../utils/constants';
+
+/**
+ * Styles for the sidebar component
+ */
+const styles = {
+  // Desktop sidebar (left panel)
+  sidebar: {
+    width: 'var(--sidebar-width)',
+    height: '100%',
+    backgroundColor: 'var(--bg-panel)',
+    borderRight: '1px solid var(--green-grid)',
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'hidden',
+    flexShrink: 0
+  },
+
+  // Header section with title and filter
+  header: {
+    padding: '12px 16px',
+    borderBottom: '1px solid var(--green-grid)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px'
+  },
+
+  title: {
+    fontSize: '0.875rem',
+    fontWeight: 'bold',
+    color: 'var(--green-primary)',
+    textTransform: 'uppercase',
+    letterSpacing: '2px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+
+  count: {
+    fontSize: '0.75rem',
+    color: 'var(--green-secondary)',
+    fontWeight: 'normal'
+  },
+
+  // Content area for flight list
+  content: {
+    flex: 1,
+    overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column'
+  },
+
+  // Mobile drawer styles
+  mobileDrawer: {
+    position: 'fixed',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 'var(--mobile-drawer-height)',
+    backgroundColor: 'var(--bg-panel)',
+    borderTop: '1px solid var(--green-grid)',
+    display: 'none',
+    flexDirection: 'column',
+    zIndex: 100,
+    transition: 'transform 300ms ease'
+  },
+
+  mobileHandle: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '8px',
+    cursor: 'pointer',
+    borderBottom: '1px solid var(--green-grid)'
+  },
+
+  handleBar: {
+    width: '40px',
+    height: '4px',
+    backgroundColor: 'var(--green-grid)',
+    borderRadius: '2px'
+  },
+
+  mobileCollapsed: {
+    transform: 'translateY(calc(100% - 40px))'
+  }
+};
+
+// CSS for responsive behavior
+const responsiveStyles = `
+  @media (max-width: 767px) {
+    .sidebar-desktop {
+      display: none !important;
+    }
+    .sidebar-mobile {
+      display: flex !important;
+    }
+  }
+  @media (min-width: 768px) {
+    .sidebar-desktop {
+      display: flex !important;
+    }
+    .sidebar-mobile {
+      display: none !important;
+    }
+  }
+`;
+
+/**
+ * Sidebar component
+ *
+ * @param {Object} props - Component props
+ * @param {Array} props.flights - Array of all flights
+ * @param {Array} props.filteredFlights - Array of filtered flights
+ * @param {string} props.selectedAirline - Currently selected airline filter
+ * @param {Function} props.onAirlineChange - Handler for airline filter change
+ * @param {string} props.selectedFlight - ICAO24 of selected flight
+ * @param {Function} props.onFlightSelect - Handler for flight selection
+ * @returns {JSX.Element} Sidebar component
+ */
+const Sidebar = ({
+  flights,
+  filteredFlights,
+  selectedAirline,
+  onAirlineChange,
+  selectedFlight,
+  onFlightSelect
+}) => {
+  // Mobile drawer expanded state
+  const [isMobileExpanded, setIsMobileExpanded] = useState(true);
+
+  // Toggle mobile drawer
+  const toggleMobileDrawer = () => {
+    setIsMobileExpanded(prev => !prev);
+  };
+
+  return (
+    <>
+      {/* Inject responsive styles */}
+      <style>{responsiveStyles}</style>
+
+      {/* Desktop sidebar */}
+      <aside style={styles.sidebar} className="sidebar-desktop">
+        {/* Header with title and filter */}
+        <div style={styles.header}>
+          <h2 style={styles.title}>
+            {TRANSLATIONS.flights}
+            <span style={styles.count}>
+              ({filteredFlights.length})
+            </span>
+          </h2>
+
+          {/* Airline filter */}
+          <AirlineFilter
+            flights={flights}
+            selectedAirline={selectedAirline}
+            onFilterChange={onAirlineChange}
+          />
+        </div>
+
+        {/* Flight list */}
+        <div style={styles.content}>
+          <FlightList
+            flights={filteredFlights}
+            selectedFlight={selectedFlight}
+            onFlightSelect={onFlightSelect}
+          />
+        </div>
+      </aside>
+
+      {/* Mobile bottom drawer */}
+      <div
+        style={{
+          ...styles.mobileDrawer,
+          ...(isMobileExpanded ? {} : styles.mobileCollapsed)
+        }}
+        className="sidebar-mobile"
+      >
+        {/* Handle for expand/collapse */}
+        <div style={styles.mobileHandle} onClick={toggleMobileDrawer}>
+          <div style={styles.handleBar} />
+        </div>
+
+        {/* Header */}
+        <div style={styles.header}>
+          <h2 style={styles.title}>
+            {TRANSLATIONS.flights}
+            <span style={styles.count}>
+              ({filteredFlights.length})
+            </span>
+          </h2>
+
+          <AirlineFilter
+            flights={flights}
+            selectedAirline={selectedAirline}
+            onFilterChange={onAirlineChange}
+          />
+        </div>
+
+        {/* Flight list */}
+        <div style={styles.content}>
+          <FlightList
+            flights={filteredFlights}
+            selectedFlight={selectedFlight}
+            onFlightSelect={onFlightSelect}
+          />
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Sidebar;

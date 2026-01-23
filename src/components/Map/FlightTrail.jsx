@@ -1,0 +1,56 @@
+/**
+ * FlightTrail.jsx
+ *
+ * Visual trail showing aircraft's recent path
+ * Draws a fading polyline behind each aircraft
+ */
+
+import { Polyline } from 'react-leaflet';
+import { TRAIL_CONFIG, RADAR_COLORS } from '../../utils/constants';
+
+/**
+ * Flight trail component
+ *
+ * @param {Object} props - Component props
+ * @param {Array} props.positions - Array of {lat, lng} positions
+ * @returns {JSX.Element|null} Polyline trail or null if not enough positions
+ */
+const FlightTrail = ({ positions }) => {
+  // Need at least 2 positions to draw a line
+  if (!positions || positions.length < 2) {
+    return null;
+  }
+
+  // Convert positions to Leaflet format [lat, lng]
+  const latLngs = positions.map(pos => [pos.lat, pos.lng]);
+
+  // Calculate opacity based on position in trail
+  // Older positions are more transparent
+  const getOpacity = (index, total) => {
+    const baseOpacity = TRAIL_CONFIG.fadeOpacity;
+    const maxOpacity = 0.8;
+    const progress = index / (total - 1);
+    return baseOpacity + (maxOpacity - baseOpacity) * progress;
+  };
+
+  return (
+    <>
+      {/* Draw trail as series of segments with fading opacity */}
+      {latLngs.slice(0, -1).map((pos, index) => (
+        <Polyline
+          key={index}
+          positions={[pos, latLngs[index + 1]]}
+          pathOptions={{
+            color: RADAR_COLORS.primary,
+            weight: 2,
+            opacity: getOpacity(index, latLngs.length),
+            lineCap: 'round',
+            lineJoin: 'round'
+          }}
+        />
+      ))}
+    </>
+  );
+};
+
+export default FlightTrail;

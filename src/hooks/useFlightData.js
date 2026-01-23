@@ -1,0 +1,169 @@
+/**
+ * useFlightData.js
+ *
+ * Custom React hook for fetching and managing flight data
+ * Handles API calls, error states, and trail history
+ */
+
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { fetchFlightData, processFlightData } from '../utils/api';
+import { API_CONFIG, TRAIL_CONFIG, TRANSLATIONS } from '../utils/constants';
+
+/**
+ * Main hook for managing flight data state
+ *
+ * @returns {Object} Flight data state and control functions
+ */
+export const useFlightData = () => {
+  // Current flight data
+  const [flights, setFlights] = useState([]);
+
+  // Timestamp of last successful update
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  // Loading state for initial load and refreshes
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Error state with message
+  const [error, setError] = useState(null);
+
+  // Whether auto-refresh is active
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Flight trail history (stores past positions for each aircraft)
+  const trailHistory = useRef({});
+
+  // Timer ref for cleanup
+  const refreshTimer = useRef(null);
+
+  // Count of refresh cycles
+  const [refreshCount, setRefreshCount] = useState(0);
+
+  /**
+   * Updates trail history for all current flights
+   * Stores last N positions for each aircraft (keyed by icao24)
+   */
+  const updateTrailHistory = useCallback((newFlights) => {
+    const history = trailHistory.current;
+
+    newFlights.forEach(flight => {
+      const { icao24, latitude, longitude } = flight;
+
+      // Skip if no valid position
+      if (latitude === null || longitude === null) return;
+
+      // Initialize array for new aircraft
+      if (!history[icao24]) {
+        history[icao24] = [];
+      }
+
+      // Add new position
+      history[icao24].push({
+        lat: latitude,
+        lng: longitude,
+        timestamp: Date.now()
+      });
+
+      // Trim to max positions
+      if (history[icao24].length > TRAIL_CONFIG.maxPositions) {
+        history[icao24] = history[icao24].slice(-TRAIL_CONFIG.maxPositions);
+      }
+    });
+
+    // Clean up old aircraft not in current data
+    const currentIcaos = new Set(newFlights.map(f => f.icao24));
+    Object.keys(history).forEach(icao => {
+      if (!currentIcaos.has(icao)) {
+        // Remove after 60 seconds of not being seen
+        const lastPos = history[icao][history[icao].length - 1];
+        if (lastPos && Date.now() - lastPos.timestamp > 60000) {
+          delete history[icao];
+        }
+      }
+    });
+  }, []);
+
+  /**
+   * Fetches flight data from the API
+   */
+  const fetchData = useCallback(async () => {
+    try {
+      setIsRefreshing(true);
+      setError(null);
+
+      const response = await fetchFlightData();
+      const processed = processFlightData(response);
+
+      // Update trail history before setting new flights
+      updateTrailHistory(processed.flights);
+
+      setFlights(processed.flights);
+      setLastUpdated(processed.time);
+      setIsLoading(false);
+      setRefreshCount(prev => prev + 1);
+
+    } catch (err) {
+      console.error('Error fetching flight data:', err);
+
+      // Set appropriate error message
+      if (err.message === 'RATE_LIMITED') {
+        setError(TRANSLATIONS.tooManyRequests);
+      } else if (!navigator.onLine) {
+        setError(TRANSLATIONS.connectionLost);
+      } else {
+        setError(TRANSLATIONS.radarOffline);
+      }
+
+      // Don't clear existing data on error - show last known state
+      setIsLoading(false);
+
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [updateTrailHistory]);
+
+  /**
+   * Gets trail positions for a specific aircraft
+   */
+  const getTrailPositions = useCallback((icao24) => {
+    return trailHistory.current[icao24] || [];
+  }, []);
+
+  /**
+   * Force refresh data (called by refresh button)
+   */
+  const refreshData = useCallback(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // Initial fetch and auto-refresh setup
+  useEffect(() => {
+    // Initial fetch
+    fetchData();
+
+    // Set up auto-refresh interval
+    refreshTimer.current = setInterval(() => {
+      fetchData();
+    }, API_CONFIG.refreshInterval);
+
+    // Cleanup on unmount
+    return () => {
+      if (refreshTimer.current) {
+        clearInterval(refreshTimer.current);
+      }
+    };
+  }, [fetchData]);
+
+  return {
+    flights,
+    lastUpdated,
+    isLoading,
+    isRefreshing,
+    error,
+    refreshData,
+    refreshCount,
+    getTrailPositions
+  };
+};
+
+export default useFlightData;

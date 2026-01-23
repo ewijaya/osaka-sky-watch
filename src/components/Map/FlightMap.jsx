@@ -1,0 +1,241 @@
+/**
+ * FlightMap.jsx
+ *
+ * Main map component displaying aircraft positions
+ * Uses Leaflet for map rendering with OpenStreetMap tiles
+ * Includes KIX airport marker and aircraft markers
+ */
+
+import { useEffect, useRef } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
+import L from 'leaflet';
+import AircraftMarker from './AircraftMarker';
+import FlightTrail from './FlightTrail';
+import { MAP_CONFIG, KIX_AIRPORT, RADAR_COLORS } from '../../utils/constants';
+import 'leaflet/dist/leaflet.css';
+
+/**
+ * Creates a custom icon for the KIX airport marker
+ */
+const createAirportIcon = () => {
+  const svg = `
+    <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="12" fill="none" stroke="${RADAR_COLORS.secondary}" stroke-width="2"/>
+      <circle cx="16" cy="16" r="6" fill="none" stroke="${RADAR_COLORS.secondary}" stroke-width="1"/>
+      <circle cx="16" cy="16" r="3" fill="${RADAR_COLORS.primary}"/>
+      <line x1="16" y1="4" x2="16" y2="28" stroke="${RADAR_COLORS.grid}" stroke-width="1"/>
+      <line x1="4" y1="16" x2="28" y2="16" stroke="${RADAR_COLORS.grid}" stroke-width="1"/>
+    </svg>
+  `;
+
+  return L.divIcon({
+    html: svg,
+    className: 'airport-icon',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -16]
+  });
+};
+
+/**
+ * Component to handle map view changes
+ * Zooms to selected flight when selection changes
+ */
+const MapController = ({ selectedFlight, flights }) => {
+  const map = useMap();
+  const prevSelectedRef = useRef(null);
+
+  useEffect(() => {
+    // Only fly to new selection, not on initial render
+    if (selectedFlight && selectedFlight !== prevSelectedRef.current) {
+      const flight = flights.find(f => f.icao24 === selectedFlight);
+      if (flight && flight.latitude && flight.longitude) {
+        map.flyTo([flight.latitude, flight.longitude], 12, {
+          duration: 0.5
+        });
+      }
+    }
+    prevSelectedRef.current = selectedFlight;
+  }, [selectedFlight, flights, map]);
+
+  return null;
+};
+
+/**
+ * Button to re-center map on KIX
+ */
+const CenterButton = () => {
+  const map = useMap();
+
+  const handleCenter = () => {
+    map.flyTo(MAP_CONFIG.center, MAP_CONFIG.defaultZoom, {
+      duration: 0.5
+    });
+  };
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        bottom: '80px',
+        right: '10px',
+        zIndex: 1000
+      }}
+    >
+      <button
+        onClick={handleCenter}
+        style={{
+          width: '34px',
+          height: '34px',
+          backgroundColor: 'var(--bg-panel)',
+          border: '1px solid var(--green-grid)',
+          borderRadius: '4px',
+          color: 'var(--green-primary)',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '16px'
+        }}
+        title="Re-center on KIX"
+        onMouseOver={(e) => {
+          e.target.style.borderColor = 'var(--green-primary)';
+          e.target.style.backgroundColor = 'var(--bg-hover)';
+        }}
+        onMouseOut={(e) => {
+          e.target.style.borderColor = 'var(--green-grid)';
+          e.target.style.backgroundColor = 'var(--bg-panel)';
+        }}
+      >
+        ⌖
+      </button>
+    </div>
+  );
+};
+
+/**
+ * Styles for the map container
+ */
+const styles = {
+  container: {
+    flex: 1,
+    position: 'relative',
+    overflow: 'hidden'
+  },
+
+  map: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'var(--bg-darkest)'
+  }
+};
+
+/**
+ * Flight map component
+ *
+ * @param {Object} props - Component props
+ * @param {Array} props.flights - Array of flight objects to display
+ * @param {string} props.selectedFlight - ICAO24 of selected flight
+ * @param {Function} props.onFlightSelect - Handler for flight selection
+ * @param {Function} props.getTrailPositions - Function to get trail for a flight
+ * @returns {JSX.Element} Map component
+ */
+const FlightMap = ({
+  flights,
+  selectedFlight,
+  onFlightSelect,
+  getTrailPositions
+}) => {
+  // Airport icon (created once)
+  const airportIcon = createAirportIcon();
+
+  return (
+    <div style={styles.container}>
+      <MapContainer
+        center={MAP_CONFIG.center}
+        zoom={MAP_CONFIG.defaultZoom}
+        minZoom={MAP_CONFIG.minZoom}
+        maxZoom={MAP_CONFIG.maxZoom}
+        style={styles.map}
+        zoomControl={true}
+      >
+        {/* Dark map tiles from CartoDB */}
+        <TileLayer
+          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
+        />
+
+        {/* Map controller for selected flight */}
+        <MapController
+          selectedFlight={selectedFlight}
+          flights={flights}
+        />
+
+        {/* Re-center button */}
+        <CenterButton />
+
+        {/* KIX Airport marker */}
+        <Marker
+          position={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
+          icon={airportIcon}
+        >
+          <Popup>
+            <div style={{ fontFamily: "'Courier New', monospace", textAlign: 'center' }}>
+              <div style={{ fontWeight: 'bold', color: 'var(--green-primary)' }}>
+                {KIX_AIRPORT.iata} / {KIX_AIRPORT.icao}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--green-secondary)' }}>
+                {KIX_AIRPORT.name}
+              </div>
+              <div style={{ fontSize: '0.625rem', color: 'var(--green-dim)', marginTop: '4px' }}>
+                {KIX_AIRPORT.latitude}°N, {KIX_AIRPORT.longitude}°E
+              </div>
+            </div>
+          </Popup>
+        </Marker>
+
+        {/* Airport range rings (optional visual) */}
+        <Circle
+          center={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
+          radius={20000} // 20km
+          pathOptions={{
+            color: RADAR_COLORS.grid,
+            weight: 1,
+            fillOpacity: 0,
+            dashArray: '5, 5'
+          }}
+        />
+        <Circle
+          center={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
+          radius={40000} // 40km
+          pathOptions={{
+            color: RADAR_COLORS.grid,
+            weight: 1,
+            fillOpacity: 0,
+            dashArray: '5, 5'
+          }}
+        />
+
+        {/* Flight trails */}
+        {flights.map(flight => (
+          <FlightTrail
+            key={`trail-${flight.icao24}`}
+            positions={getTrailPositions(flight.icao24)}
+          />
+        ))}
+
+        {/* Aircraft markers */}
+        {flights.map(flight => (
+          <AircraftMarker
+            key={flight.icao24}
+            flight={flight}
+            isSelected={selectedFlight === flight.icao24}
+            onClick={() => onFlightSelect(flight.icao24)}
+          />
+        ))}
+      </MapContainer>
+    </div>
+  );
+};
+
+export default FlightMap;
