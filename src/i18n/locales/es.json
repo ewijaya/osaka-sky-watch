@@ -52,6 +52,8 @@
     "description": "Seguimiento de vuelos en tiempo real para la región de Osaka",
     "airports": "Aeropuertos",
     "dataSource": "Fuente de datos",
+    "limitations": "Limitaciones",
+    "limitationsText": "Las llegadas/salidas se estiman según la altitud y la velocidad vertical. La API no proporciona datos de origen/destino, por lo que no podemos determinar qué aeropuerto específico está utilizando un vuelo.",
     "createdBy": "Creado por",
     "builtWith": "Construido con Claude AI",
     "easterEgg": {

@@ -52,6 +52,8 @@
     "description": "Pelacakan penerbangan real-time untuk wilayah Osaka",
     "airports": "Bandara",
     "dataSource": "Sumber Data",
+    "limitations": "Keterbatasan",
+    "limitationsText": "Kedatangan/Keberangkatan diperkirakan berdasarkan ketinggian dan laju vertikal. API tidak menyediakan data asal/tujuan, sehingga kami tidak dapat menentukan bandara mana yang digunakan penerbangan.",
     "createdBy": "Dibuat oleh",
     "builtWith": "Dibuat dengan bantuan Claude AI",
     "easterEgg": {

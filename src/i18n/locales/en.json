@@ -52,6 +52,8 @@
     "description": "Real-time flight tracking for the Osaka region",
     "airports": "Airports",
     "dataSource": "Data Source",
+    "limitations": "Limitations",
+    "limitationsText": "Arrivals/Departures are estimated based on altitude and vertical rate. The API does not provide origin/destination data, so we cannot determine which specific airport a flight is using.",
     "createdBy": "Created by",
     "builtWith": "Built with Claude AI",
     "easterEgg": {

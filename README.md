@@ -88,6 +88,21 @@ npm run build
 |--------|-------|-----------|
 | Airplanes.live | 1 req/sec | 1 req/20 sec (well under limit) |
 
+## Known Limitations
+
+1. **No Origin/Destination Info**: The Airplanes.live API provides real-time position data but does not include flight origin or destination. Determining which specific airport a flight is arriving at or departing from would require paid APIs (FlightAware, FlightRadar24).
+
+2. **Arrivals/Departures Classification**: The "Arrivals" and "Departures" tabs use a heuristic based on altitude and vertical rate:
+   - **Arriving**: Altitude < 3,000m AND descending
+   - **Departing**: Altitude < 3,000m AND climbing
+   - **Transiting**: Higher altitude (cruising over the region)
+
+   This means a flight descending near Kobe will show as "arriving" but we cannot determine if it's heading to UKB, KIX, or ITM.
+
+3. **Region-Wide Coverage**: The flight list shows all aircraft within a 50 NM radius of the Osaka region, not filtered by specific airport.
+
+4. **Weather Data**: Weather is fetched from Open-Meteo API which provides general forecasts. It may not reflect real-time METAR/TAF aviation weather reports.
+
 ## License
 
 MIT

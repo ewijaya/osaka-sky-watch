@@ -236,7 +236,17 @@ const AboutModal = ({ isOpen, onClose }) => {
           {/* Data source */}
           <div style={styles.infoSection}>
             <p style={styles.infoLabel}>{t('about.dataSource')}</p>
-            <p style={styles.infoValue}>OpenSky Network</p>
+            <p style={styles.infoValue}>Airplanes.live</p>
+          </div>
+
+          <div style={styles.divider} />
+
+          {/* Limitations */}
+          <div style={styles.infoSection}>
+            <p style={styles.infoLabel}>{t('about.limitations', 'Limitations')}</p>
+            <p style={{...styles.infoValue, fontSize: '0.75rem', lineHeight: '1.5', textAlign: 'left'}}>
+              {t('about.limitationsText', 'Arrivals/Departures are estimated based on altitude and vertical rate. The API does not provide origin/destination data, so we cannot determine which specific airport a flight is using.')}
+            </p>
           </div>
 
           <div style={styles.divider} />

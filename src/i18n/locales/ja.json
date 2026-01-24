@@ -52,6 +52,8 @@
     "description": "大阪地域のリアルタイムフライト追跡",
     "airports": "対象空港",
     "dataSource": "データソース",
+    "limitations": "制限事項",
+    "limitationsText": "到着/出発は高度と垂直速度に基づいて推定されています。APIは出発地/目的地のデータを提供しないため、フライトがどの空港を使用しているかは特定できません。",
     "createdBy": "作成者",
     "builtWith": "Claude AIで構築",
     "easterEgg": {
