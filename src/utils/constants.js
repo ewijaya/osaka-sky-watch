@@ -25,6 +25,15 @@ export const AIRPORTS = [
     longitude: 135.4385,
     elevation: 39, // feet
     timezone: 'Asia/Tokyo'
+  },
+  {
+    name: 'Kobe Airport',
+    iata: 'UKB',
+    icao: 'RJBE',
+    latitude: 34.6328,
+    longitude: 135.2239,
+    elevation: 22, // feet
+    timezone: 'Asia/Tokyo'
   }
 ];
 
