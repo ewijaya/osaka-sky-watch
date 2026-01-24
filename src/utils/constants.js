@@ -60,7 +60,7 @@ export const MAP_CONFIG = {
 
 // API configuration
 export const API_CONFIG = {
-  refreshInterval: 10000,  // 10 seconds between updates
+  refreshInterval: 20000,  // 20 seconds between updates
   staleDataThreshold: 60,  // Seconds before data is considered stale
   retryDelay: 30000,       // 30 seconds retry on error
   rateLimitDelay: 60000,   // 60 seconds retry on rate limit
