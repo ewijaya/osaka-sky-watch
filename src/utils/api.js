@@ -7,73 +7,26 @@
  * OpenSky API Documentation: https://openskynetwork.github.io/opensky-api/
  */
 
-import { KIX_BOUNDS, API_CONFIG } from './constants';
-
-// Token cache to avoid fetching new token on every request
-let tokenCache = {
-  accessToken: null,
-  expiresAt: 0
-};
+import { KIX_BOUNDS } from './constants';
 
 /**
- * Gets OAuth2 access token using client credentials flow
- * Token is cached and reused until it expires
+ * Gets Basic Auth header if credentials are available
+ * OpenSky Network uses HTTP Basic Auth for authenticated requests
  *
- * @returns {Promise<string|null>} Access token or null if credentials not set
+ * @returns {string|null} Basic Auth header value or null if no credentials
  */
-export const getAccessToken = async () => {
-  // Get credentials from environment variables
-  const clientId = import.meta.env.VITE_OPENSKY_CLIENT_ID;
-  const clientSecret = import.meta.env.VITE_OPENSKY_CLIENT_SECRET;
+export const getBasicAuthHeader = () => {
+  const username = import.meta.env.VITE_OPENSKY_USERNAME;
+  const password = import.meta.env.VITE_OPENSKY_PASSWORD;
 
-  // If no credentials, return null to use anonymous access
-  if (!clientId || !clientSecret) {
+  if (!username || !password) {
     console.log('No OpenSky credentials found, using anonymous access');
     return null;
   }
 
-  // Check if we have a valid cached token
-  const now = Date.now();
-  if (tokenCache.accessToken && now < tokenCache.expiresAt) {
-    return tokenCache.accessToken;
-  }
-
-  try {
-    // OpenSky OAuth2 token endpoint
-    const tokenUrl = 'https://opensky-network.org/auth/token';
-
-    const response = await fetch(tokenUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: new URLSearchParams({
-        grant_type: 'client_credentials',
-        client_id: clientId,
-        client_secret: clientSecret,
-      }),
-    });
-
-    if (!response.ok) {
-      console.warn('Failed to get access token, falling back to anonymous access');
-      return null;
-    }
-
-    const data = await response.json();
-
-    // Cache the token with expiry time
-    // Subtract buffer to refresh before actual expiry
-    const expiresIn = data.expires_in || 1800; // Default 30 minutes
-    tokenCache = {
-      accessToken: data.access_token,
-      expiresAt: now + (expiresIn - API_CONFIG.tokenExpiryBuffer) * 1000
-    };
-
-    return data.access_token;
-  } catch (error) {
-    console.error('Error fetching access token:', error);
-    return null;
-  }
+  // Create Base64 encoded credentials for Basic Auth
+  const credentials = btoa(`${username}:${password}`);
+  return `Basic ${credentials}`;
 };
 
 /**
@@ -84,8 +37,8 @@ export const getAccessToken = async () => {
  * @throws {Error} On network failure or API error
  */
 export const fetchFlightData = async () => {
-  // Get access token (or null for anonymous)
-  const accessToken = await getAccessToken();
+  // Get Basic Auth header (or null for anonymous)
+  const authHeader = getBasicAuthHeader();
 
   // Build URL with bounding box parameters
   const url = new URL('https://opensky-network.org/api/states/all');
@@ -96,8 +49,8 @@ export const fetchFlightData = async () => {
 
   // Build headers
   const headers = {};
-  if (accessToken) {
-    headers['Authorization'] = `Bearer ${accessToken}`;
+  if (authHeader) {
+    headers['Authorization'] = authHeader;
   }
 
   const response = await fetch(url.toString(), { headers });
@@ -111,8 +64,6 @@ export const fetchFlightData = async () => {
 
   // Handle authentication errors
   if (response.status === 401 || response.status === 403) {
-    // Clear cached token and try again with anonymous
-    tokenCache = { accessToken: null, expiresAt: 0 };
     console.warn('Authentication failed, falling back to anonymous access');
 
     // Retry without auth
