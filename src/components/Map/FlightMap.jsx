@@ -61,6 +61,15 @@ const MapController = ({ selectedFlight, flights }) => {
   return null;
 };
 
+// CSS for mobile positioning of center button
+const centerButtonStyles = `
+  @media (max-width: 767px) {
+    .center-button-container {
+      bottom: 320px !important;
+    }
+  }
+`;
+
 /**
  * Button to re-center map on KIX
  */
@@ -74,14 +83,17 @@ const CenterButton = () => {
   };
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        bottom: '80px',
-        right: '10px',
-        zIndex: 1000
-      }}
-    >
+    <>
+      <style>{centerButtonStyles}</style>
+      <div
+        className="center-button-container"
+        style={{
+          position: 'absolute',
+          bottom: '80px',
+          right: '10px',
+          zIndex: 1000
+        }}
+      >
       <button
         onClick={handleCenter}
         style={{
@@ -110,6 +122,7 @@ const CenterButton = () => {
         ⌖
       </button>
     </div>
+    </>
   );
 };
 
