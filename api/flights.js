@@ -71,47 +71,53 @@ export default async function handler(req, res) {
       'User-Agent': 'OsakaSkyWatch/1.0'
     };
 
-    // Try Basic Auth first (username/password)
-    const username = process.env.VITE_OPENSKY_USERNAME;
-    const password = process.env.VITE_OPENSKY_PASSWORD;
+    // Try OAuth2 first (recommended by OpenSky)
+    const clientId = process.env.OPENSKY_CLIENT_ID;
+    const clientSecret = process.env.OPENSKY_CLIENT_SECRET;
 
-    if (username && password) {
-      const credentials = Buffer.from(`${username}:${password}`).toString('base64');
-      headers['Authorization'] = `Basic ${credentials}`;
-      console.log('Using Basic Auth for user:', username);
-    } else {
-      // Try OAuth2 (client_id/client_secret)
-      const clientId = process.env.VITE_OPENSKY_CLIENT_ID;
-      const clientSecret = process.env.VITE_OPENSKY_CLIENT_SECRET;
+    if (clientId && clientSecret) {
+      try {
+        console.log('Attempting OAuth2 authentication...');
+        const tokenController = new AbortController();
+        const tokenTimeoutId = setTimeout(() => tokenController.abort(), 10000);
 
-      if (clientId && clientSecret) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const tokenResponse = await fetch('https://opensky-network.org/api/auth/token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': 'OsakaSkyWatch/1.0'
+          },
+          body: new URLSearchParams({
+            grant_type: 'client_credentials',
+            client_id: clientId,
+            client_secret: clientSecret,
+          }),
+          signal: tokenController.signal
+        });
+        clearTimeout(tokenTimeoutId);
 
-          const tokenResponse = await fetch('https://opensky-network.org/auth/token', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded',
-              'User-Agent': 'OsakaSkyWatch/1.0'
-            },
-            body: new URLSearchParams({
-              grant_type: 'client_credentials',
-              client_id: clientId,
-              client_secret: clientSecret,
-            }),
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
+        console.log('Token response status:', tokenResponse.status);
 
-          if (tokenResponse.ok) {
-            const tokenData = await tokenResponse.json();
-            headers['Authorization'] = `Bearer ${tokenData.access_token}`;
-            console.log('Using OAuth2 Bearer token');
-          }
-        } catch (tokenError) {
-          console.error('OAuth2 token fetch failed:', tokenError.message);
+        if (tokenResponse.ok) {
+          const tokenData = await tokenResponse.json();
+          headers['Authorization'] = `Bearer ${tokenData.access_token}`;
+          console.log('Using OAuth2 Bearer token');
+        } else {
+          const errorText = await tokenResponse.text();
+          console.error('OAuth2 token error:', tokenResponse.status, errorText);
         }
+      } catch (tokenError) {
+        console.error('OAuth2 token fetch failed:', tokenError.name, tokenError.message);
+      }
+    } else {
+      // Fallback to Basic Auth (username/password)
+      const username = process.env.VITE_OPENSKY_USERNAME;
+      const password = process.env.VITE_OPENSKY_PASSWORD;
+
+      if (username && password) {
+        const credentials = Buffer.from(`${username}:${password}`).toString('base64');
+        headers['Authorization'] = `Basic ${credentials}`;
+        console.log('Using Basic Auth for user:', username);
       }
     }
 
