@@ -70,6 +70,7 @@
     "current": "JA"
   },
   "banner": {
-    "message": "「野ざらしを心に風のしむ身かな」— 松尾芭蕉"
+    "quote": "野ざらしを心に風のしむ身かな",
+    "attribution": "松尾芭蕉"
   }
 }

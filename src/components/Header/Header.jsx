@@ -206,7 +206,15 @@ const Header = ({
 
         {/* Banner message for Alex */}
         <div style={styles.bannerContainer}>
-          <p style={styles.bannerText}>"{t('banner.message')}"</p>
+          <p style={styles.bannerText}>
+            "{t('banner.quote')}"
+            {t('banner.attribution') && (
+              <>
+                <br />
+                — {t('banner.attribution')}
+              </>
+            )}
+          </p>
         </div>
 
         {/* Bottom row: Stats and refresh indicator */}

@@ -70,6 +70,7 @@
     "current": "ID"
   },
   "banner": {
-    "message": "Hai Alex, ini baru awal. Mau coba bareng?"
+    "quote": "Hai Alex, ini baru awal. Mau coba bareng?",
+    "attribution": ""
   }
 }
