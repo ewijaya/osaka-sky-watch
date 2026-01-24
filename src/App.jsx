@@ -108,6 +108,7 @@ function App() {
     lastUpdated,
     isLoading,
     isRefreshing,
+    isSampleData,
     error,
     refreshData,
     refreshCount,
@@ -184,6 +185,7 @@ function App() {
         filteredCount={filteredFlights.length}
         lastUpdated={lastUpdated}
         isRefreshing={isRefreshing}
+        isSampleData={isSampleData}
         refreshCount={refreshCount}
         onAboutClick={handleAboutOpen}
         isMuted={isMuted}

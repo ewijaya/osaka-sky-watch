@@ -122,6 +122,22 @@ const styles = {
 
   statValue: {
     color: 'var(--green-primary)'
+  },
+
+  demoIndicator: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '4px',
+    padding: '2px 8px',
+    backgroundColor: 'rgba(255, 165, 0, 0.2)',
+    border: '1px solid orange',
+    borderRadius: '4px',
+    color: 'orange',
+    fontSize: '0.625rem',
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    letterSpacing: '1px',
+    marginLeft: '8px'
   }
 };
 
@@ -142,6 +158,7 @@ const mobileStyles = `
  * @param {number} props.filteredCount - Number of flights after filtering
  * @param {number} props.lastUpdated - Unix timestamp of last update
  * @param {boolean} props.isRefreshing - Whether data is currently being fetched
+ * @param {boolean} props.isSampleData - Whether showing sample data (API unavailable)
  * @param {number} props.refreshCount - Counter for refresh cycles
  * @param {Function} props.onAboutClick - Handler for About button
  * @param {boolean} props.isMuted - Whether sound is muted
@@ -153,6 +170,7 @@ const Header = ({
   filteredCount = 0,
   lastUpdated,
   isRefreshing,
+  isSampleData = false,
   refreshCount,
   onAboutClick,
   isMuted = true,
@@ -229,6 +247,11 @@ const Header = ({
                   : flightCount
                 }
               </span>
+              {isSampleData && (
+                <span style={styles.demoIndicator}>
+                  DEMO
+                </span>
+              )}
             </div>
           </div>
 

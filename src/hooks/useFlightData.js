@@ -21,6 +21,9 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
   // Current flight data
   const [flights, setFlights] = useState([]);
 
+  // Whether we're showing sample data (API unavailable)
+  const [isSampleData, setIsSampleData] = useState(false);
+
   // Timestamp of last successful update
   const [lastUpdated, setLastUpdated] = useState(null);
 
@@ -106,6 +109,9 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
       const response = await fetchFlightData();
       const processed = processFlightData(response);
 
+      // Check if this is sample data (API was unavailable)
+      setIsSampleData(!!response._sample);
+
       // Update trail history before setting new flights
       updateTrailHistory(processed.flights);
 
@@ -189,6 +195,7 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
     lastUpdated,
     isLoading,
     isRefreshing,
+    isSampleData,
     error,
     refreshData,
     refreshCount,

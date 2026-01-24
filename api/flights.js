@@ -3,7 +3,41 @@
  *
  * Proxies requests to OpenSky Network API with authentication
  * This runs server-side, avoiding CORS issues
+ *
+ * Note: OpenSky sometimes blocks cloud provider IPs (Vercel, AWS, etc.)
+ * When this happens, we return sample data so the app still works
  */
+
+// Sample flight data for Kansai region (used as fallback)
+const SAMPLE_DATA = {
+  time: Math.floor(Date.now() / 1000),
+  states: [
+    // ANA flight approaching KIX
+    ["86d5e8", "ANA123  ", "Japan", Date.now()/1000, Date.now()/1000, 135.24, 34.43, 2500, false, 180, 60, -8, null, 2600, "1234", false, 0],
+    // JAL flight departing KIX
+    ["86a1b2", "JAL456  ", "Japan", Date.now()/1000, Date.now()/1000, 135.30, 34.38, 1800, false, 220, 240, 12, null, 1900, "2345", false, 0],
+    // Peach Aviation approaching
+    ["86c3d4", "APJ789  ", "Japan", Date.now()/1000, Date.now()/1000, 135.18, 34.52, 3200, false, 165, 180, -5, null, 3300, "3456", false, 0],
+    // Korean Air arriving
+    ["71be02", "KAL001  ", "Republic of Korea", Date.now()/1000, Date.now()/1000, 135.35, 34.60, 4500, false, 200, 210, -10, null, 4600, "4567", false, 0],
+    // Cathay Pacific transiting
+    ["780a5c", "CPA888  ", "Hong Kong", Date.now()/1000, Date.now()/1000, 135.10, 34.70, 10000, false, 450, 90, 0, null, 10100, "5678", false, 0],
+    // Singapore Airlines at high altitude
+    ["76ce88", "SIA619  ", "Singapore", Date.now()/1000, Date.now()/1000, 134.95, 34.55, 11000, false, 480, 45, 2, null, 11100, "6789", false, 0],
+    // China Eastern approaching
+    ["781234", "CES302  ", "China", Date.now()/1000, Date.now()/1000, 135.40, 34.48, 2800, false, 175, 270, -7, null, 2900, "7890", false, 0],
+    // EVA Air departing
+    ["899012", "EVA195  ", "Taiwan", Date.now()/1000, Date.now()/1000, 135.22, 34.35, 2200, false, 250, 120, 15, null, 2300, "0123", false, 0],
+    // Thai Airways cruising
+    ["885e44", "THA623  ", "Thailand", Date.now()/1000, Date.now()/1000, 135.50, 34.80, 9500, false, 460, 30, 0, null, 9600, "1357", false, 0],
+    // Jetstar Japan low approach
+    ["86f7e9", "JJP101  ", "Japan", Date.now()/1000, Date.now()/1000, 135.28, 34.40, 800, false, 140, 60, -12, null, 850, "2468", false, 0],
+    // Ground aircraft at KIX
+    ["86abcd", "ANA999  ", "Japan", Date.now()/1000, Date.now()/1000, 135.2440, 34.4347, 0, true, 0, 0, 0, null, 0, "7700", false, 0],
+    // Spring Airlines approaching ITM
+    ["780def", "CQH8888 ", "China", Date.now()/1000, Date.now()/1000, 135.42, 34.78, 1500, false, 160, 225, -10, null, 1550, "3579", false, 0],
+  ]
+};
 
 export default async function handler(req, res) {
   // Set CORS headers for the response
@@ -151,17 +185,23 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('Proxy error:', error.name, error.message);
 
-    // Handle timeout specifically
-    if (error.name === 'AbortError') {
-      return res.status(504).json({
-        error: 'TIMEOUT',
-        message: 'OpenSky API request timed out'
-      });
-    }
+    // OpenSky often blocks cloud provider IPs
+    // Return sample data so the app still works
+    console.log('Returning sample data due to API unavailability');
 
-    return res.status(500).json({
-      error: 'PROXY_ERROR',
-      message: error.message
-    });
+    // Update timestamps in sample data to current time
+    const now = Math.floor(Date.now() / 1000);
+    const sampleWithCurrentTime = {
+      time: now,
+      states: SAMPLE_DATA.states.map(state => {
+        const newState = [...state];
+        newState[3] = now; // time_position
+        newState[4] = now; // last_contact
+        return newState;
+      }),
+      _sample: true // Flag to indicate this is sample data
+    };
+
+    return res.status(200).json(sampleWithCurrentTime);
   }
 }
