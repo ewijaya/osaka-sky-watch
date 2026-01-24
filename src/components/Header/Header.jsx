@@ -161,6 +161,7 @@ const mobileStyles = `
  * @param {number} props.refreshCount - Counter for refresh cycles
  * @param {Function} props.onAboutClick - Handler for About button
  * @param {Function} props.onMenuClick - Handler for mobile menu
+ * @param {boolean} props.isMobileMenuOpen - Whether mobile menu is open
  * @param {boolean} props.isMuted - Whether sound is muted
  * @param {Function} props.onSoundToggle - Handler for sound toggle
  * @returns {JSX.Element} Header component
@@ -173,6 +174,7 @@ const Header = ({
   refreshCount,
   onAboutClick,
   onMenuClick,
+  isMobileMenuOpen = false,
   isMuted = true,
   onSoundToggle
 }) => {
@@ -194,7 +196,7 @@ const Header = ({
           </div>
 
           {/* Control buttons */}
-          <div style={styles.controls} className="header-controls">
+          <div style={styles.controls} className={`header-controls${isMobileMenuOpen ? ' open' : ''}`}>
             {/* Sound toggle button */}
             <SoundToggle isMuted={isMuted} onToggle={onSoundToggle} />
 
