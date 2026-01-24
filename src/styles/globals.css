@@ -2,87 +2,130 @@
  * globals.css
  *
  * Global styles for Osaka Sky Watch
- * Classic radar green aviation theme inspired by 1980s-90s ATC displays
+ * Retro-Futuristic ATC Console aesthetic with phosphor CRT displays
  */
+
+/* ============================================
+   Google Fonts Import - Aviation Typography
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
 
 /* ============================================
    CSS Custom Properties (Theme Variables)
    ============================================ */
 :root {
-  /* Background colors */
-  --bg-darkest: #0a0f0a;
-  --bg-panel: #0d120d;
-  --bg-card: #111611;
-  --bg-hover: #1a221a;
+  /* Background colors - deeper blacks with subtle green tint */
+  --bg-darkest: #030804;
+  --bg-panel: #050a06;
+  --bg-card: #081208;
+  --bg-hover: #0d1a0d;
+  --bg-surface: #040704;
 
-  /* Green palette - radar phosphor inspired */
-  --green-primary: #00ff00;
-  --green-secondary: #00cc00;
-  --green-dim: #008800;
-  --green-grid: #003300;
-  --green-highlight: #33ff33;
-  --green-glow: rgba(0, 255, 0, 0.3);
+  /* Green palette - authentic P1 phosphor CRT colors */
+  --green-primary: #39ff14;
+  --green-secondary: #32cd32;
+  --green-dim: #228b22;
+  --green-grid: #0a3d0a;
+  --green-highlight: #7fff00;
+  --green-glow: rgba(57, 255, 20, 0.4);
+  --green-subtle: rgba(57, 255, 20, 0.08);
+
+  /* Accent colors - amber warning lights */
+  --amber-primary: #ffbf00;
+  --amber-dim: #cc9900;
+  --amber-glow: rgba(255, 191, 0, 0.3);
 
   /* Status colors */
-  --color-warning: #ffaa00;
-  --color-stale: #666666;
-  --color-error: #ff4444;
+  --color-warning: #ffbf00;
+  --color-stale: #4a5a4a;
+  --color-error: #ff3131;
+  --color-success: #39ff14;
 
-  /* Typography */
-  --font-mono: 'Courier New', 'Consolas', 'Monaco', monospace;
+  /* Typography - distinctive aviation fonts */
+  --font-display: 'Orbitron', 'Share Tech Mono', monospace;
+  --font-mono: 'JetBrains Mono', 'Share Tech Mono', 'Consolas', monospace;
+  --font-data: 'Share Tech Mono', 'JetBrains Mono', monospace;
 
   /* Sizing */
-  --header-height: 80px;
-  --sidebar-width: 320px;
-  --mobile-drawer-height: 300px;
+  --header-height: 90px;
+  --sidebar-width: 340px;
+  --mobile-drawer-height: 320px;
+  --border-radius: 2px;
+  --border-radius-lg: 4px;
 
   /* Animation timing */
-  --transition-fast: 150ms ease;
-  --transition-normal: 300ms ease;
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Shadows and effects */
-  --glow-text: 0 0 5px var(--green-primary), 0 0 10px var(--green-primary);
-  --glow-strong: 0 0 10px var(--green-primary), 0 0 20px var(--green-primary);
-  --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.5);
+  /* Shadows and effects - phosphor glow */
+  --glow-text: 0 0 4px var(--green-primary), 0 0 8px var(--green-primary), 0 0 12px rgba(57, 255, 20, 0.5);
+  --glow-strong: 0 0 8px var(--green-primary), 0 0 16px var(--green-primary), 0 0 24px rgba(57, 255, 20, 0.6);
+  --glow-subtle: 0 0 2px var(--green-primary);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(57, 255, 20, 0.05);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(57, 255, 20, 0.03);
+
+  /* Border styles */
+  --border-panel: 1px solid var(--green-grid);
+  --border-accent: 1px solid var(--green-dim);
+  --border-glow: 1px solid var(--green-secondary);
 
   /* Map tile filter (dark mode) */
-  --map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.6) contrast(1.2) saturate(0.3);
+  --map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.5) contrast(1.3) saturate(0.2) sepia(0.1);
 
   /* CRT overlay opacity */
   --crt-opacity: 1;
+
+  /* Vignette effect */
+  --vignette-opacity: 0.4;
+
+  /* Noise texture opacity */
+  --noise-opacity: 0.03;
 }
 
-/* Light theme overrides */
+/* Light theme overrides - Clean Aviation Day Mode */
 [data-theme="light"] {
-  /* Background colors - light aviation gray palette */
-  --bg-darkest: #e8eef4;
-  --bg-panel: #f5f7fa;
+  /* Background colors - soft blue-gray aviation palette */
+  --bg-darkest: #e8edf2;
+  --bg-panel: #f0f4f8;
   --bg-card: #ffffff;
-  --bg-hover: #dde4eb;
+  --bg-hover: #dce4ec;
+  --bg-surface: #f5f8fb;
 
-  /* Blue/teal palette - modern aviation inspired */
-  --green-primary: #0066cc;
-  --green-secondary: #0052a3;
-  --green-dim: #6699cc;
-  --green-grid: #b3cce6;
-  --green-highlight: #0077ee;
-  --green-glow: rgba(0, 102, 204, 0.2);
+  /* Blue palette - modern aviation inspired */
+  --green-primary: #0057b8;
+  --green-secondary: #0047a0;
+  --green-dim: #6a9fd4;
+  --green-grid: #c8daf0;
+  --green-highlight: #0070e0;
+  --green-glow: rgba(0, 87, 184, 0.15);
+  --green-subtle: rgba(0, 87, 184, 0.04);
 
-  /* Status colors - adjusted for light background */
-  --color-warning: #d97706;
-  --color-stale: #9ca3af;
-  --color-error: #dc2626;
+  /* Accent colors */
+  --amber-primary: #c45500;
+  --amber-dim: #9a4200;
+  --amber-glow: rgba(196, 85, 0, 0.2);
 
-  /* Shadows and effects - softer for light mode */
-  --glow-text: 0 0 2px var(--green-primary);
-  --glow-strong: 0 0 4px var(--green-primary);
-  --shadow-panel: 0 2px 8px rgba(0, 0, 0, 0.1);
+  /* Status colors */
+  --color-warning: #c45500;
+  --color-stale: #8899aa;
+  --color-error: #cc0000;
+  --color-success: #007a33;
 
-  /* Map tile filter (light mode - minimal filter) */
-  --map-tile-filter: brightness(1) contrast(1);
+  /* Shadows - clean, subtle */
+  --glow-text: none;
+  --glow-strong: 0 0 2px var(--green-primary);
+  --glow-subtle: none;
+  --shadow-panel: 0 2px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
 
-  /* CRT overlay - hidden in light mode */
+  /* Map tile filter (light mode) */
+  --map-tile-filter: brightness(1.02) contrast(1.05) saturate(0.9);
+
+  /* Disable CRT effects */
   --crt-opacity: 0;
+  --vignette-opacity: 0;
+  --noise-opacity: 0;
 }
 
 /* ============================================
@@ -109,11 +152,15 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   overflow: hidden;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 /* ============================================
-   CRT Scanline Effect (Subtle)
+   CRT Effects Layer
    ============================================ */
+
+/* Scanline overlay */
 .crt-overlay {
   pointer-events: none;
   position: fixed;
@@ -121,16 +168,42 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9999;
+  z-index: 9998;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.1),
-    rgba(0, 0, 0, 0.1) 1px,
+    transparent,
     transparent 1px,
-    transparent 2px
+    rgba(0, 0, 0, 0.15) 1px,
+    rgba(0, 0, 0, 0.15) 2px
   );
   opacity: var(--crt-opacity);
-  transition: opacity 300ms ease;
+  transition: opacity var(--transition-slow);
+}
+
+/* Vignette effect */
+.crt-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  opacity: var(--vignette-opacity);
+  pointer-events: none;
+}
+
+/* Noise texture overlay */
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  pointer-events: none;
+  mix-blend-mode: overlay;
 }
 
 /* ============================================
@@ -138,11 +211,13 @@ body {
    ============================================ */
 .radar-text {
   text-shadow: var(--glow-text);
+  font-family: var(--font-mono);
 }
 
 .radar-text-bright {
   color: var(--green-highlight);
   text-shadow: var(--glow-strong);
+  font-family: var(--font-display);
 }
 
 .text-dim {
@@ -151,10 +226,26 @@ body {
 
 .text-warning {
   color: var(--color-warning);
+  text-shadow: 0 0 4px var(--amber-glow);
 }
 
 .text-stale {
   color: var(--color-stale);
+}
+
+/* Display typography for headers */
+.display-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Data readout text */
+.data-text {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
 }
 
 /* ============================================
@@ -176,57 +267,115 @@ body {
 }
 
 /* ============================================
-   Panel Styles
+   Panel Styles - ATC Console Aesthetic
    ============================================ */
 .panel {
   background-color: var(--bg-panel);
-  border: 1px solid var(--green-grid);
-  border-radius: 4px;
+  border: var(--border-panel);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-panel);
+  position: relative;
+}
+
+/* Corner accents for panels */
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--green-dim);
+  border-style: solid;
+  opacity: 0.6;
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-radius: var(--border-radius-lg) 0 0 0;
+}
+
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 var(--border-radius-lg) 0;
 }
 
 .panel-header {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--green-grid);
-  font-weight: bold;
+  padding: 14px 18px;
+  border-bottom: var(--border-panel);
+  font-family: var(--font-display);
+  font-weight: 600;
   text-transform: uppercase;
-  font-size: 0.875rem;
-  letter-spacing: 1px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-panel) 100%);
 }
 
 /* ============================================
-   Button Styles
+   Button Styles - Tactical Interface
    ============================================ */
 .btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   background-color: transparent;
-  border: 1px solid var(--green-secondary);
-  color: var(--green-primary);
-  padding: 8px 16px;
+  border: 1px solid var(--green-dim);
+  color: var(--green-secondary);
+  padding: 10px 20px;
   cursor: pointer;
   transition: all var(--transition-fast);
   text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--green-subtle), transparent);
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
 }
 
 .btn:hover {
   background-color: var(--green-grid);
   border-color: var(--green-primary);
-  text-shadow: var(--glow-text);
+  color: var(--green-primary);
+  text-shadow: var(--glow-subtle);
+}
+
+.btn:hover::before {
+  transform: translateX(100%);
 }
 
 .btn:active {
   transform: scale(0.98);
+  background-color: var(--green-subtle);
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
+}
+
+.btn:disabled::before {
+  display: none;
 }
 
 .btn-primary {
   background-color: var(--green-grid);
-  border-color: var(--green-primary);
+  border-color: var(--green-secondary);
+  color: var(--green-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dim);
+  box-shadow: var(--glow-subtle);
 }
 
 /* ============================================
@@ -323,14 +472,23 @@ select:focus {
 }
 
 /* ============================================
-   Animation Keyframes
+   Animation Keyframes - Radar & CRT Effects
    ============================================ */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
   }
   50% {
-    opacity: 0.5;
+    opacity: 0.4;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 4px var(--green-primary), 0 0 8px var(--green-glow);
+  }
+  50% {
+    box-shadow: 0 0 8px var(--green-primary), 0 0 16px var(--green-glow), 0 0 24px var(--green-glow);
   }
 }
 
@@ -346,15 +504,17 @@ select:focus {
 @keyframes fadeIn {
   from {
     opacity: 0;
+    filter: blur(2px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
   }
 }
 
 @keyframes slideUp {
   from {
-    transform: translateY(20px);
+    transform: translateY(16px);
     opacity: 0;
   }
   to {
@@ -363,43 +523,139 @@ select:focus {
   }
 }
 
+@keyframes slideIn {
+  from {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.8;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.9;
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+@keyframes dataStream {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
 .animate-pulse {
-  animation: pulse 2s ease-in-out infinite;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
 }
 
 .animate-fade-in {
-  animation: fadeIn var(--transition-normal) ease-out;
+  animation: fadeIn var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .animate-slide-up {
-  animation: slideUp var(--transition-normal) ease-out;
+  animation: slideUp var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.animate-slide-in {
+  animation: slideIn var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* Staggered animation delays for list items */
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+.stagger-7 { animation-delay: 350ms; }
+.stagger-8 { animation-delay: 400ms; }
+
 /* ============================================
-   Scrollbar Styling
+   Scrollbar Styling - Minimal Tech
    ============================================ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--bg-darkest);
+  border-left: 1px solid var(--green-grid);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--green-grid);
-  border-radius: 4px;
+  border-radius: 1px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--green-dim);
+  box-shadow: 0 0 4px var(--green-glow);
 }
 
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--green-grid) var(--bg-darkest);
+}
+
+/* ============================================
+   Selection Styling
+   ============================================ */
+::selection {
+  background: var(--green-dim);
+  color: var(--bg-darkest);
+}
+
+::-moz-selection {
+  background: var(--green-dim);
+  color: var(--bg-darkest);
 }
 
 /* ============================================

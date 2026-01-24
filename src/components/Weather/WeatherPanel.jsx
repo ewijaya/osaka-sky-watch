@@ -9,63 +9,94 @@ import { useTranslation } from 'react-i18next';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 
 /**
- * Styles for the weather panel
+ * Styles for the weather panel - ATC METAR Display
  */
 const styles = {
   container: {
     position: 'absolute',
-    bottom: '20px',
-    left: '20px',
+    bottom: '24px',
+    left: '24px',
     zIndex: 1000,
-    fontFamily: 'var(--font-mono)',
-    minWidth: '240px',
-    maxWidth: '300px'
+    fontFamily: "'JetBrains Mono', monospace",
+    minWidth: '260px',
+    maxWidth: '320px'
   },
 
   panel: {
     backgroundColor: 'var(--bg-panel)',
     border: '1px solid var(--green-grid)',
-    borderRadius: '4px',
+    borderRadius: '2px',
     overflow: 'hidden',
-    boxShadow: '0 0 10px rgba(0, 255, 0, 0.1)'
+    boxShadow: 'var(--shadow-panel)',
+    position: 'relative'
+  },
+
+  // Corner accents
+  panelAccentTL: {
+    position: 'absolute',
+    top: '-1px',
+    left: '-1px',
+    width: '10px',
+    height: '10px',
+    borderTop: '2px solid var(--green-dim)',
+    borderLeft: '2px solid var(--green-dim)',
+    borderRadius: '2px 0 0 0',
+    opacity: 0.7
+  },
+
+  panelAccentBR: {
+    position: 'absolute',
+    bottom: '-1px',
+    right: '-1px',
+    width: '10px',
+    height: '10px',
+    borderBottom: '2px solid var(--green-dim)',
+    borderRight: '2px solid var(--green-dim)',
+    borderRadius: '0 0 2px 0',
+    opacity: 0.7
   },
 
   header: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '8px 12px',
-    backgroundColor: 'var(--bg-card)',
+    padding: '10px 14px',
+    background: 'linear-gradient(180deg, var(--bg-card) 0%, var(--bg-panel) 100%)',
     borderBottom: '1px solid var(--green-grid)',
     cursor: 'pointer',
     userSelect: 'none'
   },
 
   headerTitle: {
-    fontSize: '0.75rem',
-    fontWeight: 'bold',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    fontSize: '0.65rem',
+    fontWeight: '600',
     color: 'var(--green-primary)',
-    letterSpacing: '1px',
-    textTransform: 'uppercase'
+    letterSpacing: '0.2em',
+    textTransform: 'uppercase',
+    textShadow: 'var(--glow-subtle)'
   },
 
   collapseButton: {
-    width: '20px',
-    height: '20px',
+    width: '22px',
+    height: '22px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
+    backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    color: 'var(--green-secondary)',
+    borderRadius: '2px',
+    color: 'var(--green-dim)',
     cursor: 'pointer',
-    fontSize: '12px',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '14px',
     lineHeight: 1,
-    padding: 0
+    padding: 0,
+    transition: 'all var(--transition-fast)'
   },
 
   content: {
-    padding: '8px'
+    padding: '6px'
   },
 
   contentCollapsed: {
@@ -77,74 +108,86 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '6px 8px',
+    padding: '8px 10px',
     borderBottom: '1px solid var(--green-grid)',
-    gap: '8px'
+    gap: '10px',
+    transition: 'background-color var(--transition-fast)'
   },
 
   airportCardLast: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '6px 8px',
-    gap: '8px'
+    padding: '8px 10px',
+    gap: '10px'
   },
 
   airportCode: {
-    fontSize: '0.75rem',
-    fontWeight: 'bold',
+    fontFamily: "'Orbitron', monospace",
+    fontSize: '0.7rem',
+    fontWeight: '600',
     color: 'var(--green-primary)',
-    minWidth: '32px',
-    textShadow: '0 0 5px var(--green-primary)'
+    minWidth: '36px',
+    textShadow: 'var(--glow-subtle)',
+    letterSpacing: '0.1em'
   },
 
   tempCondition: {
     display: 'flex',
     alignItems: 'center',
-    gap: '6px',
+    gap: '8px',
     flex: 1
   },
 
   temperature: {
-    fontSize: '0.875rem',
-    fontWeight: 'bold',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '0.85rem',
+    fontWeight: '500',
     color: 'var(--green-secondary)',
-    minWidth: '42px'
+    minWidth: '44px',
+    fontVariantNumeric: 'tabular-nums'
   },
 
   condition: {
-    fontSize: '0.7rem',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.6rem',
     color: 'var(--green-dim)',
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
-    maxWidth: '90px'
+    maxWidth: '80px',
+    letterSpacing: '0.02em'
   },
 
   windInfo: {
     display: 'flex',
     alignItems: 'center',
-    gap: '3px',
-    fontSize: '0.7rem',
+    gap: '4px',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '0.65rem',
     color: 'var(--green-dim)'
   },
 
   windArrow: {
-    color: 'var(--green-primary)',
-    fontSize: '0.75rem'
+    color: 'var(--green-secondary)',
+    fontSize: '0.8rem',
+    textShadow: 'var(--glow-subtle)'
   },
 
   loading: {
-    padding: '12px',
-    fontSize: '0.75rem',
+    padding: '16px',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.7rem',
     color: 'var(--green-dim)',
-    textAlign: 'center'
+    textAlign: 'center',
+    letterSpacing: '0.1em'
   },
 
   error: {
-    padding: '12px',
-    fontSize: '0.75rem',
-    color: 'var(--amber-warning)',
+    padding: '16px',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.7rem',
+    color: 'var(--amber-primary)',
     textAlign: 'center'
   }
 };
@@ -198,6 +241,10 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
   return (
     <div style={styles.container}>
       <div style={styles.panel}>
+        {/* Corner accents */}
+        <div style={styles.panelAccentTL} />
+        <div style={styles.panelAccentBR} />
+
         {/* Header */}
         <div style={styles.header} onClick={toggleCollapse}>
           <span style={styles.headerTitle}>{t('weather.titleAll', 'WEATHER')}</span>

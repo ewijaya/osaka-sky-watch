@@ -8,21 +8,24 @@
 import { useTranslation } from 'react-i18next';
 
 /**
- * Styles for the sound toggle button
+ * Styles for the sound toggle button - Console Control
  */
 const styles = {
   button: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '36px',
-    height: '36px',
-    backgroundColor: 'transparent',
+    width: '38px',
+    height: '38px',
+    backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    color: 'var(--green-secondary)',
+    borderRadius: '2px',
+    color: 'var(--green-dim)',
     cursor: 'pointer',
-    transition: 'all 150ms ease',
-    fontSize: '16px'
+    transition: 'all var(--transition-fast)',
+    fontSize: '15px',
+    position: 'relative',
+    overflow: 'hidden'
   }
 };
 

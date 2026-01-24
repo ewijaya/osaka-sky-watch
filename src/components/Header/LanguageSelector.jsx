@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../i18n';
 
 /**
- * Styles for the language selector component
+ * Styles for the language selector component - Console Control
  */
 const styles = {
   container: {
@@ -22,16 +22,18 @@ const styles = {
   button: {
     display: 'flex',
     alignItems: 'center',
-    gap: '4px',
-    padding: '6px 10px',
-    backgroundColor: 'transparent',
+    gap: '6px',
+    padding: '8px 12px',
+    backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    color: 'var(--green-secondary)',
+    borderRadius: '2px',
+    color: 'var(--green-dim)',
     cursor: 'pointer',
-    transition: 'all 150ms ease',
-    fontSize: '0.75rem',
-    fontFamily: 'var(--font-mono)',
-    letterSpacing: '1px'
+    transition: 'all var(--transition-fast)',
+    fontSize: '0.65rem',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    letterSpacing: '0.1em',
+    fontWeight: '500'
   },
 
   buttonHover: {
@@ -42,17 +44,19 @@ const styles = {
   buttonOpen: {
     borderColor: 'var(--green-primary)',
     color: 'var(--green-primary)',
-    backgroundColor: 'var(--bg-card)'
+    backgroundColor: 'var(--bg-hover)',
+    boxShadow: '0 0 8px var(--green-glow)'
   },
 
   globeIcon: {
-    fontSize: '14px'
+    fontSize: '13px'
   },
 
   arrow: {
-    fontSize: '8px',
+    fontSize: '7px',
     marginLeft: '2px',
-    transition: 'transform 150ms ease'
+    transition: 'transform var(--transition-fast)',
+    opacity: 0.7
   },
 
   arrowOpen: {
@@ -63,14 +67,14 @@ const styles = {
     position: 'absolute',
     top: '100%',
     right: 0,
-    marginTop: '4px',
+    marginTop: '6px',
     backgroundColor: 'var(--bg-panel)',
     border: '1px solid var(--green-grid)',
-    borderRadius: '4px',
+    borderRadius: '2px',
     overflow: 'hidden',
     zIndex: 1000,
-    minWidth: '160px',
-    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
+    minWidth: '170px',
+    boxShadow: 'var(--shadow-panel)'
   },
 
   dropdownHidden: {
@@ -80,10 +84,10 @@ const styles = {
   option: {
     display: 'flex',
     alignItems: 'center',
-    gap: '10px',
-    padding: '10px 14px',
+    gap: '12px',
+    padding: '11px 14px',
     cursor: 'pointer',
-    transition: 'background-color 150ms ease',
+    transition: 'all var(--transition-fast)',
     borderBottom: '1px solid var(--green-grid)'
   },
 
@@ -97,35 +101,39 @@ const styles = {
 
   optionActive: {
     backgroundColor: 'var(--bg-card)',
-    borderLeft: '2px solid var(--green-primary)'
+    boxShadow: 'inset 3px 0 0 var(--green-primary)'
   },
 
   optionFlag: {
-    fontSize: '16px'
+    fontSize: '15px'
   },
 
   optionText: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '2px'
+    gap: '3px'
   },
 
   optionName: {
-    fontSize: '0.8125rem',
-    color: 'var(--green-primary)'
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.75rem',
+    color: 'var(--green-primary)',
+    fontWeight: '400'
   },
 
   optionCode: {
-    fontSize: '0.625rem',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '0.55rem',
     color: 'var(--green-dim)',
     textTransform: 'uppercase',
-    letterSpacing: '1px'
+    letterSpacing: '0.15em'
   },
 
   checkmark: {
     marginLeft: 'auto',
     color: 'var(--green-primary)',
-    fontSize: '12px'
+    fontSize: '11px',
+    textShadow: 'var(--glow-subtle)'
   }
 };
 

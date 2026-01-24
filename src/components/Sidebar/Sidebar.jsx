@@ -12,7 +12,7 @@ import FlightList from './FlightList';
 import AirlineFilter from '../Filters/AirlineFilter';
 
 /**
- * Styles for the sidebar component
+ * Styles for the sidebar component - ATC Console Panel
  */
 const styles = {
   // Desktop sidebar (left panel)
@@ -20,37 +20,59 @@ const styles = {
     width: 'var(--sidebar-width)',
     height: '100%',
     backgroundColor: 'var(--bg-panel)',
-    borderRight: '1px solid var(--green-grid)',
+    borderRight: '2px solid var(--green-grid)',
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
-    flexShrink: 0
+    flexShrink: 0,
+    position: 'relative',
+    boxShadow: '4px 0 24px rgba(0, 0, 0, 0.3)'
+  },
+
+  // Decorative side accent
+  sideAccent: {
+    position: 'absolute',
+    right: 0,
+    top: '20px',
+    bottom: '20px',
+    width: '2px',
+    background: 'linear-gradient(180deg, transparent, var(--green-dim), var(--green-primary), var(--green-dim), transparent)',
+    opacity: 0.5
   },
 
   // Header section with title and filter
   header: {
-    padding: '12px 16px',
+    padding: '16px 18px',
     borderBottom: '1px solid var(--green-grid)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px'
+    gap: '14px',
+    background: 'linear-gradient(180deg, var(--bg-card) 0%, var(--bg-panel) 100%)'
   },
 
   title: {
-    fontSize: '0.875rem',
-    fontWeight: 'bold',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    fontSize: '0.75rem',
+    fontWeight: '600',
     color: 'var(--green-primary)',
     textTransform: 'uppercase',
-    letterSpacing: '2px',
+    letterSpacing: '0.2em',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    textShadow: 'var(--glow-subtle)'
   },
 
   count: {
-    fontSize: '0.75rem',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '0.7rem',
     color: 'var(--green-secondary)',
-    fontWeight: 'normal'
+    fontWeight: '400',
+    fontVariantNumeric: 'tabular-nums',
+    backgroundColor: 'var(--bg-card)',
+    padding: '2px 8px',
+    borderRadius: '2px',
+    border: '1px solid var(--green-grid)'
   },
 
   // Content area for flight list
@@ -58,7 +80,8 @@ const styles = {
     flex: 1,
     overflow: 'hidden',
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
+    position: 'relative'
   },
 
   // Mobile drawer styles
@@ -67,33 +90,36 @@ const styles = {
     bottom: 0,
     left: 0,
     right: 0,
-    height: '300px',
+    height: '320px',
     backgroundColor: 'var(--bg-panel)',
     borderTop: '2px solid var(--green-primary)',
     display: 'flex',
     flexDirection: 'column',
     zIndex: 1001,
-    transition: 'transform 300ms ease'
+    transition: 'transform var(--transition-normal)',
+    boxShadow: '0 -8px 32px rgba(0, 0, 0, 0.5)'
   },
 
   mobileHandle: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '8px',
+    padding: '10px',
     cursor: 'pointer',
-    borderBottom: '1px solid var(--green-grid)'
+    borderBottom: '1px solid var(--green-grid)',
+    background: 'linear-gradient(180deg, var(--bg-card) 0%, var(--bg-panel) 100%)'
   },
 
   handleBar: {
-    width: '40px',
+    width: '48px',
     height: '4px',
-    backgroundColor: 'var(--green-grid)',
-    borderRadius: '2px'
+    backgroundColor: 'var(--green-dim)',
+    borderRadius: '2px',
+    boxShadow: '0 0 4px var(--green-glow)'
   },
 
   mobileCollapsed: {
-    transform: 'translateY(calc(100% - 40px))'
+    transform: 'translateY(calc(100% - 44px))'
   }
 };
 

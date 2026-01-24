@@ -10,74 +10,88 @@ import { useRefreshTimer } from '../../hooks/useRefreshTimer';
 import { formatJSTTime } from '../../utils/formatters';
 
 /**
- * Styles for the refresh indicator component
+ * Styles for the refresh indicator component - Radar Sync Display
  */
 const styles = {
   container: {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px',
-    fontSize: '0.75rem'
+    gap: '14px',
+    fontFamily: "'Share Tech Mono', monospace",
+    fontSize: '0.7rem'
   },
 
   statusSection: {
     display: 'flex',
     alignItems: 'center',
-    gap: '6px',
+    gap: '8px',
     color: 'var(--green-dim)'
   },
 
   refreshingDot: {
-    width: '8px',
-    height: '8px',
+    width: '10px',
+    height: '10px',
     borderRadius: '50%',
-    animation: 'pulse 1s ease-in-out infinite'
+    position: 'relative'
   },
 
   refreshingDotActive: {
     backgroundColor: 'var(--green-highlight)',
-    boxShadow: '0 0 6px var(--green-highlight)'
+    boxShadow: '0 0 8px var(--green-highlight), 0 0 16px var(--green-glow)',
+    animation: 'pulseGlow 1s ease-in-out infinite'
   },
 
   refreshingDotIdle: {
     backgroundColor: 'var(--green-secondary)',
-    boxShadow: '0 0 4px var(--green-secondary)'
+    boxShadow: '0 0 6px var(--green-glow)',
+    animation: 'pulse 2.5s ease-in-out infinite'
   },
 
   statusText: {
-    color: 'var(--green-secondary)'
+    color: 'var(--green-secondary)',
+    letterSpacing: '0.1em',
+    textTransform: 'uppercase',
+    fontSize: '0.6rem'
   },
 
   progressContainer: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px'
+    gap: '10px'
   },
 
   progressBar: {
-    width: '80px',
+    width: '100px',
     height: '4px',
-    backgroundColor: 'var(--green-grid)',
-    borderRadius: '2px',
-    overflow: 'hidden'
+    backgroundColor: 'var(--bg-card)',
+    borderRadius: '1px',
+    overflow: 'hidden',
+    border: '1px solid var(--green-grid)',
+    position: 'relative'
   },
 
   progressFill: {
     height: '100%',
     backgroundColor: 'var(--green-secondary)',
     transition: 'width 1s linear',
-    boxShadow: '0 0 4px var(--green-secondary)'
+    boxShadow: '0 0 6px var(--green-glow)',
+    position: 'relative'
   },
 
   countdown: {
-    color: 'var(--green-dim)',
-    minWidth: '30px',
-    textAlign: 'right'
+    color: 'var(--green-primary)',
+    minWidth: '32px',
+    textAlign: 'right',
+    fontVariantNumeric: 'tabular-nums',
+    textShadow: 'var(--glow-subtle)'
   },
 
   lastUpdated: {
     color: 'var(--green-dim)',
-    marginLeft: '8px'
+    marginLeft: '8px',
+    fontVariantNumeric: 'tabular-nums',
+    letterSpacing: '0.05em',
+    opacity: 0.8
   }
 };
 

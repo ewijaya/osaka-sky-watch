@@ -9,19 +9,21 @@ import { getAirlineFromCallsign } from '../../utils/airlines';
 import { metersToFeet, msToKnots, getFlightStatus } from '../../utils/formatters';
 
 /**
- * Styles for the flight card component
+ * Styles for the flight card component - ATC Data Strip aesthetic
  */
 const styles = {
   card: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '10px 12px',
+    padding: '12px 14px',
     backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    borderRadius: '4px',
+    borderRadius: '2px',
     cursor: 'pointer',
-    transition: 'all 150ms ease'
+    transition: 'all var(--transition-fast)',
+    position: 'relative',
+    overflow: 'hidden'
   },
 
   cardHover: {
@@ -32,65 +34,95 @@ const styles = {
   cardSelected: {
     backgroundColor: 'var(--bg-hover)',
     borderColor: 'var(--green-primary)',
-    boxShadow: '0 0 10px rgba(0, 255, 0, 0.2)'
+    boxShadow: 'inset 3px 0 0 var(--green-primary), 0 0 12px var(--green-glow)'
+  },
+
+  // Left accent bar for selected state
+  cardAccent: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: '3px',
+    backgroundColor: 'var(--green-primary)',
+    boxShadow: '0 0 8px var(--green-glow)',
+    opacity: 0,
+    transition: 'opacity var(--transition-fast)'
   },
 
   leftSection: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '2px'
+    gap: '4px'
   },
 
   callsign: {
-    fontSize: '0.875rem',
-    fontWeight: 'bold',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    fontSize: '0.85rem',
+    fontWeight: '600',
     color: 'var(--green-primary)',
-    letterSpacing: '1px'
+    letterSpacing: '0.12em',
+    textShadow: 'var(--glow-subtle)'
   },
 
   airline: {
-    fontSize: '0.625rem',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.6rem',
     color: 'var(--green-dim)',
-    textTransform: 'uppercase'
+    textTransform: 'uppercase',
+    letterSpacing: '0.1em',
+    fontWeight: '400'
   },
 
   rightSection: {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-end',
-    gap: '2px'
+    gap: '6px'
   },
 
   altitude: {
+    fontFamily: "'Share Tech Mono', monospace",
     fontSize: '0.75rem',
-    color: 'var(--green-secondary)'
+    color: 'var(--green-secondary)',
+    fontVariantNumeric: 'tabular-nums',
+    letterSpacing: '0.05em'
   },
 
   statusBadge: {
+    fontFamily: "'Orbitron', monospace",
     fontSize: '0.5rem',
-    padding: '2px 6px',
-    borderRadius: '8px',
+    fontWeight: '500',
+    padding: '3px 8px',
+    borderRadius: '2px',
     textTransform: 'uppercase',
-    letterSpacing: '0.5px'
+    letterSpacing: '0.1em',
+    border: '1px solid transparent'
   },
 
   statusGround: {
-    backgroundColor: 'rgba(102, 102, 102, 0.3)',
+    backgroundColor: 'rgba(74, 90, 74, 0.3)',
+    borderColor: 'var(--color-stale)',
     color: 'var(--color-stale)'
   },
 
   statusClimbing: {
-    backgroundColor: 'rgba(0, 255, 0, 0.2)',
-    color: 'var(--green-highlight)'
+    backgroundColor: 'rgba(57, 255, 20, 0.15)',
+    borderColor: 'var(--green-dim)',
+    color: 'var(--green-highlight)',
+    textShadow: '0 0 4px var(--green-glow)'
   },
 
   statusDescending: {
-    backgroundColor: 'rgba(255, 170, 0, 0.2)',
-    color: 'var(--color-warning)'
+    backgroundColor: 'rgba(255, 191, 0, 0.15)',
+    borderColor: 'var(--amber-dim)',
+    color: 'var(--amber-primary)',
+    textShadow: '0 0 4px var(--amber-glow)'
   },
 
   statusCruising: {
-    backgroundColor: 'rgba(0, 204, 0, 0.2)',
+    backgroundColor: 'rgba(50, 205, 50, 0.15)',
+    borderColor: 'var(--green-dim)',
     color: 'var(--green-secondary)'
   }
 };

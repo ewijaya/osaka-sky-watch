@@ -14,16 +14,29 @@ import LanguageSelector from './LanguageSelector';
 import ViewModeToggle from './ViewModeToggle';
 
 /**
- * Styles for the header component
+ * Styles for the header component - Retro ATC Console
  */
 const styles = {
   header: {
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: 'var(--bg-panel)',
-    borderBottom: '1px solid var(--green-grid)',
-    padding: '12px 20px',
-    gap: '8px'
+    borderBottom: '2px solid var(--green-grid)',
+    padding: '14px 24px 12px',
+    gap: '10px',
+    position: 'relative',
+    boxShadow: '0 4px 24px rgba(0, 0, 0, 0.4)'
+  },
+
+  // Decorative top border accent
+  headerAccent: {
+    position: 'absolute',
+    top: 0,
+    left: '24px',
+    right: '24px',
+    height: '2px',
+    background: 'linear-gradient(90deg, transparent, var(--green-dim), var(--green-primary), var(--green-dim), transparent)',
+    opacity: 0.8
   },
 
   topRow: {
@@ -31,73 +44,89 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
-    gap: '12px'
+    gap: '16px'
   },
 
   titleSection: {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px'
+    gap: '16px'
   },
 
   logo: {
-    width: '24px',
-    height: '24px',
+    width: '28px',
+    height: '28px',
     backgroundColor: 'var(--green-primary)',
     borderRadius: '50%',
-    boxShadow: '0 0 10px var(--green-primary), 0 0 20px var(--green-primary)',
-    animation: 'pulse 2s ease-in-out infinite'
+    boxShadow: '0 0 8px var(--green-primary), 0 0 16px var(--green-glow), inset 0 0 6px rgba(255,255,255,0.3)',
+    animation: 'pulseGlow 2.5s ease-in-out infinite',
+    position: 'relative'
   },
 
   title: {
-    fontSize: '1.25rem',
-    fontWeight: 'bold',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    fontSize: '1.35rem',
+    fontWeight: '700',
     color: 'var(--green-primary)',
-    textShadow: '0 0 5px var(--green-primary), 0 0 10px var(--green-primary)',
-    letterSpacing: '2px',
-    textTransform: 'uppercase'
+    textShadow: 'var(--glow-text)',
+    letterSpacing: '0.2em',
+    textTransform: 'uppercase',
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '8px'
   },
 
   version: {
-    fontSize: '0.625rem',
+    fontFamily: "'JetBrains Mono', monospace",
+    fontSize: '0.6rem',
+    fontWeight: '400',
     color: 'var(--green-dim)',
-    marginLeft: '8px'
+    letterSpacing: '0.1em',
+    opacity: 0.7
   },
 
   controls: {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px'
+    gap: '8px'
   },
 
   button: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '36px',
-    height: '36px',
-    backgroundColor: 'transparent',
+    width: '38px',
+    height: '38px',
+    backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    color: 'var(--green-secondary)',
+    borderRadius: '2px',
+    color: 'var(--green-dim)',
     cursor: 'pointer',
-    transition: 'all 150ms ease',
-    fontSize: '16px'
+    transition: 'all var(--transition-fast)',
+    fontSize: '15px',
+    position: 'relative',
+    overflow: 'hidden'
   },
 
   bannerContainer: {
     backgroundColor: 'var(--bg-card)',
     border: '1px solid var(--green-grid)',
-    borderRadius: '4px',
-    padding: '8px 16px',
-    marginTop: '4px'
+    borderRadius: '2px',
+    padding: '10px 20px',
+    position: 'relative',
+    overflow: 'hidden'
   },
 
   bannerText: {
-    color: 'var(--green-highlight)',
-    fontSize: '0.875rem',
+    fontFamily: "'JetBrains Mono', monospace",
+    color: 'var(--green-secondary)',
+    fontSize: '0.8rem',
     textAlign: 'center',
     fontStyle: 'italic',
-    textShadow: '0 0 5px var(--green-primary)'
+    fontWeight: '300',
+    textShadow: 'var(--glow-subtle)',
+    letterSpacing: '0.05em',
+    lineHeight: '1.6'
   },
 
   bottomRow: {
@@ -105,13 +134,17 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
-    gap: '8px'
+    gap: '12px',
+    paddingTop: '4px',
+    borderTop: '1px solid var(--green-grid)',
+    marginTop: '2px'
   },
 
   statsContainer: {
     display: 'flex',
     alignItems: 'center',
-    gap: '16px',
+    gap: '20px',
+    fontFamily: "'Share Tech Mono', monospace",
     fontSize: '0.75rem',
     color: 'var(--green-dim)'
   },
@@ -119,27 +152,40 @@ const styles = {
   statItem: {
     display: 'flex',
     alignItems: 'center',
-    gap: '4px'
+    gap: '6px',
+    letterSpacing: '0.1em'
+  },
+
+  statLabel: {
+    textTransform: 'uppercase',
+    fontSize: '0.65rem',
+    opacity: 0.8
   },
 
   statValue: {
-    color: 'var(--green-primary)'
+    color: 'var(--green-primary)',
+    fontWeight: '500',
+    textShadow: 'var(--glow-subtle)',
+    fontVariantNumeric: 'tabular-nums'
   },
 
   demoIndicator: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '4px',
-    padding: '2px 8px',
-    backgroundColor: 'rgba(255, 165, 0, 0.2)',
-    border: '1px solid orange',
-    borderRadius: '4px',
-    color: 'orange',
-    fontSize: '0.625rem',
-    fontWeight: 'bold',
+    padding: '3px 10px',
+    backgroundColor: 'rgba(255, 191, 0, 0.15)',
+    border: '1px solid var(--amber-dim)',
+    borderRadius: '2px',
+    color: 'var(--amber-primary)',
+    fontFamily: "'Orbitron', monospace",
+    fontSize: '0.55rem',
+    fontWeight: '600',
     textTransform: 'uppercase',
-    letterSpacing: '1px',
-    marginLeft: '8px'
+    letterSpacing: '0.15em',
+    marginLeft: '12px',
+    textShadow: '0 0 4px var(--amber-glow)',
+    animation: 'pulse 2s ease-in-out infinite'
   }
 };
 
@@ -194,6 +240,9 @@ const Header = ({
       <style>{mobileStyles}</style>
 
       <header style={styles.header}>
+        {/* Decorative top accent line */}
+        <div style={styles.headerAccent} />
+
         {/* Top row: Title and controls */}
         <div style={styles.topRow}>
           {/* Logo and title */}

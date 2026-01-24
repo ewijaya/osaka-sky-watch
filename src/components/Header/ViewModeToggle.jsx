@@ -12,24 +12,27 @@ const styles = {
     display: 'flex',
     gap: '0',
     backgroundColor: 'var(--bg-darkest)',
-    borderRadius: '4px',
+    borderRadius: '2px',
     border: '1px solid var(--green-grid)',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    position: 'relative'
   },
 
   tab: {
-    padding: '6px 16px',
-    fontSize: '0.75rem',
-    fontFamily: 'var(--font-mono)',
-    fontWeight: 'bold',
+    padding: '8px 18px',
+    fontSize: '0.65rem',
+    fontFamily: "'Orbitron', 'Share Tech Mono', monospace",
+    fontWeight: '500',
     textTransform: 'uppercase',
-    letterSpacing: '1px',
+    letterSpacing: '0.15em',
     cursor: 'pointer',
     border: 'none',
     backgroundColor: 'transparent',
     color: 'var(--green-dim)',
-    transition: 'all 150ms ease',
-    borderRight: '1px solid var(--green-grid)'
+    transition: 'all var(--transition-fast)',
+    borderRight: '1px solid var(--green-grid)',
+    position: 'relative',
+    overflow: 'hidden'
   },
 
   tabLast: {
@@ -39,7 +42,8 @@ const styles = {
   tabActive: {
     backgroundColor: 'var(--green-grid)',
     color: 'var(--green-primary)',
-    textShadow: '0 0 5px var(--green-primary)'
+    textShadow: 'var(--glow-subtle)',
+    boxShadow: 'inset 0 -2px 0 var(--green-primary)'
   },
 
   tabHover: {
