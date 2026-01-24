@@ -11,57 +11,37 @@ import { AIRPORTS } from './constants';
 // Open-Meteo API endpoint
 const OPEN_METEO_BASE_URL = 'https://api.open-meteo.com/v1/forecast';
 
-// Weather code to Indonesian description mapping
-// Based on WMO Weather interpretation codes
-const WEATHER_CODES = {
-  0: 'Cerah',
-  1: 'Cerah Sebagian',
-  2: 'Berawan Sebagian',
-  3: 'Berawan',
-  45: 'Berkabut',
-  48: 'Berkabut Tebal',
-  51: 'Gerimis Ringan',
-  53: 'Gerimis Sedang',
-  55: 'Gerimis Lebat',
-  56: 'Gerimis Beku Ringan',
-  57: 'Gerimis Beku Lebat',
-  61: 'Hujan Ringan',
-  63: 'Hujan Sedang',
-  65: 'Hujan Lebat',
-  66: 'Hujan Beku Ringan',
-  67: 'Hujan Beku Lebat',
-  71: 'Salju Ringan',
-  73: 'Salju Sedang',
-  75: 'Salju Lebat',
-  77: 'Butiran Salju',
-  80: 'Hujan Lokal Ringan',
-  81: 'Hujan Lokal Sedang',
-  82: 'Hujan Lokal Lebat',
-  85: 'Hujan Salju Ringan',
-  86: 'Hujan Salju Lebat',
-  95: 'Badai Petir',
-  96: 'Badai Petir + Hujan Es Ringan',
-  99: 'Badai Petir + Hujan Es Lebat'
-};
-
-// Wind direction to Indonesian compass direction
-const WIND_DIRECTIONS = {
-  N: 'Utara',
-  NNE: 'Utara-Timur Laut',
-  NE: 'Timur Laut',
-  ENE: 'Timur-Timur Laut',
-  E: 'Timur',
-  ESE: 'Timur-Tenggara',
-  SE: 'Tenggara',
-  SSE: 'Selatan-Tenggara',
-  S: 'Selatan',
-  SSW: 'Selatan-Barat Daya',
-  SW: 'Barat Daya',
-  WSW: 'Barat-Barat Daya',
-  W: 'Barat',
-  WNW: 'Barat-Barat Laut',
-  NW: 'Barat Laut',
-  NNW: 'Utara-Barat Laut'
+// WMO Weather interpretation codes - keys for i18n translation lookup
+// Descriptions are in locale files under weatherCodes.*
+const WEATHER_CODE_KEYS = {
+  0: 'clear',
+  1: 'partlyClear',
+  2: 'partlyCloudy',
+  3: 'cloudy',
+  45: 'foggy',
+  48: 'heavyFog',
+  51: 'lightDrizzle',
+  53: 'drizzle',
+  55: 'heavyDrizzle',
+  56: 'lightFreezingDrizzle',
+  57: 'heavyFreezingDrizzle',
+  61: 'lightRain',
+  63: 'rain',
+  65: 'heavyRain',
+  66: 'lightFreezingRain',
+  67: 'heavyFreezingRain',
+  71: 'lightSnow',
+  73: 'snow',
+  75: 'heavySnow',
+  77: 'snowGrains',
+  80: 'lightShowers',
+  81: 'showers',
+  82: 'heavyShowers',
+  85: 'lightSnowShowers',
+  86: 'heavySnowShowers',
+  95: 'thunderstorm',
+  96: 'thunderstormLightHail',
+  99: 'thunderstormHeavyHail'
 };
 
 /**
@@ -140,21 +120,20 @@ function processWeatherData(data) {
   // Convert visibility from meters to kilometers
   const visibilityKm = current.visibility ? Math.round(current.visibility / 1000) : null;
 
-  // Get compass direction
+  // Get compass direction code (for i18n translation)
   const compassCode = degreesToCompass(current.wind_direction_10m);
-  const compassDirection = WIND_DIRECTIONS[compassCode] || compassCode;
 
-  // Get weather description
-  const weatherDescription = WEATHER_CODES[current.weather_code] || 'Tidak Diketahui';
+  // Get weather code key (for i18n translation)
+  const weatherCodeKey = WEATHER_CODE_KEYS[current.weather_code] || 'unknown';
 
   return {
     temperature: Math.round(current.temperature_2m),
     humidity: current.relative_humidity_2m,
     weatherCode: current.weather_code,
-    weatherDescription,
+    weatherCodeKey,
+    compassCode,
     windSpeed: Math.round(current.wind_speed_10m),
     windDirection: current.wind_direction_10m,
-    windDirectionText: compassDirection,
     windArrow: getWindArrow(current.wind_direction_10m),
     visibility: visibilityKm,
     timestamp: new Date().getTime()

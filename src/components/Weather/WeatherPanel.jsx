@@ -152,7 +152,10 @@ const styles = {
 /**
  * Single airport weather row component
  */
-const AirportWeatherRow = ({ weather, isLast }) => {
+const AirportWeatherRow = ({ weather, isLast, t }) => {
+  // Get translated weather description
+  const weatherDescription = t(`weatherCodes.${weather.weatherCodeKey}`, weather.weatherCodeKey);
+
   return (
     <div style={isLast ? styles.airportCardLast : styles.airportCard}>
       {/* Airport code */}
@@ -161,7 +164,7 @@ const AirportWeatherRow = ({ weather, isLast }) => {
       {/* Temperature and condition */}
       <div style={styles.tempCondition}>
         <span style={styles.temperature}>{weather.temperature}°C</span>
-        <span style={styles.condition}>{weather.weatherDescription}</span>
+        <span style={styles.condition}>{weatherDescription}</span>
       </div>
 
       {/* Wind info */}
@@ -226,6 +229,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
                 key={airportWeather.airportCode}
                 weather={airportWeather}
                 isLast={index === weather.length - 1}
+                t={t}
               />
             ))
           )}

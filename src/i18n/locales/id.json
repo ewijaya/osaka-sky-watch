@@ -75,5 +75,36 @@
   "banner": {
     "quote": "Hai Alex, ini baru awal. Mau coba bareng?",
     "attribution": ""
+  },
+  "weatherCodes": {
+    "clear": "Cerah",
+    "partlyClear": "Cerah Sebagian",
+    "partlyCloudy": "Berawan Sebagian",
+    "cloudy": "Berawan",
+    "foggy": "Berkabut",
+    "heavyFog": "Berkabut Tebal",
+    "lightDrizzle": "Gerimis Ringan",
+    "drizzle": "Gerimis",
+    "heavyDrizzle": "Gerimis Lebat",
+    "lightFreezingDrizzle": "Gerimis Beku Ringan",
+    "heavyFreezingDrizzle": "Gerimis Beku Lebat",
+    "lightRain": "Hujan Ringan",
+    "rain": "Hujan",
+    "heavyRain": "Hujan Lebat",
+    "lightFreezingRain": "Hujan Beku Ringan",
+    "heavyFreezingRain": "Hujan Beku Lebat",
+    "lightSnow": "Salju Ringan",
+    "snow": "Salju",
+    "heavySnow": "Salju Lebat",
+    "snowGrains": "Butiran Salju",
+    "lightShowers": "Hujan Lokal Ringan",
+    "showers": "Hujan Lokal",
+    "heavyShowers": "Hujan Lokal Lebat",
+    "lightSnowShowers": "Hujan Salju Ringan",
+    "heavySnowShowers": "Hujan Salju Lebat",
+    "thunderstorm": "Badai Petir",
+    "thunderstormLightHail": "Badai Petir + Hujan Es Ringan",
+    "thunderstormHeavyHail": "Badai Petir + Hujan Es Lebat",
+    "unknown": "Tidak Diketahui"
   }
 }

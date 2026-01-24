@@ -75,5 +75,36 @@
   "banner": {
     "quote": "Con cariño para Don Ramón: los aviones pasan, pero tu bendición permanece",
     "attribution": ""
+  },
+  "weatherCodes": {
+    "clear": "Despejado",
+    "partlyClear": "Parcialmente Despejado",
+    "partlyCloudy": "Parcialmente Nublado",
+    "cloudy": "Nublado",
+    "foggy": "Niebla",
+    "heavyFog": "Niebla Densa",
+    "lightDrizzle": "Llovizna Ligera",
+    "drizzle": "Llovizna",
+    "heavyDrizzle": "Llovizna Intensa",
+    "lightFreezingDrizzle": "Llovizna Helada Ligera",
+    "heavyFreezingDrizzle": "Llovizna Helada Intensa",
+    "lightRain": "Lluvia Ligera",
+    "rain": "Lluvia",
+    "heavyRain": "Lluvia Intensa",
+    "lightFreezingRain": "Lluvia Helada Ligera",
+    "heavyFreezingRain": "Lluvia Helada Intensa",
+    "lightSnow": "Nieve Ligera",
+    "snow": "Nieve",
+    "heavySnow": "Nieve Intensa",
+    "snowGrains": "Granos de Nieve",
+    "lightShowers": "Chubascos Ligeros",
+    "showers": "Chubascos",
+    "heavyShowers": "Chubascos Intensos",
+    "lightSnowShowers": "Chubascos de Nieve Ligeros",
+    "heavySnowShowers": "Chubascos de Nieve Intensos",
+    "thunderstorm": "Tormenta",
+    "thunderstormLightHail": "Tormenta + Granizo Ligero",
+    "thunderstormHeavyHail": "Tormenta + Granizo Intenso",
+    "unknown": "Desconocido"
   }
 }

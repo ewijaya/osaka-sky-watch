@@ -75,5 +75,36 @@
   "banner": {
     "quote": "野ざらしを心に風のしむ身かな",
     "attribution": "松尾芭蕉"
+  },
+  "weatherCodes": {
+    "clear": "晴れ",
+    "partlyClear": "晴れ時々曇り",
+    "partlyCloudy": "曇り時々晴れ",
+    "cloudy": "曇り",
+    "foggy": "霧",
+    "heavyFog": "濃霧",
+    "lightDrizzle": "小雨",
+    "drizzle": "霧雨",
+    "heavyDrizzle": "強い霧雨",
+    "lightFreezingDrizzle": "弱い凍雨",
+    "heavyFreezingDrizzle": "強い凍雨",
+    "lightRain": "小雨",
+    "rain": "雨",
+    "heavyRain": "大雨",
+    "lightFreezingRain": "弱い着氷性の雨",
+    "heavyFreezingRain": "強い着氷性の雨",
+    "lightSnow": "小雪",
+    "snow": "雪",
+    "heavySnow": "大雪",
+    "snowGrains": "霧雪",
+    "lightShowers": "弱いにわか雨",
+    "showers": "にわか雨",
+    "heavyShowers": "強いにわか雨",
+    "lightSnowShowers": "弱いにわか雪",
+    "heavySnowShowers": "強いにわか雪",
+    "thunderstorm": "雷雨",
+    "thunderstormLightHail": "雷雨+弱い雹",
+    "thunderstormHeavyHail": "雷雨+強い雹",
+    "unknown": "不明"
   }
 }
