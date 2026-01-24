@@ -57,12 +57,13 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
   /**
    * Updates trail history for all current flights
    * Stores last N positions for each aircraft (keyed by icao24)
+   * Enhanced to include altitude, velocity, and track for detailed history display
    */
   const updateTrailHistory = useCallback((newFlights) => {
     const history = trailHistory.current;
 
     newFlights.forEach(flight => {
-      const { icao24, latitude, longitude } = flight;
+      const { icao24, latitude, longitude, baroAltitude, velocity, trueTrack } = flight;
 
       // Skip if no valid position
       if (latitude === null || longitude === null) return;
@@ -72,10 +73,13 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
         history[icao24] = [];
       }
 
-      // Add new position
+      // Add new position with enhanced data
       history[icao24].push({
         lat: latitude,
         lng: longitude,
+        altitude: baroAltitude,
+        velocity: velocity,
+        track: trueTrack,
         timestamp: Date.now()
       });
 

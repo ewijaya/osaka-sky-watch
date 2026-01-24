@@ -76,6 +76,58 @@
     "quote": "Hai Alex, ini baru awal. Mau coba bareng?",
     "attribution": ""
   },
+  "viewMode": {
+    "radar": "RADAR",
+    "surface": "PERMUKAAN"
+  },
+  "surface": {
+    "title": "Status Landasan",
+    "selectAirport": "Pilih Bandara",
+    "runway": "Landasan",
+    "clear": "Kosong",
+    "occupied": "Terisi",
+    "multiple": "Lalu Lintas Ganda",
+    "alert": "Peringatan",
+    "aircraft": "pesawat",
+    "crossing": "Menyeberang",
+    "landing": "Mendarat",
+    "takeoff": "Lepas Landas",
+    "taxiing": "Taxiing",
+    "holding": "Menunggu",
+    "speed": "Kecepatan",
+    "heading": "Arah"
+  },
+  "detail": {
+    "back": "Kembali",
+    "position": "Posisi",
+    "transponder": "Transponder",
+    "trackHistory": "Riwayat Jalur",
+    "latitude": "LAT",
+    "longitude": "LON",
+    "altitude": "ALT",
+    "groundSpeed": "KEC GND",
+    "track": "JALUR",
+    "verticalSpeed": "V/S",
+    "icao24": "ICAO24",
+    "squawk": "SQUAWK",
+    "registration": "REG",
+    "aircraftType": "TIPE",
+    "noHistory": "Tidak ada riwayat jalur"
+  },
+  "navaid": {
+    "toggle": "Navaid",
+    "vor": "VOR",
+    "ndb": "NDB",
+    "dme": "DME",
+    "waypoint": "Waypoint"
+  },
+  "legend": {
+    "title": "Legenda",
+    "clear": "Kosong",
+    "occupied": "Terisi",
+    "multiple": "Ganda",
+    "alert": "Peringatan"
+  },
   "weatherCodes": {
     "clear": "Cerah",
     "partlyClear": "Cerah Sebagian",

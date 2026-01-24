@@ -167,3 +167,42 @@ export const isDataStale = (lastContact, threshold = 60) => {
   const now = Math.floor(Date.now() / 1000);
   return (now - lastContact) > threshold;
 };
+
+/**
+ * Converts vertical rate from m/s to feet per minute (fpm)
+ * Alias for msToFtMin with simpler output
+ *
+ * @param {number|null} ms - Vertical rate in m/s
+ * @returns {string} Rate in fpm with +/- prefix
+ */
+export const msToFpm = (ms) => {
+  if (ms === null || ms === undefined) return 'N/A';
+
+  const fpm = Math.round(ms * 196.85);
+  const prefix = fpm > 0 ? '+' : '';
+  return `${prefix}${fpm.toLocaleString()}`;
+};
+
+/**
+ * Formats a coordinate (latitude or longitude) for display
+ *
+ * @param {number|null} coord - Coordinate value
+ * @param {string} type - 'lat' or 'lon' to determine direction indicator
+ * @returns {string} Formatted coordinate with direction
+ */
+export const formatCoordinate = (coord, type = 'lat') => {
+  if (coord === null || coord === undefined) return 'N/A';
+
+  const absCoord = Math.abs(coord);
+  const degrees = Math.floor(absCoord);
+  const minutes = ((absCoord - degrees) * 60).toFixed(3);
+
+  let direction;
+  if (type === 'lat') {
+    direction = coord >= 0 ? 'N' : 'S';
+  } else {
+    direction = coord >= 0 ? 'E' : 'W';
+  }
+
+  return `${degrees}°${minutes}'${direction}`;
+};

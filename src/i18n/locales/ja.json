@@ -76,6 +76,58 @@
     "quote": "野ざらしを心に風のしむ身かな",
     "attribution": "松尾芭蕉"
   },
+  "viewMode": {
+    "radar": "レーダー",
+    "surface": "地上"
+  },
+  "surface": {
+    "title": "滑走路状況",
+    "selectAirport": "空港を選択",
+    "runway": "滑走路",
+    "clear": "クリア",
+    "occupied": "使用中",
+    "multiple": "複数機",
+    "alert": "警告",
+    "aircraft": "機",
+    "crossing": "横断中",
+    "landing": "着陸中",
+    "takeoff": "離陸中",
+    "taxiing": "地上走行中",
+    "holding": "待機中",
+    "speed": "速度",
+    "heading": "方位"
+  },
+  "detail": {
+    "back": "戻る",
+    "position": "位置情報",
+    "transponder": "トランスポンダー",
+    "trackHistory": "航跡履歴",
+    "latitude": "緯度",
+    "longitude": "経度",
+    "altitude": "高度",
+    "groundSpeed": "対地速度",
+    "track": "進路",
+    "verticalSpeed": "垂直速度",
+    "icao24": "ICAO24",
+    "squawk": "スコーク",
+    "registration": "登録",
+    "aircraftType": "機種",
+    "noHistory": "航跡履歴がありません"
+  },
+  "navaid": {
+    "toggle": "航法援助施設",
+    "vor": "VOR",
+    "ndb": "NDB",
+    "dme": "DME",
+    "waypoint": "ウェイポイント"
+  },
+  "legend": {
+    "title": "凡例",
+    "clear": "クリア",
+    "occupied": "使用中",
+    "multiple": "複数機",
+    "alert": "警告"
+  },
   "weatherCodes": {
     "clear": "晴れ",
     "partlyClear": "晴れ時々曇り",
