@@ -234,6 +234,8 @@ const FlightMap = ({
           <FlightTrail
             key={`trail-${flight.icao24}`}
             positions={getTrailPositions(flight.icao24)}
+            altitude={flight.baroAltitude}
+            onGround={flight.onGround}
           />
         ))}
 
