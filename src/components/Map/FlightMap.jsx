@@ -11,7 +11,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-le
 import L from 'leaflet';
 import AircraftMarker from './AircraftMarker';
 import FlightTrail from './FlightTrail';
-import { MAP_CONFIG, KIX_AIRPORT, RADAR_COLORS } from '../../utils/constants';
+import { MAP_CONFIG, AIRPORTS, RADAR_COLORS } from '../../utils/constants';
 import 'leaflet/dist/leaflet.css';
 
 /**
@@ -109,7 +109,7 @@ const CenterButton = () => {
           justifyContent: 'center',
           fontSize: '16px'
         }}
-        title="Re-center on KIX"
+        title="Re-center map"
         onMouseOver={(e) => {
           e.target.style.borderColor = 'var(--green-primary)';
           e.target.style.backgroundColor = 'var(--bg-hover)';
@@ -187,47 +187,53 @@ const FlightMap = ({
         {/* Re-center button */}
         <CenterButton />
 
-        {/* KIX Airport marker */}
-        <Marker
-          position={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
-          icon={airportIcon}
-        >
-          <Popup>
-            <div style={{ fontFamily: "'Courier New', monospace", textAlign: 'center' }}>
-              <div style={{ fontWeight: 'bold', color: 'var(--green-primary)' }}>
-                {KIX_AIRPORT.iata} / {KIX_AIRPORT.icao}
-              </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--green-secondary)' }}>
-                {KIX_AIRPORT.name}
-              </div>
-              <div style={{ fontSize: '0.625rem', color: 'var(--green-dim)', marginTop: '4px' }}>
-                {KIX_AIRPORT.latitude}°N, {KIX_AIRPORT.longitude}°E
-              </div>
-            </div>
-          </Popup>
-        </Marker>
+        {/* Airport markers and range rings */}
+        {AIRPORTS.map(airport => (
+          <span key={airport.icao}>
+            {/* Airport marker */}
+            <Marker
+              position={[airport.latitude, airport.longitude]}
+              icon={airportIcon}
+            >
+              <Popup>
+                <div style={{ fontFamily: "'Courier New', monospace", textAlign: 'center' }}>
+                  <div style={{ fontWeight: 'bold', color: 'var(--green-primary)' }}>
+                    {airport.iata} / {airport.icao}
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--green-secondary)' }}>
+                    {airport.name}
+                  </div>
+                  <div style={{ fontSize: '0.625rem', color: 'var(--green-dim)', marginTop: '4px' }}>
+                    {airport.latitude}°N, {airport.longitude}°E
+                  </div>
+                </div>
+              </Popup>
+            </Marker>
 
-        {/* Airport range rings (optional visual) */}
-        <Circle
-          center={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
-          radius={20000} // 20km
-          pathOptions={{
-            color: RADAR_COLORS.grid,
-            weight: 1,
-            fillOpacity: 0,
-            dashArray: '5, 5'
-          }}
-        />
-        <Circle
-          center={[KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]}
-          radius={40000} // 40km
-          pathOptions={{
-            color: RADAR_COLORS.grid,
-            weight: 1,
-            fillOpacity: 0,
-            dashArray: '5, 5'
-          }}
-        />
+            {/* Range rings - 20km */}
+            <Circle
+              center={[airport.latitude, airport.longitude]}
+              radius={20000}
+              pathOptions={{
+                color: RADAR_COLORS.grid,
+                weight: 1,
+                fillOpacity: 0,
+                dashArray: '5, 5'
+              }}
+            />
+            {/* Range rings - 40km */}
+            <Circle
+              center={[airport.latitude, airport.longitude]}
+              radius={40000}
+              pathOptions={{
+                color: RADAR_COLORS.grid,
+                weight: 1,
+                fillOpacity: 0,
+                dashArray: '5, 5'
+              }}
+            />
+          </span>
+        ))}
 
         {/* Flight trails */}
         {flights.map(flight => (

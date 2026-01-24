@@ -5,33 +5,48 @@
  * Contains KIX airport coordinates, bounding box, and configuration values
  */
 
-// Kansai International Airport (KIX) coordinates
-// Located on an artificial island in Osaka Bay, Japan
-export const KIX_AIRPORT = {
-  name: 'Kansai International Airport',
-  iata: 'KIX',
-  icao: 'RJBB',
-  latitude: 34.4347,
-  longitude: 135.2440,
-  elevation: 26, // feet
-  timezone: 'Asia/Tokyo'
-};
+// Osaka region airports
+// Array of airports to display on the map
+export const AIRPORTS = [
+  {
+    name: 'Kansai International Airport',
+    iata: 'KIX',
+    icao: 'RJBB',
+    latitude: 34.4347,
+    longitude: 135.2440,
+    elevation: 26, // feet
+    timezone: 'Asia/Tokyo'
+  },
+  {
+    name: 'Osaka International Airport (Itami)',
+    iata: 'ITM',
+    icao: 'RJOO',
+    latitude: 34.7855,
+    longitude: 135.4385,
+    elevation: 39, // feet
+    timezone: 'Asia/Tokyo'
+  }
+];
+
+// Legacy export for backward compatibility
+export const KIX_AIRPORT = AIRPORTS[0];
 
 // Bounding box for OpenSky API queries
-// Defines the area around KIX to track aircraft
+// Expanded to cover both KIX and Itami airports
 export const KIX_BOUNDS = {
-  lamin: 34.2,   // South latitude (below the airport)
-  lamax: 34.7,   // North latitude (above the airport)
+  lamin: 34.2,   // South latitude (below KIX)
+  lamax: 34.95,  // North latitude (above Itami)
   lomin: 134.9,  // West longitude (towards Kobe)
-  lomax: 135.6   // East longitude (towards Nara)
+  lomax: 135.7   // East longitude (towards Nara)
 };
 
 // Default map settings
+// Center point between KIX and Itami for balanced view
 export const MAP_CONFIG = {
-  defaultZoom: 10,      // Shows Osaka Bay region
+  defaultZoom: 10,      // Shows both airports
   minZoom: 8,           // Prevents zooming out too far
   maxZoom: 14,          // Maximum zoom level
-  center: [KIX_AIRPORT.latitude, KIX_AIRPORT.longitude]
+  center: [34.61, 135.34]  // Centered between KIX and ITM
 };
 
 // API configuration
