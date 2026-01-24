@@ -87,30 +87,39 @@ export default async function handler(req, res) {
 
   // ===========================================
   // Fetch from Airplanes.live (free, no auth, cloud-friendly)
+  // Retry up to 2 times to handle cold starts
   // ===========================================
-  try {
-    const airplanesUrl = `https://api.airplanes.live/v2/point/${KANSAI_CENTER.lat}/${KANSAI_CENTER.lon}/${SEARCH_RADIUS}`;
+  const airplanesUrl = `https://api.airplanes.live/v2/point/${KANSAI_CENTER.lat}/${KANSAI_CENTER.lon}/${SEARCH_RADIUS}`;
+  const MAX_RETRIES = 2;
 
-    console.log('Fetching from Airplanes.live...');
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      console.log(`Fetching from Airplanes.live (attempt ${attempt}/${MAX_RETRIES})...`);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000); // 12 second timeout
 
-    const response = await fetch(airplanesUrl, {
-      headers: { 'User-Agent': 'OsakaSkyWatch/1.0' },
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
+      const response = await fetch(airplanesUrl, {
+        headers: { 'User-Agent': 'OsakaSkyWatch/1.0' },
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
 
-    if (response.ok) {
-      const data = await response.json();
-      const converted = convertAirplanesLiveToOpenSky(data);
-      console.log('Airplanes.live success, flights:', converted.states?.length || 0);
-      return res.status(200).json(converted);
+      if (response.ok) {
+        const data = await response.json();
+        const converted = convertAirplanesLiveToOpenSky(data);
+        console.log('Airplanes.live success, flights:', converted.states?.length || 0);
+        return res.status(200).json(converted);
+      }
+
+      console.log('Airplanes.live failed with status:', response.status);
+    } catch (error) {
+      console.error(`Airplanes.live attempt ${attempt} error:`, error.name, error.message);
+
+      // If not the last attempt, wait briefly before retrying
+      if (attempt < MAX_RETRIES) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
     }
-
-    console.log('Airplanes.live failed with status:', response.status);
-  } catch (error) {
-    console.error('Airplanes.live error:', error.name, error.message);
   }
 
   // ===========================================
