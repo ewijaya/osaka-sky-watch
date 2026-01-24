@@ -11,6 +11,8 @@ import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-le
 import L from 'leaflet';
 import AircraftMarker from './AircraftMarker';
 import FlightTrail from './FlightTrail';
+import NavaidLayer from './NavaidLayer';
+import NavaidToggle from './NavaidToggle';
 import { MAP_CONFIG, AIRPORTS, RADAR_COLORS } from '../../utils/constants';
 import 'leaflet/dist/leaflet.css';
 
@@ -151,13 +153,17 @@ const styles = {
  * @param {string} props.selectedFlight - ICAO24 of selected flight
  * @param {Function} props.onFlightSelect - Handler for flight selection
  * @param {Function} props.getTrailPositions - Function to get trail for a flight
+ * @param {boolean} props.showNavaids - Whether to show navigation aids
+ * @param {Function} props.onNavaidToggle - Handler for navaid toggle
  * @returns {JSX.Element} Map component
  */
 const FlightMap = ({
   flights,
   selectedFlight,
   onFlightSelect,
-  getTrailPositions
+  getTrailPositions,
+  showNavaids = false,
+  onNavaidToggle
 }) => {
   // Airport icon (created once)
   const airportIcon = createAirportIcon();
@@ -186,6 +192,12 @@ const FlightMap = ({
 
         {/* Re-center button */}
         <CenterButton />
+
+        {/* Navaid toggle button */}
+        <NavaidToggle isActive={showNavaids} onToggle={onNavaidToggle} />
+
+        {/* Navigation aids layer */}
+        <NavaidLayer visible={showNavaids} />
 
         {/* Airport markers and range rings */}
         {AIRPORTS.map(airport => (

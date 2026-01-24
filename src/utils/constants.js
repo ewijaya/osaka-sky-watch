@@ -74,7 +74,7 @@ export const WEATHER_CONFIG = {
 
 // Trail configuration for flight paths
 export const TRAIL_CONFIG = {
-  maxPositions: 5,     // Number of positions to store per aircraft
+  maxPositions: 20,    // Number of positions to store per aircraft (enhanced for track history)
   fadeOpacity: 0.3     // Starting opacity for trail fade
 };
 
@@ -159,4 +159,4 @@ export const TRANSLATIONS = {
 export const BANNER_MESSAGE = 'Hai Alex, ini baru awal. Mau coba bareng?';
 
 // App version
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '2.0.0';

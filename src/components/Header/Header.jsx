@@ -10,6 +10,7 @@ import { APP_VERSION } from '../../utils/constants';
 import RefreshIndicator from './RefreshIndicator';
 import SoundToggle from './SoundToggle';
 import LanguageSelector from './LanguageSelector';
+import ViewModeToggle from './ViewModeToggle';
 
 /**
  * Styles for the header component
@@ -163,6 +164,8 @@ const mobileStyles = `
  * @param {Function} props.onAboutClick - Handler for About button
  * @param {boolean} props.isMuted - Whether sound is muted
  * @param {Function} props.onSoundToggle - Handler for sound toggle
+ * @param {string} props.viewMode - Current view mode ('radar' or 'surface')
+ * @param {Function} props.onViewModeChange - Handler for view mode change
  * @returns {JSX.Element} Header component
  */
 const Header = ({
@@ -174,7 +177,9 @@ const Header = ({
   refreshCount,
   onAboutClick,
   isMuted = true,
-  onSoundToggle
+  onSoundToggle,
+  viewMode = 'radar',
+  onViewModeChange
 }) => {
   const { t } = useTranslation();
 
@@ -193,6 +198,8 @@ const Header = ({
               {t('header.title')}
               <span style={styles.version}>v{APP_VERSION}</span>
             </h1>
+            {/* View mode toggle */}
+            <ViewModeToggle mode={viewMode} onModeChange={onViewModeChange} />
           </div>
 
           {/* Control buttons */}

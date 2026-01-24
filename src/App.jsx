@@ -3,6 +3,7 @@
  *
  * Main application component for Osaka Sky Watch
  * Orchestrates all child components and manages global state
+ * Supports RADAR view (flight tracking) and SURFACE view (runway monitoring)
  */
 
 import { useState, useMemo, useCallback } from 'react';
@@ -14,6 +15,9 @@ import AboutModal from './components/Modal/AboutModal';
 import LoadingSpinner from './components/common/LoadingSpinner';
 import ErrorMessage from './components/common/ErrorMessage';
 import WeatherPanel from './components/Weather/WeatherPanel';
+import RunwayStatusSidebar from './components/Surface/RunwayStatusSidebar';
+import RunwayMap from './components/Surface/RunwayMap';
+import AircraftDetailPanel from './components/Detail/AircraftDetailPanel';
 import { useFlightData } from './hooks/useFlightData';
 import { useWeatherData } from './hooks/useWeatherData';
 import { useSound } from './hooks/useSound';
@@ -79,14 +83,29 @@ function App() {
   // State Management
   // ==========================================
 
+  // View mode: 'radar' (default) or 'surface'
+  const [viewMode, setViewMode] = useLocalStorage('viewMode', 'radar');
+
   // About modal visibility
   const [isAboutOpen, setIsAboutOpen] = useState(false);
 
   // Selected flight (by ICAO24)
   const [selectedFlight, setSelectedFlight] = useState(null);
 
+  // Show aircraft detail panel
+  const [showDetailPanel, setShowDetailPanel] = useState(false);
+
   // Airline filter (persisted to localStorage)
   const [selectedAirline, setSelectedAirline] = useLocalStorage('selectedAirline', 'all');
+
+  // Selected airport for Surface view (ICAO code)
+  const [selectedAirport, setSelectedAirport] = useLocalStorage('selectedAirport', 'RJBB');
+
+  // Mobile drawer expanded state for Surface view
+  const [isMobileExpanded, setIsMobileExpanded] = useState(true);
+
+  // Show navaids on map
+  const [showNavaids, setShowNavaids] = useLocalStorage('showNavaids', false);
 
   // ==========================================
   // Sound Hook
@@ -144,9 +163,30 @@ function App() {
     });
   }, [flights, selectedAirline]);
 
+  // Get selected flight data
+  const selectedFlightData = useMemo(() => {
+    if (!selectedFlight) return null;
+    return flights.find(f => f.icao24 === selectedFlight) || null;
+  }, [selectedFlight, flights]);
+
+  // Get track history for selected flight
+  const selectedFlightHistory = useMemo(() => {
+    if (!selectedFlight) return [];
+    const positions = getTrailPositions(selectedFlight);
+    // Return in reverse order (most recent first)
+    return [...positions].reverse();
+  }, [selectedFlight, getTrailPositions]);
+
   // ==========================================
   // Event Handlers
   // ==========================================
+
+  // Handle view mode change
+  const handleViewModeChange = useCallback((mode) => {
+    setViewMode(mode);
+    // Close detail panel when switching modes
+    setShowDetailPanel(false);
+  }, [setViewMode]);
 
   // Open About modal
   const handleAboutOpen = useCallback(() => {
@@ -160,7 +200,20 @@ function App() {
 
   // Handle flight selection (from sidebar or map)
   const handleFlightSelect = useCallback((icao24) => {
-    setSelectedFlight(prev => prev === icao24 ? null : icao24);
+    if (selectedFlight === icao24) {
+      // If clicking same flight, toggle detail panel
+      setShowDetailPanel(prev => !prev);
+    } else {
+      // New flight selected
+      setSelectedFlight(icao24);
+      setShowDetailPanel(true);
+    }
+  }, [selectedFlight]);
+
+  // Handle back from detail panel
+  const handleDetailBack = useCallback(() => {
+    setShowDetailPanel(false);
+    setSelectedFlight(null);
   }, []);
 
   // Handle airline filter change
@@ -168,7 +221,23 @@ function App() {
     setSelectedAirline(airline);
     // Clear selection if selected flight is filtered out
     setSelectedFlight(null);
+    setShowDetailPanel(false);
   }, [setSelectedAirline]);
+
+  // Handle airport change in Surface view
+  const handleAirportChange = useCallback((icao) => {
+    setSelectedAirport(icao);
+  }, [setSelectedAirport]);
+
+  // Toggle mobile drawer in Surface view
+  const handleMobileToggle = useCallback(() => {
+    setIsMobileExpanded(prev => !prev);
+  }, []);
+
+  // Toggle navaid layer
+  const handleNavaidToggle = useCallback(() => {
+    setShowNavaids(prev => !prev);
+  }, [setShowNavaids]);
 
   // ==========================================
   // Render
@@ -190,58 +259,115 @@ function App() {
         onAboutClick={handleAboutOpen}
         isMuted={isMuted}
         onSoundToggle={toggleMute}
+        viewMode={viewMode}
+        onViewModeChange={handleViewModeChange}
       />
 
       {/* Main content area */}
       <main style={styles.main}>
-        {/* Sidebar with flight list */}
-        <Sidebar
-          flights={flights}
-          filteredFlights={filteredFlights}
-          selectedAirline={selectedAirline}
-          onAirlineChange={handleAirlineChange}
-          selectedFlight={selectedFlight}
-          onFlightSelect={handleFlightSelect}
-        />
-
-        {/* Map container */}
-        <div style={styles.mapContainer}>
-          {/* Loading overlay for initial load */}
-          {isLoading && (
-            <div style={styles.loadingOverlay}>
-              <LoadingSpinner />
-            </div>
-          )}
-
-          {/* Flight map */}
-          {!isLoading && (
-            <FlightMap
-              flights={filteredFlights}
-              selectedFlight={selectedFlight}
-              onFlightSelect={handleFlightSelect}
-              getTrailPositions={getTrailPositions}
-            />
-          )}
-
-          {/* Error message overlay */}
-          {error && (
-            <div style={styles.errorOverlay}>
-              <ErrorMessage
-                message={t(error)}
-                onRetry={refreshData}
+        {/* RADAR VIEW */}
+        {viewMode === 'radar' && (
+          <>
+            {/* Sidebar - show detail panel or flight list */}
+            {showDetailPanel && selectedFlightData ? (
+              <AircraftDetailPanel
+                flight={selectedFlightData}
+                trackHistory={selectedFlightHistory}
+                onBack={handleDetailBack}
               />
-            </div>
-          )}
+            ) : (
+              <Sidebar
+                flights={flights}
+                filteredFlights={filteredFlights}
+                selectedAirline={selectedAirline}
+                onAirlineChange={handleAirlineChange}
+                selectedFlight={selectedFlight}
+                onFlightSelect={handleFlightSelect}
+              />
+            )}
 
-          {/* Weather panel */}
-          {!isLoading && (
-            <WeatherPanel
-              weather={weather}
-              isLoading={weatherLoading}
-              error={weatherError}
+            {/* Map container */}
+            <div style={styles.mapContainer}>
+              {/* Loading overlay for initial load */}
+              {isLoading && (
+                <div style={styles.loadingOverlay}>
+                  <LoadingSpinner />
+                </div>
+              )}
+
+              {/* Flight map */}
+              {!isLoading && (
+                <FlightMap
+                  flights={filteredFlights}
+                  selectedFlight={selectedFlight}
+                  onFlightSelect={handleFlightSelect}
+                  getTrailPositions={getTrailPositions}
+                  showNavaids={showNavaids}
+                  onNavaidToggle={handleNavaidToggle}
+                />
+              )}
+
+              {/* Error message overlay */}
+              {error && (
+                <div style={styles.errorOverlay}>
+                  <ErrorMessage
+                    message={t(error)}
+                    onRetry={refreshData}
+                  />
+                </div>
+              )}
+
+              {/* Weather panel */}
+              {!isLoading && (
+                <WeatherPanel
+                  weather={weather}
+                  isLoading={weatherLoading}
+                  error={weatherError}
+                />
+              )}
+            </div>
+          </>
+        )}
+
+        {/* SURFACE VIEW */}
+        {viewMode === 'surface' && (
+          <>
+            {/* Runway status sidebar */}
+            <RunwayStatusSidebar
+              selectedAirport={selectedAirport}
+              onAirportChange={handleAirportChange}
+              flights={flights}
+              isMobileExpanded={isMobileExpanded}
+              onMobileToggle={handleMobileToggle}
             />
-          )}
-        </div>
+
+            {/* Runway map */}
+            <div style={styles.mapContainer}>
+              {isLoading && (
+                <div style={styles.loadingOverlay}>
+                  <LoadingSpinner />
+                </div>
+              )}
+
+              {!isLoading && (
+                <RunwayMap
+                  selectedAirport={selectedAirport}
+                  flights={flights}
+                />
+              )}
+
+              {/* Error message overlay */}
+              {error && (
+                <div style={styles.errorOverlay}>
+                  <ErrorMessage
+                    message={t(error)}
+                    onRetry={refreshData}
+                  />
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </main>
 
       {/* About modal */}

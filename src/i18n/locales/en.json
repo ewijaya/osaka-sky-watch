@@ -76,6 +76,58 @@
     "quote": "Look how the floor of heaven is thick inlaid with patines of bright gold",
     "attribution": "The Merchant of Venice"
   },
+  "viewMode": {
+    "radar": "RADAR",
+    "surface": "SURFACE"
+  },
+  "surface": {
+    "title": "Runway Status",
+    "selectAirport": "Select Airport",
+    "runway": "Runway",
+    "clear": "Clear",
+    "occupied": "Occupied",
+    "multiple": "Multiple Traffic",
+    "alert": "Alert",
+    "aircraft": "aircraft",
+    "crossing": "Crossing",
+    "landing": "Landing",
+    "takeoff": "Takeoff",
+    "taxiing": "Taxiing",
+    "holding": "Holding",
+    "speed": "Speed",
+    "heading": "Heading"
+  },
+  "detail": {
+    "back": "Back",
+    "position": "Position",
+    "transponder": "Transponder",
+    "trackHistory": "Track History",
+    "latitude": "LAT",
+    "longitude": "LON",
+    "altitude": "ALT",
+    "groundSpeed": "GND SPD",
+    "track": "TRACK",
+    "verticalSpeed": "V/S",
+    "icao24": "ICAO24",
+    "squawk": "SQUAWK",
+    "registration": "REG",
+    "aircraftType": "TYPE",
+    "noHistory": "No track history available"
+  },
+  "navaid": {
+    "toggle": "Navaids",
+    "vor": "VOR",
+    "ndb": "NDB",
+    "dme": "DME",
+    "waypoint": "Waypoint"
+  },
+  "legend": {
+    "title": "Legend",
+    "clear": "Clear",
+    "occupied": "Occupied",
+    "multiple": "Multiple",
+    "alert": "Alert"
+  },
   "weatherCodes": {
     "clear": "Clear",
     "partlyClear": "Partly Clear",

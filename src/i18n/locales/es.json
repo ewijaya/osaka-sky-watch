@@ -76,6 +76,58 @@
     "quote": "Con cariño para Don Ramón: los aviones pasan, pero tu bendición permanece",
     "attribution": ""
   },
+  "viewMode": {
+    "radar": "RADAR",
+    "surface": "SUPERFICIE"
+  },
+  "surface": {
+    "title": "Estado de Pista",
+    "selectAirport": "Seleccionar Aeropuerto",
+    "runway": "Pista",
+    "clear": "Libre",
+    "occupied": "Ocupada",
+    "multiple": "Tráfico Múltiple",
+    "alert": "Alerta",
+    "aircraft": "aeronave",
+    "crossing": "Cruzando",
+    "landing": "Aterrizando",
+    "takeoff": "Despegando",
+    "taxiing": "Rodando",
+    "holding": "Esperando",
+    "speed": "Velocidad",
+    "heading": "Rumbo"
+  },
+  "detail": {
+    "back": "Volver",
+    "position": "Posición",
+    "transponder": "Transpondedor",
+    "trackHistory": "Historial de Ruta",
+    "latitude": "LAT",
+    "longitude": "LON",
+    "altitude": "ALT",
+    "groundSpeed": "VEL GND",
+    "track": "RUMBO",
+    "verticalSpeed": "V/S",
+    "icao24": "ICAO24",
+    "squawk": "SQUAWK",
+    "registration": "REG",
+    "aircraftType": "TIPO",
+    "noHistory": "Sin historial de ruta disponible"
+  },
+  "navaid": {
+    "toggle": "Radioayudas",
+    "vor": "VOR",
+    "ndb": "NDB",
+    "dme": "DME",
+    "waypoint": "Waypoint"
+  },
+  "legend": {
+    "title": "Leyenda",
+    "clear": "Libre",
+    "occupied": "Ocupada",
+    "multiple": "Múltiple",
+    "alert": "Alerta"
+  },
   "weatherCodes": {
     "clear": "Despejado",
     "partlyClear": "Parcialmente Despejado",
