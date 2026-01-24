@@ -1,103 +1,21 @@
 /**
  * api.js
  *
- * OpenSky Network API integration
- * Supports both Basic Auth (username/password) and OAuth2 (client_id/client_secret)
+ * OpenSky Network API integration via serverless proxy
+ * The proxy handles authentication server-side to avoid CORS issues
  *
  * OpenSky API Documentation: https://openskynetwork.github.io/opensky-api/
  */
 
-import { KIX_BOUNDS, API_CONFIG } from './constants';
-
-// Token cache for OAuth2
-let tokenCache = {
-  accessToken: null,
-  expiresAt: 0
-};
-
 /**
- * Gets authentication header - tries Basic Auth first, then OAuth2
- *
- * @returns {Promise<string|null>} Auth header value or null if no credentials
- */
-export const getAuthHeader = async () => {
-  // Try Basic Auth first (username/password)
-  const username = import.meta.env.VITE_OPENSKY_USERNAME;
-  const password = import.meta.env.VITE_OPENSKY_PASSWORD;
-
-  if (username && password) {
-    const credentials = btoa(`${username}:${password}`);
-    return `Basic ${credentials}`;
-  }
-
-  // Try OAuth2 (client_id/client_secret)
-  const clientId = import.meta.env.VITE_OPENSKY_CLIENT_ID;
-  const clientSecret = import.meta.env.VITE_OPENSKY_CLIENT_SECRET;
-
-  if (clientId && clientSecret) {
-    // Check if we have a valid cached token
-    const now = Date.now();
-    if (tokenCache.accessToken && now < tokenCache.expiresAt) {
-      return `Bearer ${tokenCache.accessToken}`;
-    }
-
-    try {
-      const tokenUrl = 'https://opensky-network.org/auth/token';
-      const response = await fetch(tokenUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          grant_type: 'client_credentials',
-          client_id: clientId,
-          client_secret: clientSecret,
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        const expiresIn = data.expires_in || 1800;
-        tokenCache = {
-          accessToken: data.access_token,
-          expiresAt: now + (expiresIn - (API_CONFIG.tokenExpiryBuffer || 60)) * 1000
-        };
-        return `Bearer ${tokenCache.accessToken}`;
-      }
-    } catch (error) {
-      console.error('OAuth2 token fetch failed:', error);
-    }
-  }
-
-  console.log('No OpenSky credentials found, using anonymous access');
-  return null;
-};
-
-/**
- * Fetches flight data from OpenSky Network API
- * Returns aircraft within the KIX bounding box
+ * Fetches flight data via the serverless proxy
+ * The proxy handles authentication and returns data from OpenSky API
  *
  * @returns {Promise<Object>} API response with time and states array
  * @throws {Error} On network failure or API error
  */
 export const fetchFlightData = async () => {
-  // Get auth header (Basic or Bearer, or null for anonymous)
-  const authHeader = await getAuthHeader();
-
-  // Build URL with bounding box parameters
-  const url = new URL('https://opensky-network.org/api/states/all');
-  url.searchParams.append('lamin', KIX_BOUNDS.lamin);
-  url.searchParams.append('lamax', KIX_BOUNDS.lamax);
-  url.searchParams.append('lomin', KIX_BOUNDS.lomin);
-  url.searchParams.append('lomax', KIX_BOUNDS.lomax);
-
-  // Build headers
-  const headers = {};
-  if (authHeader) {
-    headers['Authorization'] = authHeader;
-  }
-
-  const response = await fetch(url.toString(), { headers });
+  const response = await fetch('/api/flights');
 
   // Handle rate limiting
   if (response.status === 429) {
@@ -106,22 +24,9 @@ export const fetchFlightData = async () => {
     throw error;
   }
 
-  // Handle authentication errors
-  if (response.status === 401 || response.status === 403) {
-    // Clear cached token
-    tokenCache = { accessToken: null, expiresAt: 0 };
-    console.warn('Authentication failed, falling back to anonymous access');
-
-    // Retry without auth
-    const retryResponse = await fetch(url.toString());
-    if (!retryResponse.ok) {
-      throw new Error(`API Error: ${retryResponse.status}`);
-    }
-    return retryResponse.json();
-  }
-
   if (!response.ok) {
-    throw new Error(`API Error: ${response.status}`);
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `API Error: ${response.status}`);
   }
 
   return response.json();
