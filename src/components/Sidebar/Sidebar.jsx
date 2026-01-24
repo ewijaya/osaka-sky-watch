@@ -67,11 +67,12 @@ const styles = {
     bottom: 0,
     left: 0,
     right: 0,
-    height: 'var(--mobile-drawer-height)',
+    height: '300px',
     backgroundColor: 'var(--bg-panel)',
-    borderTop: '1px solid var(--green-grid)',
+    borderTop: '2px solid var(--green-primary)',
+    display: 'flex',
     flexDirection: 'column',
-    zIndex: 100,
+    zIndex: 1001,
     transition: 'transform 300ms ease'
   },
 
@@ -98,15 +99,14 @@ const styles = {
 
 // CSS for responsive behavior
 const responsiveStyles = `
-  .sidebar-mobile {
-    display: none;
+  @media (min-width: 768px) {
+    .sidebar-mobile {
+      display: none !important;
+    }
   }
   @media (max-width: 767px) {
     .sidebar-desktop {
       display: none !important;
-    }
-    .sidebar-mobile {
-      display: flex !important;
     }
   }
 `;
