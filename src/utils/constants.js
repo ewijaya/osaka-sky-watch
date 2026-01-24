@@ -68,6 +68,36 @@ export const RADAR_COLORS = {
   stale: '#666666'            // Stale/old data
 };
 
+// Altitude-based color palette for aircraft
+// Creates an elegant gradient from low to high altitude
+export const ALTITUDE_COLORS = {
+  ground: '#9ca3af',          // Gray - on ground
+  veryLow: '#4ade80',         // Green - < 5,000 ft
+  low: '#22d3ee',             // Cyan - 5,000 - 15,000 ft
+  medium: '#60a5fa',          // Blue - 15,000 - 25,000 ft
+  high: '#a78bfa',            // Purple - 25,000 - 35,000 ft
+  veryHigh: '#f472b6'         // Pink - > 35,000 ft
+};
+
+/**
+ * Get color based on altitude
+ * @param {number} altitudeMeters - Altitude in meters
+ * @param {boolean} onGround - Whether aircraft is on ground
+ * @returns {string} Hex color code
+ */
+export const getAltitudeColor = (altitudeMeters, onGround) => {
+  if (onGround) return ALTITUDE_COLORS.ground;
+
+  // Convert meters to feet
+  const altitudeFeet = altitudeMeters * 3.28084;
+
+  if (altitudeFeet < 5000) return ALTITUDE_COLORS.veryLow;
+  if (altitudeFeet < 15000) return ALTITUDE_COLORS.low;
+  if (altitudeFeet < 25000) return ALTITUDE_COLORS.medium;
+  if (altitudeFeet < 35000) return ALTITUDE_COLORS.high;
+  return ALTITUDE_COLORS.veryHigh;
+};
+
 // Indonesian translations for UI text
 // See PRD Appendix C for complete reference
 export const TRANSLATIONS = {

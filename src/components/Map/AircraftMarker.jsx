@@ -16,54 +16,73 @@ import {
   formatHeading,
   isDataStale
 } from '../../utils/formatters';
-import { TRANSLATIONS, RADAR_COLORS } from '../../utils/constants';
+import { TRANSLATIONS, RADAR_COLORS, getAltitudeColor } from '../../utils/constants';
 
 /**
  * Creates a rotated aircraft icon as SVG
- * The icon is a simple triangle pointing up, rotated by heading
+ * Uses airplane silhouette colored by altitude
  *
  * @param {number} heading - Aircraft heading in degrees (0-360)
  * @param {boolean} onGround - Whether aircraft is on ground
  * @param {boolean} isStale - Whether position data is stale
  * @param {boolean} isSelected - Whether this aircraft is selected
+ * @param {number} altitude - Aircraft altitude in meters
  * @returns {L.DivIcon} Leaflet DivIcon with rotated SVG
  */
-const createAircraftIcon = (heading, onGround, isStale, isSelected) => {
-  // Determine color based on state
-  let color = RADAR_COLORS.primary; // Default green
+const createAircraftIcon = (heading, onGround, isStale, isSelected, altitude) => {
+  // Determine color based on altitude (or stale state)
+  let color;
   if (isStale) {
     color = RADAR_COLORS.stale;
-  } else if (onGround) {
-    color = RADAR_COLORS.dim;
-  } else if (isSelected) {
-    color = RADAR_COLORS.highlight;
+  } else {
+    color = getAltitudeColor(altitude, onGround);
   }
+
+  // Brighter version for selection highlight
+  const strokeColor = isSelected ? '#ffffff' : 'none';
+  const strokeWidth = isSelected ? '1' : '0';
 
   // Glow effect for selected/active aircraft
   const glow = isSelected
-    ? `filter: drop-shadow(0 0 4px ${color}) drop-shadow(0 0 8px ${color});`
-    : isStale || onGround
+    ? `filter: drop-shadow(0 0 4px ${color}) drop-shadow(0 0 8px ${color}) drop-shadow(0 0 12px ${color});`
+    : isStale
       ? ''
       : `filter: drop-shadow(0 0 3px ${color});`;
 
-  // SVG arrow/triangle pointing up
-  // Rotate transform is applied to point in heading direction
+  // SVG airplane silhouette pointing up
+  // Clean, recognizable airplane shape
   const svg = `
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+    <svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
          style="transform: rotate(${heading || 0}deg); ${glow}">
-      <path d="M12 2 L18 20 L12 16 L6 20 Z"
+      <path d="M12 2
+               L12 8
+               L4 14
+               L4 16
+               L12 13
+               L12 19
+               L9 21
+               L9 22
+               L12 21
+               L15 22
+               L15 21
+               L12 19
+               L12 13
+               L20 16
+               L20 14
+               L12 8
+               L12 2 Z"
             fill="${color}"
-            stroke="${isSelected ? RADAR_COLORS.highlight : 'none'}"
-            stroke-width="1"/>
+            stroke="${strokeColor}"
+            stroke-width="${strokeWidth}"/>
     </svg>
   `;
 
   return L.divIcon({
     html: svg,
     className: 'aircraft-icon',
-    iconSize: [24, 24],
-    iconAnchor: [12, 12], // Center of the icon
-    popupAnchor: [0, -12] // Popup appears above
+    iconSize: [28, 28],
+    iconAnchor: [14, 14], // Center of the icon
+    popupAnchor: [0, -14] // Popup appears above
   });
 };
 
@@ -144,12 +163,13 @@ const AircraftMarker = ({ flight, isSelected, onClick }) => {
   // Check if data is stale
   const stale = isDataStale(flight.lastContact);
 
-  // Create icon
+  // Create icon with altitude-based coloring
   const icon = createAircraftIcon(
     flight.trueTrack,
     flight.onGround,
     stale,
-    isSelected
+    isSelected,
+    flight.baroAltitude
   );
 
   // Position for marker
