@@ -120,38 +120,14 @@ const styles = {
 
   statValue: {
     color: 'var(--green-primary)'
-  },
-
-  // Mobile hamburger menu
-  menuButton: {
-    display: 'none'
   }
 };
 
-// Mobile styles media query would be applied via className in real app
+// Mobile styles - keep controls always visible, hide hamburger menu
 const mobileStyles = `
   @media (max-width: 767px) {
     .header-menu-button {
-      display: flex !important;
-    }
-    .header-controls {
       display: none !important;
-    }
-    .header-controls.open {
-      display: flex !important;
-      position: absolute;
-      top: 60px;
-      right: 12px;
-      background: var(--bg-panel);
-      padding: 12px;
-      border: 1px solid var(--green-grid);
-      flex-direction: column;
-      gap: 8px;
-      z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    }
-    .header-top-row {
-      position: relative;
     }
   }
 `;
@@ -166,8 +142,6 @@ const mobileStyles = `
  * @param {boolean} props.isRefreshing - Whether data is currently being fetched
  * @param {number} props.refreshCount - Counter for refresh cycles
  * @param {Function} props.onAboutClick - Handler for About button
- * @param {Function} props.onMenuClick - Handler for mobile menu
- * @param {boolean} props.isMobileMenuOpen - Whether mobile menu is open
  * @param {boolean} props.isMuted - Whether sound is muted
  * @param {Function} props.onSoundToggle - Handler for sound toggle
  * @returns {JSX.Element} Header component
@@ -179,8 +153,6 @@ const Header = ({
   isRefreshing,
   refreshCount,
   onAboutClick,
-  onMenuClick,
-  isMobileMenuOpen = false,
   isMuted = true,
   onSoundToggle
 }) => {
@@ -191,7 +163,7 @@ const Header = ({
 
       <header style={styles.header}>
         {/* Top row: Title and controls */}
-        <div style={styles.topRow} className="header-top-row">
+        <div style={styles.topRow}>
           {/* Logo and title */}
           <div style={styles.titleSection}>
             <div style={styles.logo} />
@@ -202,7 +174,7 @@ const Header = ({
           </div>
 
           {/* Control buttons */}
-          <div style={styles.controls} className={`header-controls${isMobileMenuOpen ? ' open' : ''}`}>
+          <div style={styles.controls}>
             {/* Sound toggle button */}
             <SoundToggle isMuted={isMuted} onToggle={onSoundToggle} />
 
@@ -223,16 +195,6 @@ const Header = ({
               ?
             </button>
           </div>
-
-          {/* Mobile menu button */}
-          <button
-            style={{ ...styles.button, ...styles.menuButton }}
-            className="header-menu-button"
-            onClick={onMenuClick}
-            title="Menu"
-          >
-            ≡
-          </button>
         </div>
 
         {/* Banner message for Alex */}

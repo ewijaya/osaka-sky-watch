@@ -85,9 +85,6 @@ function App() {
   // Airline filter (persisted to localStorage)
   const [selectedAirline, setSelectedAirline] = useLocalStorage('selectedAirline', 'all');
 
-  // Mobile menu state
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   // ==========================================
   // Sound Hook
   // ==========================================
@@ -169,11 +166,6 @@ function App() {
     setSelectedFlight(null);
   }, [setSelectedAirline]);
 
-  // Toggle mobile menu
-  const handleMobileMenuToggle = useCallback(() => {
-    setIsMobileMenuOpen(prev => !prev);
-  }, []);
-
   // ==========================================
   // Render
   // ==========================================
@@ -191,8 +183,6 @@ function App() {
         isRefreshing={isRefreshing}
         refreshCount={refreshCount}
         onAboutClick={handleAboutOpen}
-        onMenuClick={handleMobileMenuToggle}
-        isMobileMenuOpen={isMobileMenuOpen}
         isMuted={isMuted}
         onSoundToggle={toggleMute}
       />
