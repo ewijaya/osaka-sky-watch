@@ -44,6 +44,45 @@
   --glow-text: 0 0 5px var(--green-primary), 0 0 10px var(--green-primary);
   --glow-strong: 0 0 10px var(--green-primary), 0 0 20px var(--green-primary);
   --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+  /* Map tile filter (dark mode) */
+  --map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.6) contrast(1.2) saturate(0.3);
+
+  /* CRT overlay opacity */
+  --crt-opacity: 1;
+}
+
+/* Light theme overrides */
+[data-theme="light"] {
+  /* Background colors - light aviation gray palette */
+  --bg-darkest: #e8eef4;
+  --bg-panel: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-hover: #dde4eb;
+
+  /* Blue/teal palette - modern aviation inspired */
+  --green-primary: #0066cc;
+  --green-secondary: #0052a3;
+  --green-dim: #6699cc;
+  --green-grid: #b3cce6;
+  --green-highlight: #0077ee;
+  --green-glow: rgba(0, 102, 204, 0.2);
+
+  /* Status colors - adjusted for light background */
+  --color-warning: #d97706;
+  --color-stale: #9ca3af;
+  --color-error: #dc2626;
+
+  /* Shadows and effects - softer for light mode */
+  --glow-text: 0 0 2px var(--green-primary);
+  --glow-strong: 0 0 4px var(--green-primary);
+  --shadow-panel: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  /* Map tile filter (light mode - minimal filter) */
+  --map-tile-filter: brightness(1) contrast(1);
+
+  /* CRT overlay - hidden in light mode */
+  --crt-opacity: 0;
 }
 
 /* ============================================
@@ -90,6 +129,8 @@ body {
     transparent 1px,
     transparent 2px
   );
+  opacity: var(--crt-opacity);
+  transition: opacity 300ms ease;
 }
 
 /* ============================================
@@ -224,9 +265,10 @@ select:focus {
   font-family: var(--font-mono) !important;
 }
 
-/* Dark tiles filter */
+/* Map tiles filter - controlled by theme */
 .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.6) contrast(1.2) saturate(0.3);
+  filter: var(--map-tile-filter);
+  transition: filter 300ms ease;
 }
 
 /* Custom popup styling */

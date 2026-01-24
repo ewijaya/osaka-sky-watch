@@ -68,6 +68,10 @@
     "mute": "Silenciar sonido",
     "unmute": "Activar sonido"
   },
+  "theme": {
+    "dark": "Modo oscuro",
+    "light": "Modo claro"
+  },
   "language": {
     "select": "Idioma",
     "current": "ES"

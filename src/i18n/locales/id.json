@@ -68,6 +68,10 @@
     "mute": "Matikan suara",
     "unmute": "Nyalakan suara"
   },
+  "theme": {
+    "dark": "Mode gelap",
+    "light": "Mode terang"
+  },
   "language": {
     "select": "Bahasa",
     "current": "ID"

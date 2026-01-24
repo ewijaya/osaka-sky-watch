@@ -6,7 +6,7 @@
  * Supports RADAR view (flight tracking) and SURFACE view (runway monitoring)
  */
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Header from './components/Header/Header';
 import Sidebar from './components/Sidebar/Sidebar';
@@ -106,6 +106,19 @@ function App() {
 
   // Show navaids on map
   const [showNavaids, setShowNavaids] = useLocalStorage('showNavaids', false);
+
+  // Theme mode: 'dark' (default) or 'light'
+  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+
+  // Apply theme to document root
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  // Toggle theme handler
+  const handleThemeToggle = useCallback(() => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  }, [setTheme]);
 
   // ==========================================
   // Sound Hook
@@ -261,6 +274,8 @@ function App() {
         onSoundToggle={toggleMute}
         viewMode={viewMode}
         onViewModeChange={handleViewModeChange}
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
       />
 
       {/* Main content area */}

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { APP_VERSION } from '../../utils/constants';
 import RefreshIndicator from './RefreshIndicator';
 import SoundToggle from './SoundToggle';
+import ThemeToggle from './ThemeToggle';
 import LanguageSelector from './LanguageSelector';
 import ViewModeToggle from './ViewModeToggle';
 
@@ -166,6 +167,8 @@ const mobileStyles = `
  * @param {Function} props.onSoundToggle - Handler for sound toggle
  * @param {string} props.viewMode - Current view mode ('radar' or 'surface')
  * @param {Function} props.onViewModeChange - Handler for view mode change
+ * @param {string} props.theme - Current theme ('dark' or 'light')
+ * @param {Function} props.onThemeToggle - Handler for theme toggle
  * @returns {JSX.Element} Header component
  */
 const Header = ({
@@ -179,7 +182,9 @@ const Header = ({
   isMuted = true,
   onSoundToggle,
   viewMode = 'radar',
-  onViewModeChange
+  onViewModeChange,
+  theme = 'dark',
+  onThemeToggle
 }) => {
   const { t } = useTranslation();
 
@@ -206,6 +211,9 @@ const Header = ({
           <div style={styles.controls}>
             {/* Language selector */}
             <LanguageSelector />
+
+            {/* Theme toggle button */}
+            <ThemeToggle theme={theme} onToggle={onThemeToggle} />
 
             {/* Sound toggle button */}
             <SoundToggle isMuted={isMuted} onToggle={onSoundToggle} />

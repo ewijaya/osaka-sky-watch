@@ -68,6 +68,10 @@
     "mute": "サウンドオフ",
     "unmute": "サウンドオン"
   },
+  "theme": {
+    "dark": "ダークモード",
+    "light": "ライトモード"
+  },
   "language": {
     "select": "言語",
     "current": "JA"

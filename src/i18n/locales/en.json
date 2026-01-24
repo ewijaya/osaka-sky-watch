@@ -68,6 +68,10 @@
     "mute": "Mute sound",
     "unmute": "Unmute sound"
   },
+  "theme": {
+    "dark": "Dark mode",
+    "light": "Light mode"
+  },
   "language": {
     "select": "Language",
     "current": "EN"
