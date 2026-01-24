@@ -2,144 +2,143 @@
  * navaids.js
  *
  * Navigation aids (VOR, NDB, DME) for Kansai region
- * Source: OurAirports (https://ourairports.com/data/)
+ * Source: OurAirports (https://ourairports.com/data/) - Downloaded 2026-01-24
  *
  * These are used for aircraft navigation and approach procedures
+ * Coordinates are actual positions from OurAirports navaids.csv
  */
 
 export const NAVAIDS = [
-  // VORs (VHF Omnidirectional Range)
+  // VOR-DME stations (VHF Omnidirectional Range with Distance Measuring Equipment)
   {
     id: 'KNE',
     name: 'Kansai',
     type: 'VOR-DME',
-    frequency: '114.50',
-    latitude: 34.4275,
-    longitude: 135.2531,
-    elevation_ft: 26,
+    frequency: '111.80',
+    latitude: 34.43009948730469,
+    longitude: 135.2519989013672,
+    elevation_ft: 42,
     associated_airport: 'RJBB'
   },
   {
-    id: 'ITE',
-    name: 'Itami',
+    id: 'KCE',
+    name: 'Kobe',
     type: 'VOR-DME',
-    frequency: '113.90',
-    latitude: 34.7853,
-    longitude: 135.4383,
-    elevation_ft: 39,
-    associated_airport: 'RJOO'
+    frequency: '111.25',
+    latitude: 34.63100051879883,
+    longitude: 135.22799682617188,
+    elevation_ft: 44,
+    associated_airport: 'RJBE'
   },
   {
     id: 'OWE',
-    name: 'Osaka West',
+    name: 'Osaka',
     type: 'VOR-DME',
-    frequency: '116.00',
-    latitude: 34.6033,
-    longitude: 135.0056,
-    elevation_ft: null,
+    frequency: '113.90',
+    latitude: 34.7760009765625,
+    longitude: 135.45199584960938,
+    elevation_ft: 76,
+    associated_airport: 'RJOO'
+  },
+  {
+    id: 'CUE',
+    name: 'Otsu',
+    type: 'VOR-DME',
+    frequency: '117.10',
+    latitude: 35.016998291015625,
+    longitude: 135.8260040283203,
+    elevation_ft: 1576,
     associated_airport: null
   },
   {
-    id: 'YME',
-    name: 'Yamate',
+    id: 'SIE',
+    name: 'Shigi',
     type: 'VOR-DME',
-    frequency: '115.20',
-    latitude: 34.5900,
-    longitude: 135.5500,
-    elevation_ft: null,
-    associated_airport: null
+    frequency: '111.60',
+    latitude: 34.62839889526367,
+    longitude: 135.66200256347656,
+    elevation_ft: 1494,
+    associated_airport: 'RJBB'
   },
   {
-    id: 'KCC',
-    name: 'Kobe',
+    id: 'SKE',
+    name: 'Shinoda',
     type: 'VOR-DME',
-    frequency: '117.40',
-    latitude: 34.6328,
-    longitude: 135.2239,
-    elevation_ft: 22,
-    associated_airport: 'RJBE'
+    frequency: '112.30',
+    latitude: 34.49190139770508,
+    longitude: 135.447998046875,
+    elevation_ft: 244,
+    associated_airport: 'RJBB'
+  },
+  {
+    id: 'TME',
+    name: 'Tomo',
+    type: 'VOR-DME',
+    frequency: '116.40',
+    latitude: 34.280399322509766,
+    longitude: 135.00599670410156,
+    elevation_ft: 425,
+    associated_airport: 'RJBB'
+  },
+  {
+    id: 'YOE',
+    name: 'Yao',
+    type: 'VOR-DME',
+    frequency: '114.60',
+    latitude: 34.5984992980957,
+    longitude: 135.593994140625,
+    elevation_ft: 101,
+    associated_airport: 'RJOY'
   },
 
   // NDBs (Non-Directional Beacons)
   {
     id: 'KN',
-    name: 'Kansai NDB',
+    name: 'Kansai',
     type: 'NDB',
-    frequency: '365',
-    latitude: 34.4100,
-    longitude: 135.2100,
+    frequency: '346',
+    latitude: 34.49509811401367,
+    longitude: 135.34500122070312,
     elevation_ft: null,
     associated_airport: 'RJBB'
   },
   {
-    id: 'IT',
-    name: 'Itami NDB',
+    id: 'OW',
+    name: 'Itami',
     type: 'NDB',
-    frequency: '338',
-    latitude: 34.7750,
-    longitude: 135.4600,
-    elevation_ft: null,
-    associated_airport: 'RJOO'
-  },
-
-  // Waypoints (major ones used for approaches)
-  {
-    id: 'MAYAH',
-    name: 'Mayah',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.5833,
-    longitude: 135.1333,
-    elevation_ft: null,
-    associated_airport: 'RJBB'
-  },
-  {
-    id: 'ALISA',
-    name: 'Alisa',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.3500,
-    longitude: 135.3167,
-    elevation_ft: null,
-    associated_airport: 'RJBB'
-  },
-  {
-    id: 'BERTH',
-    name: 'Berth',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.5000,
-    longitude: 135.4500,
+    frequency: '211',
+    latitude: 34.80550003051758,
+    longitude: 135.4040069580078,
     elevation_ft: null,
     associated_airport: 'RJOO'
   },
   {
-    id: 'CANDY',
-    name: 'Candy',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.7000,
-    longitude: 135.3000,
+    id: 'RK',
+    name: 'Osaka',
+    type: 'NDB',
+    frequency: '340',
+    latitude: 34.686500549316406,
+    longitude: 135.55099487304688,
     elevation_ft: null,
-    associated_airport: null
+    associated_airport: 'RJOO'
   },
   {
-    id: 'DOLLY',
-    name: 'Dolly',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.4833,
-    longitude: 135.0833,
+    id: 'SK',
+    name: 'Shinoda',
+    type: 'NDB',
+    frequency: '219',
+    latitude: 34.49129867553711,
+    longitude: 135.44400024414062,
     elevation_ft: null,
-    associated_airport: 'RJBE'
+    associated_airport: 'RJOY'
   },
   {
-    id: 'EVIAN',
-    name: 'Evian',
-    type: 'WAYPOINT',
-    frequency: null,
-    latitude: 34.6500,
-    longitude: 135.5333,
+    id: 'CU',
+    name: 'Otsu',
+    type: 'NDB',
+    frequency: '368',
+    latitude: 35.05030059814453,
+    longitude: 135.87100219726562,
     elevation_ft: null,
     associated_airport: null
   }

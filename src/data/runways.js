@@ -2,14 +2,15 @@
  * runways.js
  *
  * Runway data for Kansai region airports (KIX, ITM, UKB)
- * Source: OurAirports (https://ourairports.com/data/)
+ * Source: OurAirports (https://ourairports.com/data/) - Downloaded 2026-01-24
  *
- * Coordinates are threshold positions for each runway end
+ * Coordinates are actual threshold positions from OurAirports runways.csv
  * Width is used to calculate the runway polygon
  */
 
 export const RUNWAYS = {
   // Kansai International Airport (RJBB/KIX)
+  // OurAirports airport_ref: 5536
   RJBB: {
     name: 'Kansai International Airport',
     iata: 'KIX',
@@ -19,27 +20,29 @@ export const RUNWAYS = {
         id: '06L/24R',
         name1: '06L',
         name2: '24R',
-        length_ft: 11811,
-        width_ft: 197,
+        length_ft: 13123,
+        width_ft: 196,
         surface: 'Asphalt',
-        // Threshold coordinates
-        threshold1: { lat: 34.427442, lon: 135.230167, heading: 60 },  // 06L
-        threshold2: { lat: 34.442833, lon: 135.263500, heading: 240 }, // 24R
+        // Actual threshold coordinates from OurAirports
+        threshold1: { lat: 34.42850112915039, lon: 135.20616149902344, heading: 51 },   // 06L
+        threshold2: { lat: 34.451332092285156, lon: 135.24000549316406, heading: 231 }, // 24R
       },
       {
         id: '06R/24L',
         name1: '06R',
         name2: '24L',
-        length_ft: 13123,
-        width_ft: 197,
+        length_ft: 11483,
+        width_ft: 196,
         surface: 'Asphalt',
-        threshold1: { lat: 34.434167, lon: 135.222333, heading: 60 },  // 06R
-        threshold2: { lat: 34.451500, lon: 135.259833, heading: 240 }, // 24L
+        // Actual threshold coordinates from OurAirports
+        threshold1: { lat: 34.41740036010742, lon: 135.22900390625, heading: 51 },      // 06R
+        threshold2: { lat: 34.437198638916016, lon: 135.25900268554688, heading: 231 }, // 24L
       }
     ]
   },
 
   // Osaka International Airport - Itami (RJOO/ITM)
+  // OurAirports airport_ref: 5598
   RJOO: {
     name: 'Osaka International Airport',
     iata: 'ITM',
@@ -47,28 +50,31 @@ export const RUNWAYS = {
     runways: [
       {
         id: '14L/32R',
-        name1: '32R',
-        name2: '14L',
-        length_ft: 5905,
-        width_ft: 148,
+        name1: '14L',
+        name2: '32R',
+        length_ft: 5997,
+        width_ft: 150,
         surface: 'Asphalt',
-        threshold1: { lat: 34.793333, lon: 135.426667, heading: 323 }, // 32R
-        threshold2: { lat: 34.779167, lon: 135.441667, heading: 143 }, // 14L
+        // Actual threshold coordinates from OurAirports
+        threshold1: { lat: 34.7952995300293, lon: 135.4290008544922, heading: 135 },    // 14L
+        threshold2: { lat: 34.783599853515625, lon: 135.4429931640625, heading: 315 },  // 32R
       },
       {
         id: '14R/32L',
-        name1: '32L',
-        name2: '14R',
-        length_ft: 9843,
-        width_ft: 197,
-        surface: 'Asphalt',
-        threshold1: { lat: 34.800833, lon: 135.420000, heading: 323 }, // 32L
-        threshold2: { lat: 34.775000, lon: 135.449167, heading: 143 }, // 14R
+        name1: '14R',
+        name2: '32L',
+        length_ft: 9840,
+        width_ft: 200,
+        surface: 'Concrete',
+        // Actual threshold coordinates from OurAirports
+        threshold1: { lat: 34.79130172729492, lon: 135.4290008544922, heading: 135 },   // 14R
+        threshold2: { lat: 34.77220153808594, lon: 135.45199584960938, heading: 315 },  // 32L
       }
     ]
   },
 
   // Kobe Airport (RJBE/UKB)
+  // OurAirports airport_ref: 5538
   RJBE: {
     name: 'Kobe Airport',
     iata: 'UKB',
@@ -79,10 +85,11 @@ export const RUNWAYS = {
         name1: '09',
         name2: '27',
         length_ft: 8202,
-        width_ft: 197,
+        width_ft: 200,
         surface: 'Asphalt',
-        threshold1: { lat: 34.632778, lon: 135.212500, heading: 91 },  // 09
-        threshold2: { lat: 34.633056, lon: 135.238889, heading: 271 }, // 27
+        // Actual threshold coordinates from OurAirports
+        threshold1: { lat: 34.63159942626953, lon: 135.2100067138672, heading: 84.6 },  // 09
+        threshold2: { lat: 34.6338005065918, lon: 135.23699951171875, heading: 264.6 }, // 27
       }
     ]
   }
