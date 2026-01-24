@@ -7,7 +7,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { fetchFlightData, processFlightData } from '../utils/api';
-import { API_CONFIG, TRAIL_CONFIG, TRANSLATIONS } from '../utils/constants';
+import { API_CONFIG, TRAIL_CONFIG } from '../utils/constants';
 
 /**
  * Main hook for managing flight data state
@@ -135,13 +135,13 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
     } catch (err) {
       console.error('Error fetching flight data:', err);
 
-      // Set appropriate error message
+      // Set appropriate error key for translation
       if (err.message === 'RATE_LIMITED') {
-        setError(TRANSLATIONS.tooManyRequests);
+        setError('loading.tooManyRequests');
       } else if (!navigator.onLine) {
-        setError(TRANSLATIONS.connectionLost);
+        setError('loading.connectionLost');
       } else {
-        setError(TRANSLATIONS.radarOffline);
+        setError('loading.offline');
       }
 
       // Don't clear existing data on error - show last known state

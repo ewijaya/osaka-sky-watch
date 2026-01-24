@@ -6,6 +6,7 @@
  */
 
 import { useState, useMemo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import Header from './components/Header/Header';
 import Sidebar from './components/Sidebar/Sidebar';
 import FlightMap from './components/Map/FlightMap';
@@ -72,6 +73,8 @@ const styles = {
  * Main App component
  */
 function App() {
+  const { t } = useTranslation();
+
   // ==========================================
   // State Management
   // ==========================================
@@ -222,7 +225,7 @@ function App() {
           {error && (
             <div style={styles.errorOverlay}>
               <ErrorMessage
-                message={error}
+                message={t(error)}
                 onRetry={refreshData}
               />
             </div>
