@@ -192,6 +192,7 @@ function App() {
         refreshCount={refreshCount}
         onAboutClick={handleAboutOpen}
         onMenuClick={handleMobileMenuToggle}
+        isMobileMenuOpen={isMobileMenuOpen}
         isMuted={isMuted}
         onSoundToggle={toggleMute}
       />
