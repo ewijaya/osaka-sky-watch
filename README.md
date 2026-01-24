@@ -1,26 +1,44 @@
 # Osaka Sky Watch
 
-Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a classic radar-style visualization.
+Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a classic radar-style visualization and runway monitoring.
 
 **[Live Demo](https://osaka-sky-watch.vercel.app)**
 
 ## Features
 
+### Radar View
 - **Live Aircraft Tracking**: Real-time positions of aircraft in the Osaka/Kansai region
 - **Auto-Refresh**: Data updates every 20 seconds
-- **Flight Details**: Click any aircraft to see altitude, speed, heading, and more
+- **Aircraft Detail Panel**: Click any aircraft to see detailed position, transponder data, and track history
 - **Arrivals/Departures**: Sidebar list showing incoming and outgoing flights
 - **Airline Filter**: Filter aircraft by airline
 - **Flight Trails**: Visual trails showing recent aircraft movement
+- **Navigation Aids**: Toggle VOR-DME and NDB stations on the map (data from OurAirports)
+
+### Surface View
+- **Runway Monitoring**: Real-time runway status for each airport
+- **Airport Selector**: Switch between KIX, ITM, and UKB
+- **Runway Status Indicators**: Clear (green), occupied (yellow), multiple traffic alert (red)
+- **Ground Traffic**: Track aircraft positions on airport surfaces
+- **Satellite Imagery**: ESRI World Imagery for better runway visibility
+- **Authentic Runway Data**: Threshold coordinates from OurAirports
+
+### General
+- **Dual View Modes**: Switch between Radar and Surface views
+- **Sound Effects**: Radar sweep and ping sounds with mute toggle
 - **Multilingual**: English, Japanese, Indonesian, Spanish
 - **Weather Panel**: Current weather conditions at KIX
-- **Radar Theme**: Classic green-on-black aviation radar aesthetic
+- **Radar Theme**: Classic green-on-black aviation radar aesthetic with CRT scanline effect
+- **Persistent Settings**: View mode, selected airport, and preferences saved locally
+- **Mobile Responsive**: Optimized layout for mobile devices
 
-## Data Source
+## Data Sources
 
 | Source | Description |
 |--------|-------------|
-| [Airplanes.live](https://airplanes.live) | Free, no auth required, cloud-friendly |
+| [Airplanes.live](https://airplanes.live) | Real-time aircraft positions - free, no auth required |
+| [OurAirports](https://ourairports.com/data/) | Runway thresholds and navaid coordinates |
+| [Open-Meteo](https://open-meteo.com) | Weather data |
 | Sample Data | Fallback demo mode if API is unavailable |
 
 ## Quick Start
@@ -51,10 +69,10 @@ No environment variables required. Airplanes.live API is free and requires no au
 ## Technology Stack
 
 - **React 19** - UI framework
-- **Vite** - Build tool
-- **Leaflet** - Map rendering
+- **Vite 7** - Build tool
+- **Leaflet / react-leaflet** - Map rendering
 - **i18next** - Internationalization
-- **Airplanes.live API** - Flight data
+- **Vercel Analytics** - Usage tracking
 
 ## Deployment
 
@@ -62,8 +80,7 @@ No environment variables required. Airplanes.live API is free and requires no au
 
 1. Push to GitHub
 2. Import project in Vercel
-3. (Optional) Add environment variables for OpenSky fallback
-4. Deploy
+3. Deploy
 
 The serverless function at `/api/flights.js` handles the data fetching.
 
@@ -76,11 +93,11 @@ npm run build
 
 ## Airports Covered
 
-| Airport | IATA/ICAO | Location |
-|---------|-----------|----------|
-| Kansai International | KIX / RJBB | 34.43°N, 135.24°E |
-| Osaka Itami | ITM / RJOO | 34.79°N, 135.44°E |
-| Kobe Airport | UKB / RJBE | 34.63°N, 135.22°E |
+| Airport | IATA/ICAO | Runways |
+|---------|-----------|---------|
+| Kansai International | KIX / RJBB | 06L/24R, 06R/24L |
+| Osaka Itami | ITM / RJOO | 14L/32R, 14R/32L |
+| Kobe Airport | UKB / RJBE | 09/27 |
 
 ## Rate Limits
 
@@ -101,7 +118,9 @@ npm run build
 
 3. **Region-Wide Coverage**: The flight list shows all aircraft within a 50 NM radius of the Osaka region, not filtered by specific airport.
 
-4. **Weather Data**: Weather is fetched from Open-Meteo API which provides general forecasts. It may not reflect real-time METAR/TAF aviation weather reports.
+4. **Runway Detection**: Surface view runway occupancy detection uses geometric intersection with runway polygons. GPS accuracy and ADS-B update rates may cause brief false positives/negatives.
+
+5. **Weather Data**: Weather is fetched from Open-Meteo API which provides general forecasts. It may not reflect real-time METAR/TAF aviation weather reports.
 
 ## License
 
