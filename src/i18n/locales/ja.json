@@ -48,8 +48,8 @@
   },
   "about": {
     "title": "このアプリについて",
-    "description": "リアルタイムフライト追跡",
-    "airport": "空港",
+    "description": "大阪地域のリアルタイムフライト追跡",
+    "airports": "対象空港",
     "dataSource": "データソース",
     "createdBy": "作成者",
     "builtWith": "Claude AIで構築",

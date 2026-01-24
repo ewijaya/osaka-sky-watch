@@ -48,8 +48,8 @@
   },
   "about": {
     "title": "About",
-    "description": "Real-time flight tracking for",
-    "airport": "Airport",
+    "description": "Real-time flight tracking for the Osaka region",
+    "airports": "Airports",
     "dataSource": "Data Source",
     "createdBy": "Created by",
     "builtWith": "Built with Claude AI",

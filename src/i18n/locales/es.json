@@ -48,8 +48,8 @@
   },
   "about": {
     "title": "Acerca de",
-    "description": "Seguimiento de vuelos en tiempo real para",
-    "airport": "Aeropuerto",
+    "description": "Seguimiento de vuelos en tiempo real para la región de Osaka",
+    "airports": "Aeropuertos",
     "dataSource": "Fuente de datos",
     "createdBy": "Creado por",
     "builtWith": "Construido con Claude AI",

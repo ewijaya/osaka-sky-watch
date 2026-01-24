@@ -48,8 +48,8 @@
   },
   "about": {
     "title": "Tentang",
-    "description": "Pelacakan penerbangan real-time untuk",
-    "airport": "Bandara",
+    "description": "Pelacakan penerbangan real-time untuk wilayah Osaka",
+    "airports": "Bandara",
     "dataSource": "Sumber Data",
     "createdBy": "Dibuat oleh",
     "builtWith": "Dibuat dengan bantuan Claude AI",

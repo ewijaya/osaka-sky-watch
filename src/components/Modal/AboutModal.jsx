@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { APP_VERSION, KIX_AIRPORT } from '../../utils/constants';
+import { APP_VERSION, AIRPORTS } from '../../utils/constants';
 
 /**
  * Styles for the about modal component
@@ -218,16 +218,19 @@ const AboutModal = ({ isOpen, onClose }) => {
 
           {/* Description */}
           <p style={styles.description}>
-            {t('about.description')}<br />
-            {KIX_AIRPORT.name}
+            {t('about.description')}
           </p>
 
           <div style={styles.divider} />
 
           {/* Airport info */}
           <div style={styles.infoSection}>
-            <p style={styles.infoLabel}>{t('about.airport')}</p>
-            <p style={styles.infoValue}>{KIX_AIRPORT.iata} / {KIX_AIRPORT.icao}</p>
+            <p style={styles.infoLabel}>{t('about.airports')}</p>
+            {AIRPORTS.map(airport => (
+              <p key={airport.iata} style={styles.infoValue}>
+                {airport.iata} / {airport.icao}
+              </p>
+            ))}
           </div>
 
           {/* Data source */}
