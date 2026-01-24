@@ -1,0 +1,75 @@
+{
+  "header": {
+    "title": "OSAKA SKY WATCH",
+    "aircraft": "pesawat"
+  },
+  "sidebar": {
+    "flights": "Penerbangan",
+    "filter": "Filter"
+  },
+  "filter": {
+    "allAirlines": "Semua Maskapai"
+  },
+  "flightCard": {
+    "arrivals": "Kedatangan",
+    "departures": "Keberangkatan",
+    "altitude": "Ketinggian",
+    "speed": "Kecepatan",
+    "heading": "Arah"
+  },
+  "status": {
+    "ground": "GND",
+    "climbing": "CLB",
+    "descending": "DES",
+    "cruising": "CRZ",
+    "transiting": "TRS"
+  },
+  "weather": {
+    "title": "CUACA KIX",
+    "loading": "Memuat cuaca...",
+    "wind": "Angin",
+    "visibility": "Jarak Pandang",
+    "humidity": "Kelembaban",
+    "expand": "Perluas",
+    "collapse": "Ciutkan"
+  },
+  "loading": {
+    "scanning": "Memindai ruang udara...",
+    "noAircraft": "Tidak ada pesawat terdeteksi",
+    "updating": "Memperbarui...",
+    "offline": "Radar offline, mohon tunggu...",
+    "connectionLost": "Koneksi terputus, memeriksa ulang...",
+    "tooManyRequests": "Terlalu banyak permintaan, istirahat sebentar...",
+    "retry": "Coba Lagi"
+  },
+  "refresh": {
+    "updateIn": "Pembaruan dalam",
+    "seconds": "detik"
+  },
+  "about": {
+    "title": "Tentang",
+    "description": "Pelacakan penerbangan real-time untuk",
+    "airport": "Bandara",
+    "dataSource": "Sumber Data",
+    "createdBy": "Dibuat oleh",
+    "builtWith": "Dibuat dengan bantuan Claude AI",
+    "easterEgg": {
+      "hint1": "[ klik di sini untuk menemukan sesuatu yang spesial ]",
+      "hint2": "[ ...penasaran? terus klik... ]",
+      "hint3": "[ ...semakin dekat... ]",
+      "hint4": "[ ...hampir sampai... ]",
+      "hint5": "[ ...satu klik lagi... ]"
+    }
+  },
+  "sound": {
+    "mute": "Matikan suara",
+    "unmute": "Nyalakan suara"
+  },
+  "language": {
+    "select": "Bahasa",
+    "current": "ID"
+  },
+  "banner": {
+    "message": "Hai Alex, ini baru awal. Mau coba bareng?"
+  }
+}

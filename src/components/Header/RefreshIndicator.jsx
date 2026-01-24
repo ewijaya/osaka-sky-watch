@@ -5,9 +5,9 @@
  * Displays last updated time and countdown to next refresh
  */
 
+import { useTranslation } from 'react-i18next';
 import { useRefreshTimer } from '../../hooks/useRefreshTimer';
 import { formatJSTTime } from '../../utils/formatters';
-import { TRANSLATIONS } from '../../utils/constants';
 
 /**
  * Styles for the refresh indicator component
@@ -91,6 +91,8 @@ const styles = {
  * @returns {JSX.Element} Refresh indicator
  */
 const RefreshIndicator = ({ isRefreshing, refreshCount, lastUpdated }) => {
+  const { t } = useTranslation();
+
   // Get countdown timer state
   const { secondsRemaining, progress } = useRefreshTimer(refreshCount);
 
@@ -108,7 +110,7 @@ const RefreshIndicator = ({ isRefreshing, refreshCount, lastUpdated }) => {
 
         {/* Status text */}
         <span style={styles.statusText}>
-          {isRefreshing ? TRANSLATIONS.updating : TRANSLATIONS.updateIn}
+          {isRefreshing ? t('loading.updating') : t('refresh.updateIn')}
         </span>
       </div>
 

@@ -5,6 +5,8 @@
  * Styled to match radar theme with warning colors
  */
 
+import { useTranslation } from 'react-i18next';
+
 /**
  * Styles for the error message component
  */
@@ -58,6 +60,8 @@ const styles = {
  * @returns {JSX.Element} Error message display
  */
 const ErrorMessage = ({ message, onRetry }) => {
+  const { t } = useTranslation();
+
   return (
     <div style={styles.container}>
       {/* Warning icon (using text character for simplicity) */}
@@ -82,7 +86,7 @@ const ErrorMessage = ({ message, onRetry }) => {
             e.target.style.color = 'var(--color-warning)';
           }}
         >
-          Coba Lagi
+          {t('loading.retry')}
         </button>
       )}
     </div>

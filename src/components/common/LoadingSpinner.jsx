@@ -5,7 +5,7 @@
  * Shows animated radar sweep during data loading
  */
 
-import { TRANSLATIONS } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Styles for the loading spinner component
@@ -103,6 +103,8 @@ const styles = {
  * @returns {JSX.Element} Loading spinner
  */
 const LoadingSpinner = ({ message }) => {
+  const { t } = useTranslation();
+
   return (
     <div style={styles.container}>
       {/* Radar animation */}
@@ -121,7 +123,7 @@ const LoadingSpinner = ({ message }) => {
 
       {/* Loading text */}
       <div style={styles.text}>
-        {message || TRANSLATIONS.scanningAirspace}
+        {message || t('loading.scanning')}
       </div>
     </div>
   );

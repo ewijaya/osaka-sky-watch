@@ -9,6 +9,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Initialize i18n (must be imported before App)
+import './i18n';
+
 // Render the application
 createRoot(document.getElementById('root')).render(
   <StrictMode>

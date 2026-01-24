@@ -5,7 +5,7 @@
  * Styled to match the radar theme
  */
 
-import { TRANSLATIONS } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Styles for the sound toggle button
@@ -35,11 +35,13 @@ const styles = {
  * @returns {JSX.Element} SoundToggle component
  */
 const SoundToggle = ({ isMuted, onToggle }) => {
+  const { t } = useTranslation();
+
   return (
     <button
       style={styles.button}
       onClick={onToggle}
-      title={isMuted ? TRANSLATIONS.soundUnmute : TRANSLATIONS.soundMute}
+      title={isMuted ? t('sound.unmute') : t('sound.mute')}
       onMouseOver={(e) => {
         e.target.style.borderColor = 'var(--green-primary)';
         e.target.style.color = 'var(--green-primary)';
