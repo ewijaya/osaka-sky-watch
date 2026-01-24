@@ -70,7 +70,6 @@ const styles = {
     height: 'var(--mobile-drawer-height)',
     backgroundColor: 'var(--bg-panel)',
     borderTop: '1px solid var(--green-grid)',
-    display: 'none',
     flexDirection: 'column',
     zIndex: 100,
     transition: 'transform 300ms ease'
@@ -99,20 +98,15 @@ const styles = {
 
 // CSS for responsive behavior
 const responsiveStyles = `
+  .sidebar-mobile {
+    display: none;
+  }
   @media (max-width: 767px) {
     .sidebar-desktop {
       display: none !important;
     }
     .sidebar-mobile {
       display: flex !important;
-    }
-  }
-  @media (min-width: 768px) {
-    .sidebar-desktop {
-      display: flex !important;
-    }
-    .sidebar-mobile {
-      display: none !important;
     }
   }
 `;
