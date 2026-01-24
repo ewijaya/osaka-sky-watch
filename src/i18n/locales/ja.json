@@ -1,0 +1,75 @@
+{
+  "header": {
+    "title": "大阪スカイウォッチ",
+    "aircraft": "機"
+  },
+  "sidebar": {
+    "flights": "フライト",
+    "filter": "フィルター"
+  },
+  "filter": {
+    "allAirlines": "全ての航空会社"
+  },
+  "flightCard": {
+    "arrivals": "到着",
+    "departures": "出発",
+    "altitude": "高度",
+    "speed": "速度",
+    "heading": "方位"
+  },
+  "status": {
+    "ground": "地上",
+    "climbing": "上昇",
+    "descending": "降下",
+    "cruising": "巡航",
+    "transiting": "通過"
+  },
+  "weather": {
+    "title": "KIX 天気",
+    "loading": "天気を読み込み中...",
+    "wind": "風速",
+    "visibility": "視程",
+    "humidity": "湿度",
+    "expand": "展開",
+    "collapse": "折りたたむ"
+  },
+  "loading": {
+    "scanning": "空域をスキャン中...",
+    "noAircraft": "航空機が検出されません",
+    "updating": "更新中...",
+    "offline": "レーダーオフライン、お待ちください...",
+    "connectionLost": "接続が切断されました、再接続中...",
+    "tooManyRequests": "リクエストが多すぎます、少々お待ちください...",
+    "retry": "再試行"
+  },
+  "refresh": {
+    "updateIn": "更新まで",
+    "seconds": "秒"
+  },
+  "about": {
+    "title": "このアプリについて",
+    "description": "大阪地域のリアルタイムフライト追跡",
+    "airports": "対象空港",
+    "dataSource": "データソース",
+    "createdBy": "作成者",
+    "builtWith": "Claude AIで構築",
+    "easterEgg": {
+      "hint1": "[ ここをクリックして特別なものを発見 ]",
+      "hint2": "[ ...気になる？クリックを続けて... ]",
+      "hint3": "[ ...もう少し... ]",
+      "hint4": "[ ...あと少し... ]",
+      "hint5": "[ ...もう一回クリック... ]"
+    }
+  },
+  "sound": {
+    "mute": "サウンドオフ",
+    "unmute": "サウンドオン"
+  },
+  "language": {
+    "select": "言語",
+    "current": "JA"
+  },
+  "banner": {
+    "message": "「野ざらしを心に風のしむ身かな」— 松尾芭蕉"
+  }
+}

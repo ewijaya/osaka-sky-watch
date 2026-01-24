@@ -6,7 +6,8 @@
  */
 
 import { useState } from 'react';
-import { APP_VERSION, KIX_AIRPORT, TRANSLATIONS } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
+import { APP_VERSION, AIRPORTS } from '../../utils/constants';
 
 /**
  * Styles for the about modal component
@@ -168,6 +169,8 @@ const styles = {
  * @returns {JSX.Element|null} Modal or null if not open
  */
 const AboutModal = ({ isOpen, onClose }) => {
+  const { t } = useTranslation();
+
   // Easter egg click counter
   const [clickCount, setClickCount] = useState(0);
 
@@ -196,7 +199,7 @@ const AboutModal = ({ isOpen, onClose }) => {
       <div style={styles.modal}>
         {/* Header */}
         <div style={styles.header}>
-          <h2 style={styles.headerTitle}>{TRANSLATIONS.about}</h2>
+          <h2 style={styles.headerTitle}>{t('about.title')}</h2>
           <button
             style={styles.closeButton}
             onClick={onClose}
@@ -210,26 +213,29 @@ const AboutModal = ({ isOpen, onClose }) => {
         {/* Content */}
         <div style={styles.content}>
           {/* App title */}
-          <h1 style={styles.appName}>OSAKA SKY WATCH</h1>
+          <h1 style={styles.appName}>{t('header.title')}</h1>
           <p style={styles.version}>Version {APP_VERSION}</p>
 
           {/* Description */}
           <p style={styles.description}>
-            Real-time flight tracking for<br />
-            {KIX_AIRPORT.name}
+            {t('about.description')}
           </p>
 
           <div style={styles.divider} />
 
           {/* Airport info */}
           <div style={styles.infoSection}>
-            <p style={styles.infoLabel}>Airport</p>
-            <p style={styles.infoValue}>{KIX_AIRPORT.iata} / {KIX_AIRPORT.icao}</p>
+            <p style={styles.infoLabel}>{t('about.airports')}</p>
+            {AIRPORTS.map(airport => (
+              <p key={airport.iata} style={styles.infoValue}>
+                {airport.iata} / {airport.icao}
+              </p>
+            ))}
           </div>
 
           {/* Data source */}
           <div style={styles.infoSection}>
-            <p style={styles.infoLabel}>Data Source</p>
+            <p style={styles.infoLabel}>{t('about.dataSource')}</p>
             <p style={styles.infoValue}>OpenSky Network</p>
           </div>
 
@@ -237,7 +243,7 @@ const AboutModal = ({ isOpen, onClose }) => {
 
           {/* Author */}
           <div style={styles.infoSection}>
-            <p style={styles.infoLabel}>Created by</p>
+            <p style={styles.infoLabel}>{t('about.createdBy')}</p>
             <p style={styles.infoValue}>Edward Wijaya</p>
           </div>
 
@@ -260,18 +266,18 @@ const AboutModal = ({ isOpen, onClose }) => {
                     : 'var(--green-grid)'
                 }}
               >
-                {clickCount === 0 && '[ click here to discover something special ]'}
-                {clickCount === 1 && '[ ...curious? keep clicking... ]'}
-                {clickCount === 2 && '[ ...you\'re getting warmer... ]'}
-                {clickCount === 3 && '[ ...almost there... ]'}
-                {clickCount === 4 && '[ ...one more click... ]'}
+                {clickCount === 0 && t('about.easterEgg.hint1')}
+                {clickCount === 1 && t('about.easterEgg.hint2')}
+                {clickCount === 2 && t('about.easterEgg.hint3')}
+                {clickCount === 3 && t('about.easterEgg.hint4')}
+                {clickCount === 4 && t('about.easterEgg.hint5')}
               </p>
             </div>
           ) : (
             <div style={styles.easterEggRevealed}>
               <div style={styles.easterEggIcon}>🤖</div>
               <p style={styles.easterEggText}>
-                {TRANSLATIONS.builtWithClaude}
+                {t('about.builtWith')}
               </p>
             </div>
           )}

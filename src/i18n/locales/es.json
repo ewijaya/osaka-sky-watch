@@ -1,0 +1,75 @@
+{
+  "header": {
+    "title": "OSAKA SKY WATCH",
+    "aircraft": "aeronave"
+  },
+  "sidebar": {
+    "flights": "Vuelos",
+    "filter": "Filtrar"
+  },
+  "filter": {
+    "allAirlines": "Todas las aerolíneas"
+  },
+  "flightCard": {
+    "arrivals": "Llegadas",
+    "departures": "Salidas",
+    "altitude": "Altitud",
+    "speed": "Velocidad",
+    "heading": "Rumbo"
+  },
+  "status": {
+    "ground": "TRR",
+    "climbing": "ASC",
+    "descending": "DES",
+    "cruising": "CRU",
+    "transiting": "TRN"
+  },
+  "weather": {
+    "title": "CLIMA KIX",
+    "loading": "Cargando clima...",
+    "wind": "Viento",
+    "visibility": "Visibilidad",
+    "humidity": "Humedad",
+    "expand": "Expandir",
+    "collapse": "Contraer"
+  },
+  "loading": {
+    "scanning": "Escaneando espacio aéreo...",
+    "noAircraft": "No se detectaron aeronaves",
+    "updating": "Actualizando...",
+    "offline": "Radar fuera de línea, por favor espere...",
+    "connectionLost": "Conexión perdida, reintentando...",
+    "tooManyRequests": "Demasiadas solicitudes, tomando un descanso...",
+    "retry": "Reintentar"
+  },
+  "refresh": {
+    "updateIn": "Actualización en",
+    "seconds": "segundos"
+  },
+  "about": {
+    "title": "Acerca de",
+    "description": "Seguimiento de vuelos en tiempo real para la región de Osaka",
+    "airports": "Aeropuertos",
+    "dataSource": "Fuente de datos",
+    "createdBy": "Creado por",
+    "builtWith": "Construido con Claude AI",
+    "easterEgg": {
+      "hint1": "[ haz clic aquí para descubrir algo especial ]",
+      "hint2": "[ ...¿curioso? sigue haciendo clic... ]",
+      "hint3": "[ ...te estás acercando... ]",
+      "hint4": "[ ...casi llegas... ]",
+      "hint5": "[ ...un clic más... ]"
+    }
+  },
+  "sound": {
+    "mute": "Silenciar sonido",
+    "unmute": "Activar sonido"
+  },
+  "language": {
+    "select": "Idioma",
+    "current": "ES"
+  },
+  "banner": {
+    "message": "Con cariño para Don Ramón: Los aviones pasan, pero tu bendición permanece"
+  }
+}

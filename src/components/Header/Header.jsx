@@ -5,9 +5,11 @@
  * Contains the app title, banner message, and control buttons
  */
 
-import { APP_VERSION, BANNER_MESSAGE, TRANSLATIONS } from '../../utils/constants';
+import { useTranslation } from 'react-i18next';
+import { APP_VERSION } from '../../utils/constants';
 import RefreshIndicator from './RefreshIndicator';
 import SoundToggle from './SoundToggle';
+import LanguageSelector from './LanguageSelector';
 
 /**
  * Styles for the header component
@@ -156,6 +158,8 @@ const Header = ({
   isMuted = true,
   onSoundToggle
 }) => {
+  const { t } = useTranslation();
+
   return (
     <>
       {/* Inject mobile styles */}
@@ -168,13 +172,16 @@ const Header = ({
           <div style={styles.titleSection}>
             <div style={styles.logo} />
             <h1 style={styles.title}>
-              OSAKA SKY WATCH
+              {t('header.title')}
               <span style={styles.version}>v{APP_VERSION}</span>
             </h1>
           </div>
 
           {/* Control buttons */}
           <div style={styles.controls}>
+            {/* Language selector */}
+            <LanguageSelector />
+
             {/* Sound toggle button */}
             <SoundToggle isMuted={isMuted} onToggle={onSoundToggle} />
 
@@ -182,7 +189,7 @@ const Header = ({
             <button
               style={styles.button}
               onClick={onAboutClick}
-              title={TRANSLATIONS.about}
+              title={t('about.title')}
               onMouseOver={(e) => {
                 e.target.style.borderColor = 'var(--green-primary)';
                 e.target.style.color = 'var(--green-primary)';
@@ -199,7 +206,7 @@ const Header = ({
 
         {/* Banner message for Alex */}
         <div style={styles.bannerContainer}>
-          <p style={styles.bannerText}>"{BANNER_MESSAGE}"</p>
+          <p style={styles.bannerText}>"{t('banner.message')}"</p>
         </div>
 
         {/* Bottom row: Stats and refresh indicator */}
@@ -207,7 +214,7 @@ const Header = ({
           {/* Flight stats */}
           <div style={styles.statsContainer}>
             <div style={styles.statItem}>
-              <span>{TRANSLATIONS.aircraft}:</span>
+              <span>{t('header.aircraft')}:</span>
               <span style={styles.statValue}>
                 {filteredCount !== flightCount
                   ? `${filteredCount}/${flightCount}`

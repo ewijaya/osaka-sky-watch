@@ -6,8 +6,8 @@
  */
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { TRANSLATIONS } from '../../utils/constants';
 
 /**
  * Styles for the weather panel
@@ -139,6 +139,8 @@ const styles = {
  * @returns {JSX.Element} WeatherPanel component
  */
 const WeatherPanel = ({ weather, isLoading, error }) => {
+  const { t } = useTranslation();
+
   // Collapsed state persisted to localStorage
   const [isCollapsed, setIsCollapsed] = useLocalStorage('weatherPanelCollapsed', false);
 
@@ -151,14 +153,14 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
       <div style={styles.panel}>
         {/* Header */}
         <div style={styles.header} onClick={toggleCollapse}>
-          <span style={styles.headerTitle}>{TRANSLATIONS.weatherTitle}</span>
+          <span style={styles.headerTitle}>{t('weather.title')}</span>
           <button
             style={styles.collapseButton}
             onClick={(e) => {
               e.stopPropagation();
               toggleCollapse();
             }}
-            title={isCollapsed ? 'Expand' : 'Collapse'}
+            title={isCollapsed ? t('weather.expand') : t('weather.collapse')}
           >
             {isCollapsed ? '+' : '−'}
           </button>
@@ -167,7 +169,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
         {/* Content */}
         <div style={isCollapsed ? styles.contentCollapsed : styles.content}>
           {isLoading && (
-            <div style={styles.loading}>{TRANSLATIONS.weatherLoading}</div>
+            <div style={styles.loading}>{t('weather.loading')}</div>
           )}
 
           {error && !isLoading && (
@@ -184,7 +186,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
 
               {/* Wind */}
               <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{TRANSLATIONS.wind}:</span>
+                <span style={styles.detailLabel}>{t('weather.wind')}:</span>
                 <span style={styles.detailValue}>
                   {weather.windSpeed} km/h
                 </span>
@@ -194,7 +196,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
 
               {/* Visibility */}
               <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{TRANSLATIONS.visibility}:</span>
+                <span style={styles.detailLabel}>{t('weather.visibility')}:</span>
                 <span style={styles.detailValue}>
                   {weather.visibility !== null ? `${weather.visibility} km` : 'N/A'}
                 </span>
@@ -202,7 +204,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
 
               {/* Humidity */}
               <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{TRANSLATIONS.humidity}:</span>
+                <span style={styles.detailLabel}>{t('weather.humidity')}:</span>
                 <span style={styles.detailValue}>{weather.humidity}%</span>
               </div>
             </>

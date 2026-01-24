@@ -6,8 +6,8 @@
  */
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getUniqueAirlines } from '../../utils/airlines';
-import { TRANSLATIONS } from '../../utils/constants';
 
 /**
  * Styles for the airline filter component
@@ -73,6 +73,8 @@ const styles = {
  * @returns {JSX.Element} Airline filter dropdown
  */
 const AirlineFilter = ({ flights, selectedAirline, onFilterChange }) => {
+  const { t } = useTranslation();
+
   // Extract unique airlines from current flights
   const airlines = useMemo(() => {
     return getUniqueAirlines(flights);
@@ -96,7 +98,7 @@ const AirlineFilter = ({ flights, selectedAirline, onFilterChange }) => {
 
   return (
     <div style={styles.container}>
-      <label style={styles.label}>Filter:</label>
+      <label style={styles.label}>{t('sidebar.filter')}:</label>
 
       <select
         style={styles.select}
@@ -113,7 +115,7 @@ const AirlineFilter = ({ flights, selectedAirline, onFilterChange }) => {
       >
         {/* All airlines option */}
         <option value="all" style={styles.option}>
-          {TRANSLATIONS.allAirlines} ({flights.length})
+          {t('filter.allAirlines')} ({flights.length})
         </option>
 
         {/* Individual airlines */}

@@ -1,0 +1,75 @@
+{
+  "header": {
+    "title": "OSAKA SKY WATCH",
+    "aircraft": "aircraft"
+  },
+  "sidebar": {
+    "flights": "Flights",
+    "filter": "Filter"
+  },
+  "filter": {
+    "allAirlines": "All Airlines"
+  },
+  "flightCard": {
+    "arrivals": "Arrivals",
+    "departures": "Departures",
+    "altitude": "Altitude",
+    "speed": "Speed",
+    "heading": "Heading"
+  },
+  "status": {
+    "ground": "GND",
+    "climbing": "CLB",
+    "descending": "DES",
+    "cruising": "CRZ",
+    "transiting": "TRS"
+  },
+  "weather": {
+    "title": "KIX WEATHER",
+    "loading": "Loading weather...",
+    "wind": "Wind",
+    "visibility": "Visibility",
+    "humidity": "Humidity",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "loading": {
+    "scanning": "Scanning airspace...",
+    "noAircraft": "No aircraft detected",
+    "updating": "Updating...",
+    "offline": "Radar offline, please wait...",
+    "connectionLost": "Connection lost, retrying...",
+    "tooManyRequests": "Too many requests, taking a break...",
+    "retry": "Retry"
+  },
+  "refresh": {
+    "updateIn": "Update in",
+    "seconds": "seconds"
+  },
+  "about": {
+    "title": "About",
+    "description": "Real-time flight tracking for the Osaka region",
+    "airports": "Airports",
+    "dataSource": "Data Source",
+    "createdBy": "Created by",
+    "builtWith": "Built with Claude AI",
+    "easterEgg": {
+      "hint1": "[ click here to discover something special ]",
+      "hint2": "[ ...curious? keep clicking... ]",
+      "hint3": "[ ...you're getting warmer... ]",
+      "hint4": "[ ...almost there... ]",
+      "hint5": "[ ...one more click... ]"
+    }
+  },
+  "sound": {
+    "mute": "Mute sound",
+    "unmute": "Unmute sound"
+  },
+  "language": {
+    "select": "Language",
+    "current": "EN"
+  },
+  "banner": {
+    "message": "\"Look how the floor of heaven is thick inlaid with patines of bright gold\" — The Merchant of Venice (Lorenzo to Jessica)"
+  }
+}

@@ -7,9 +7,9 @@
  */
 
 import { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import FlightList from './FlightList';
 import AirlineFilter from '../Filters/AirlineFilter';
-import { TRANSLATIONS } from '../../utils/constants';
 
 /**
  * Styles for the sidebar component
@@ -131,6 +131,8 @@ const Sidebar = ({
   selectedFlight,
   onFlightSelect
 }) => {
+  const { t } = useTranslation();
+
   // Mobile drawer expanded state
   const [isMobileExpanded, setIsMobileExpanded] = useState(true);
 
@@ -177,7 +179,7 @@ const Sidebar = ({
         {/* Header with title and filter */}
         <div style={styles.header}>
           <h2 style={styles.title}>
-            {TRANSLATIONS.flights}
+            {t('sidebar.flights')}
             <span style={styles.count}>
               ({filteredFlights.length})
             </span>
@@ -220,7 +222,7 @@ const Sidebar = ({
         {/* Header */}
         <div style={styles.header}>
           <h2 style={styles.title}>
-            {TRANSLATIONS.flights}
+            {t('sidebar.flights')}
             <span style={styles.count}>
               ({filteredFlights.length})
             </span>
