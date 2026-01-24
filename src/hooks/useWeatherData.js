@@ -6,7 +6,7 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { fetchWeatherData } from '../utils/weatherApi';
+import { fetchAllAirportsWeather } from '../utils/weatherApi';
 import { WEATHER_CONFIG } from '../utils/constants';
 
 /**
@@ -28,12 +28,12 @@ export const useWeatherData = () => {
   const refreshTimer = useRef(null);
 
   /**
-   * Fetches weather data from the API
+   * Fetches weather data from the API for all airports
    */
   const fetchData = useCallback(async () => {
     try {
       setError(null);
-      const data = await fetchWeatherData();
+      const data = await fetchAllAirportsWeather();
       setWeather(data);
       setIsLoading(false);
     } catch (err) {

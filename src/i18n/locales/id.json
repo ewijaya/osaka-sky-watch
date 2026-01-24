@@ -26,6 +26,7 @@
   },
   "weather": {
     "title": "CUACA KIX",
+    "titleAll": "CUACA",
     "loading": "Memuat cuaca...",
     "wind": "Angin",
     "visibility": "Jarak Pandang",

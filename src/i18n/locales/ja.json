@@ -26,6 +26,7 @@
   },
   "weather": {
     "title": "KIX 天気",
+    "titleAll": "天気",
     "loading": "天気を読み込み中...",
     "wind": "風速",
     "visibility": "視程",

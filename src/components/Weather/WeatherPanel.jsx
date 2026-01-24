@@ -1,11 +1,10 @@
 /**
  * WeatherPanel.jsx
  *
- * Collapsible weather panel displaying KIX airport weather
- * Styled as a radar data readout panel
+ * Collapsible weather panel displaying weather for all 3 airports
+ * Styled as a radar data readout panel with compact stacked cards
  */
 
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 
@@ -19,8 +18,8 @@ const styles = {
     left: '20px',
     zIndex: 1000,
     fontFamily: 'var(--font-mono)',
-    minWidth: '220px',
-    maxWidth: '280px'
+    minWidth: '240px',
+    maxWidth: '300px'
   },
 
   panel: {
@@ -66,52 +65,73 @@ const styles = {
   },
 
   content: {
-    padding: '12px'
+    padding: '8px'
   },
 
   contentCollapsed: {
     display: 'none'
   },
 
-  mainRow: {
+  // Compact airport weather card
+  airportCard: {
     display: 'flex',
-    alignItems: 'baseline',
-    gap: '8px',
-    marginBottom: '8px'
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: '6px 8px',
+    borderBottom: '1px solid var(--green-grid)',
+    gap: '8px'
   },
 
-  temperature: {
-    fontSize: '1.5rem',
+  airportCardLast: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: '6px 8px',
+    gap: '8px'
+  },
+
+  airportCode: {
+    fontSize: '0.75rem',
     fontWeight: 'bold',
     color: 'var(--green-primary)',
+    minWidth: '32px',
     textShadow: '0 0 5px var(--green-primary)'
   },
 
-  condition: {
-    fontSize: '0.875rem',
-    color: 'var(--green-secondary)'
-  },
-
-  detailRow: {
+  tempCondition: {
     display: 'flex',
     alignItems: 'center',
     gap: '6px',
-    fontSize: '0.75rem',
+    flex: 1
+  },
+
+  temperature: {
+    fontSize: '0.875rem',
+    fontWeight: 'bold',
+    color: 'var(--green-secondary)',
+    minWidth: '42px'
+  },
+
+  condition: {
+    fontSize: '0.7rem',
     color: 'var(--green-dim)',
-    marginBottom: '4px'
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    maxWidth: '90px'
   },
 
-  detailLabel: {
-    minWidth: '80px'
-  },
-
-  detailValue: {
-    color: 'var(--green-secondary)'
+  windInfo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '3px',
+    fontSize: '0.7rem',
+    color: 'var(--green-dim)'
   },
 
   windArrow: {
     color: 'var(--green-primary)',
-    fontSize: '0.875rem'
+    fontSize: '0.75rem'
   },
 
   loading: {
@@ -130,10 +150,34 @@ const styles = {
 };
 
 /**
+ * Single airport weather row component
+ */
+const AirportWeatherRow = ({ weather, isLast }) => {
+  return (
+    <div style={isLast ? styles.airportCardLast : styles.airportCard}>
+      {/* Airport code */}
+      <span style={styles.airportCode}>{weather.airportCode}</span>
+
+      {/* Temperature and condition */}
+      <div style={styles.tempCondition}>
+        <span style={styles.temperature}>{weather.temperature}°C</span>
+        <span style={styles.condition}>{weather.weatherDescription}</span>
+      </div>
+
+      {/* Wind info */}
+      <div style={styles.windInfo}>
+        <span style={styles.windArrow}>{weather.windArrow}</span>
+        <span>{weather.windSpeed}</span>
+      </div>
+    </div>
+  );
+};
+
+/**
  * WeatherPanel component
  *
  * @param {Object} props - Component props
- * @param {Object} props.weather - Weather data object
+ * @param {Object[]} props.weather - Array of weather data objects for each airport
  * @param {boolean} props.isLoading - Loading state
  * @param {string} props.error - Error message
  * @returns {JSX.Element} WeatherPanel component
@@ -153,7 +197,7 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
       <div style={styles.panel}>
         {/* Header */}
         <div style={styles.header} onClick={toggleCollapse}>
-          <span style={styles.headerTitle}>{t('weather.title')}</span>
+          <span style={styles.headerTitle}>{t('weather.titleAll', 'WEATHER')}</span>
           <button
             style={styles.collapseButton}
             onClick={(e) => {
@@ -176,38 +220,14 @@ const WeatherPanel = ({ weather, isLoading, error }) => {
             <div style={styles.error}>{error}</div>
           )}
 
-          {weather && !isLoading && !error && (
-            <>
-              {/* Temperature and condition */}
-              <div style={styles.mainRow}>
-                <span style={styles.temperature}>{weather.temperature}°C</span>
-                <span style={styles.condition}>{weather.weatherDescription}</span>
-              </div>
-
-              {/* Wind */}
-              <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{t('weather.wind')}:</span>
-                <span style={styles.detailValue}>
-                  {weather.windSpeed} km/h
-                </span>
-                <span style={styles.windArrow}>{weather.windArrow}</span>
-                <span style={styles.detailValue}>{weather.windDirectionText}</span>
-              </div>
-
-              {/* Visibility */}
-              <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{t('weather.visibility')}:</span>
-                <span style={styles.detailValue}>
-                  {weather.visibility !== null ? `${weather.visibility} km` : 'N/A'}
-                </span>
-              </div>
-
-              {/* Humidity */}
-              <div style={styles.detailRow}>
-                <span style={styles.detailLabel}>{t('weather.humidity')}:</span>
-                <span style={styles.detailValue}>{weather.humidity}%</span>
-              </div>
-            </>
+          {weather && Array.isArray(weather) && !isLoading && !error && (
+            weather.map((airportWeather, index) => (
+              <AirportWeatherRow
+                key={airportWeather.airportCode}
+                weather={airportWeather}
+                isLast={index === weather.length - 1}
+              />
+            ))
           )}
         </div>
       </div>

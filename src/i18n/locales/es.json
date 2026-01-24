@@ -26,6 +26,7 @@
   },
   "weather": {
     "title": "CLIMA KIX",
+    "titleAll": "CLIMA",
     "loading": "Cargando clima...",
     "wind": "Viento",
     "visibility": "Visibilidad",

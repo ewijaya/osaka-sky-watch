@@ -6,7 +6,7 @@
  * Data sourced from Japan Meteorological Agency
  */
 
-import { KIX_AIRPORT } from './constants';
+import { AIRPORTS } from './constants';
 
 // Open-Meteo API endpoint
 const OPEN_METEO_BASE_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -77,13 +77,14 @@ function degreesToCompass(degrees) {
 }
 
 /**
- * Fetches current weather data from Open-Meteo API
+ * Fetches current weather data from Open-Meteo API for a single airport
+ * @param {Object} airport - Airport object with latitude, longitude, timezone, iata
  * @returns {Promise<Object>} Weather data object
  */
-export async function fetchWeatherData() {
+export async function fetchWeatherForAirport(airport) {
   const params = new URLSearchParams({
-    latitude: KIX_AIRPORT.latitude,
-    longitude: KIX_AIRPORT.longitude,
+    latitude: airport.latitude,
+    longitude: airport.longitude,
     current: [
       'temperature_2m',
       'relative_humidity_2m',
@@ -92,7 +93,7 @@ export async function fetchWeatherData() {
       'wind_direction_10m',
       'visibility'
     ].join(','),
-    timezone: KIX_AIRPORT.timezone,
+    timezone: airport.timezone,
     forecast_days: 1
   });
 
@@ -103,7 +104,29 @@ export async function fetchWeatherData() {
   }
 
   const data = await response.json();
-  return processWeatherData(data);
+  return {
+    ...processWeatherData(data),
+    airportCode: airport.iata,
+    airportName: airport.name
+  };
+}
+
+/**
+ * Fetches current weather data for all airports
+ * @returns {Promise<Object[]>} Array of weather data objects for each airport
+ */
+export async function fetchAllAirportsWeather() {
+  const weatherPromises = AIRPORTS.map(airport => fetchWeatherForAirport(airport));
+  return Promise.all(weatherPromises);
+}
+
+/**
+ * Legacy function - fetches weather for KIX only
+ * @returns {Promise<Object>} Weather data object
+ * @deprecated Use fetchAllAirportsWeather instead
+ */
+export async function fetchWeatherData() {
+  return fetchWeatherForAirport(AIRPORTS[0]);
 }
 
 /**
