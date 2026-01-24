@@ -16,15 +16,12 @@ Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a 
 - **Weather Panel**: Current weather conditions at KIX
 - **Radar Theme**: Classic green-on-black aviation radar aesthetic
 
-## Data Sources
+## Data Source
 
-The app uses a cascading data source strategy:
-
-| Priority | Source | Description |
-|----------|--------|-------------|
-| 1 | [Airplanes.live](https://airplanes.live) | Primary - Free, no auth, cloud-friendly |
-| 2 | [OpenSky Network](https://opensky-network.org) | Fallback - May be blocked from cloud IPs |
-| 3 | Sample Data | Last resort - Demo mode with realistic flights |
+| Source | Description |
+|--------|-------------|
+| [Airplanes.live](https://airplanes.live) | Free, no auth required, cloud-friendly |
+| Sample Data | Fallback demo mode if API is unavailable |
 
 ## Quick Start
 
@@ -47,22 +44,9 @@ npm install
 npm run dev
 ```
 
-### Environment Setup (Optional)
+### Environment Setup
 
-For OpenSky fallback authentication, create a `.env.local` file:
-
-```bash
-OPENSKY_CLIENT_ID=your-client-id
-OPENSKY_CLIENT_SECRET=your-client-secret
-```
-
-To get OpenSky credentials:
-1. Register at https://opensky-network.org
-2. Go to https://opensky-network.org/my-opensky/account
-3. Click "Reset Credential" under API Client section
-4. Use the `clientId` and `clientSecret` from the downloaded file
-
-Note: Airplanes.live (primary source) requires no authentication.
+No environment variables required. Airplanes.live API is free and requires no authentication.
 
 ## Technology Stack
 
@@ -70,8 +54,7 @@ Note: Airplanes.live (primary source) requires no authentication.
 - **Vite** - Build tool
 - **Leaflet** - Map rendering
 - **i18next** - Internationalization
-- **Airplanes.live API** - Primary flight data
-- **OpenSky Network API** - Fallback flight data
+- **Airplanes.live API** - Flight data
 
 ## Deployment
 
@@ -101,11 +84,9 @@ npm run build
 
 ## Rate Limits
 
-| Source | Limit | At 20s Refresh |
-|--------|-------|----------------|
-| Airplanes.live | 1 req/sec | Well under limit |
-| OpenSky (auth) | 4,000/day | ~22 hours |
-| OpenSky (anon) | 400/day | ~2 hours |
+| Source | Limit | App Usage |
+|--------|-------|-----------|
+| Airplanes.live | 1 req/sec | 1 req/20 sec (well under limit) |
 
 ## License
 

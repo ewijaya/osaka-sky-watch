@@ -86,7 +86,7 @@ export default async function handler(req, res) {
   }
 
   // ===========================================
-  // Try Airplanes.live first (free, no auth, works with cloud IPs)
+  // Fetch from Airplanes.live (free, no auth, cloud-friendly)
   // ===========================================
   try {
     const airplanesUrl = `https://api.airplanes.live/v2/point/${KANSAI_CENTER.lat}/${KANSAI_CENTER.lon}/${SEARCH_RADIUS}`;
@@ -109,51 +109,14 @@ export default async function handler(req, res) {
     }
 
     console.log('Airplanes.live failed with status:', response.status);
-  } catch (airplanesError) {
-    console.error('Airplanes.live error:', airplanesError.name, airplanesError.message);
+  } catch (error) {
+    console.error('Airplanes.live error:', error.name, error.message);
   }
 
   // ===========================================
-  // Fallback to OpenSky
+  // Fallback: return sample data
   // ===========================================
-  try {
-    const params = new URLSearchParams({
-      lamin: '34.2',
-      lamax: '34.95',
-      lomin: '134.9',
-      lomax: '135.7'
-    });
-    const openskyUrl = `https://opensky-network.org/api/states/all?${params}`;
-
-    console.log('Falling back to OpenSky API...');
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-    const response = await fetch(openskyUrl, {
-      headers: { 'User-Agent': 'OsakaSkyWatch/1.0' },
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-
-    if (response.ok) {
-      const data = await response.json();
-      console.log('OpenSky success, flights:', data.states?.length || 0);
-      return res.status(200).json(data);
-    }
-
-    if (response.status === 429) {
-      console.log('OpenSky rate limited');
-    } else {
-      console.log('OpenSky failed with status:', response.status);
-    }
-  } catch (openskyError) {
-    console.error('OpenSky error:', openskyError.name, openskyError.message);
-  }
-
-  // ===========================================
-  // Last resort: return sample data
-  // ===========================================
-  console.log('All APIs failed, returning sample data');
+  console.log('API unavailable, returning sample data');
 
   const now = Math.floor(Date.now() / 1000);
   const sampleWithCurrentTime = {
