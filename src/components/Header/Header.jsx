@@ -135,17 +135,23 @@ const mobileStyles = `
       display: flex !important;
     }
     .header-controls {
-      display: none;
+      display: none !important;
     }
     .header-controls.open {
-      display: flex;
+      display: flex !important;
       position: absolute;
       top: 60px;
-      right: 0;
+      right: 12px;
       background: var(--bg-panel);
       padding: 12px;
       border: 1px solid var(--green-grid);
       flex-direction: column;
+      gap: 8px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .header-top-row {
+      position: relative;
     }
   }
 `;
@@ -185,7 +191,7 @@ const Header = ({
 
       <header style={styles.header}>
         {/* Top row: Title and controls */}
-        <div style={styles.topRow}>
+        <div style={styles.topRow} className="header-top-row">
           {/* Logo and title */}
           <div style={styles.titleSection}>
             <div style={styles.logo} />
