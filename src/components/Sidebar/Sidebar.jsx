@@ -6,7 +6,7 @@
  * Responsive: side panel on desktop, bottom drawer on mobile
  */
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import FlightList from './FlightList';
 import AirlineFilter from '../Filters/AirlineFilter';
 import { TRANSLATIONS } from '../../utils/constants';
@@ -134,9 +134,37 @@ const Sidebar = ({
   // Mobile drawer expanded state
   const [isMobileExpanded, setIsMobileExpanded] = useState(true);
 
+  // Touch tracking for swipe gestures
+  const touchStartY = useRef(0);
+  const touchEndY = useRef(0);
+
   // Toggle mobile drawer
   const toggleMobileDrawer = () => {
     setIsMobileExpanded(prev => !prev);
+  };
+
+  // Handle touch start
+  const handleTouchStart = (e) => {
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  // Handle touch end and detect swipe
+  const handleTouchEnd = () => {
+    const diff = touchStartY.current - touchEndY.current;
+    const threshold = 50; // minimum swipe distance
+
+    if (diff > threshold) {
+      // Swiped up - expand
+      setIsMobileExpanded(true);
+    } else if (diff < -threshold) {
+      // Swiped down - collapse
+      setIsMobileExpanded(false);
+    }
+  };
+
+  // Track touch move
+  const handleTouchMove = (e) => {
+    touchEndY.current = e.touches[0].clientY;
   };
 
   return (
@@ -180,6 +208,9 @@ const Sidebar = ({
           ...(isMobileExpanded ? {} : styles.mobileCollapsed)
         }}
         className="sidebar-mobile"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         {/* Handle for expand/collapse */}
         <div style={styles.mobileHandle} onClick={toggleMobileDrawer}>
