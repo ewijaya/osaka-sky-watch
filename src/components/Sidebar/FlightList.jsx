@@ -6,9 +6,9 @@
  */
 
 import { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import FlightCard from './FlightCard';
 import { determineFlightDirection } from '../../utils/api';
-import { TRANSLATIONS } from '../../utils/constants';
 
 /**
  * Styles for the flight list component
@@ -86,6 +86,8 @@ const styles = {
  * @returns {JSX.Element} Flight list with tabs
  */
 const FlightList = ({ flights, selectedFlight, onFlightSelect }) => {
+  const { t } = useTranslation();
+
   // Active tab state
   const [activeTab, setActiveTab] = useState('all');
 
@@ -160,7 +162,7 @@ const FlightList = ({ flights, selectedFlight, onFlightSelect }) => {
           }}
           onClick={() => handleTabClick('arriving')}
         >
-          {TRANSLATIONS.arrivals}
+          {t('flightCard.arrivals')}
           <span style={styles.tabCount}>({categorizedFlights.arriving.length})</span>
         </button>
 
@@ -171,7 +173,7 @@ const FlightList = ({ flights, selectedFlight, onFlightSelect }) => {
           }}
           onClick={() => handleTabClick('departing')}
         >
-          {TRANSLATIONS.departures}
+          {t('flightCard.departures')}
           <span style={styles.tabCount}>({categorizedFlights.departing.length})</span>
         </button>
       </div>
@@ -191,7 +193,7 @@ const FlightList = ({ flights, selectedFlight, onFlightSelect }) => {
           </div>
         ) : (
           <div style={styles.emptyState}>
-            {TRANSLATIONS.noAircraftDetected}
+            {t('loading.noAircraft')}
           </div>
         )}
       </div>

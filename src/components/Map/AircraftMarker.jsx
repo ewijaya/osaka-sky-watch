@@ -8,6 +8,7 @@
 
 import { Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
+import { useTranslation } from 'react-i18next';
 import { getAirlineFromCallsign } from '../../utils/airlines';
 import {
   metersToFeet,
@@ -16,7 +17,7 @@ import {
   formatHeading,
   isDataStale
 } from '../../utils/formatters';
-import { TRANSLATIONS, RADAR_COLORS, getAltitudeColor } from '../../utils/constants';
+import { RADAR_COLORS, getAltitudeColor } from '../../utils/constants';
 
 /**
  * Creates a rotated aircraft icon as SVG
@@ -157,6 +158,8 @@ const popupStyles = {
  * @returns {JSX.Element} Marker with popup
  */
 const AircraftMarker = ({ flight, isSelected, onClick }) => {
+  const { t } = useTranslation();
+
   // Get airline info
   const airline = getAirlineFromCallsign(flight.callsign);
 
@@ -200,19 +203,19 @@ const AircraftMarker = ({ flight, isSelected, onClick }) => {
           {/* Data grid */}
           <div style={popupStyles.dataGrid}>
             {/* Altitude */}
-            <span style={popupStyles.label}>{TRANSLATIONS.altitude}</span>
+            <span style={popupStyles.label}>{t('flightCard.altitude')}</span>
             <span style={popupStyles.value}>
               {flight.onGround ? 'GND' : `${metersToFeet(flight.baroAltitude)} ft`}
             </span>
 
             {/* Speed */}
-            <span style={popupStyles.label}>{TRANSLATIONS.speed}</span>
+            <span style={popupStyles.label}>{t('flightCard.speed')}</span>
             <span style={popupStyles.value}>
               {msToKnots(flight.velocity)} kts
             </span>
 
             {/* Heading */}
-            <span style={popupStyles.label}>{TRANSLATIONS.heading}</span>
+            <span style={popupStyles.label}>{t('flightCard.heading')}</span>
             <span style={popupStyles.value}>
               {formatHeading(flight.trueTrack)}
             </span>
