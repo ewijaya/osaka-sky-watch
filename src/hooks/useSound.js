@@ -47,6 +47,10 @@ export const useSound = () => {
     if (isMuted && !isInitialized) {
       initializeAudio();
     }
+    // Resume suspended audio context (browser autoplay policy)
+    if (isMuted && audioContextRef.current?.state === 'suspended') {
+      audioContextRef.current.resume();
+    }
     setIsMuted(!isMuted);
   }, [isMuted, isInitialized, initializeAudio, setIsMuted]);
 
@@ -56,6 +60,9 @@ export const useSound = () => {
    */
   const playSweep = useCallback(() => {
     if (isMuted || !audioContextRef.current) return;
+    if (audioContextRef.current.state === 'suspended') {
+      audioContextRef.current.resume();
+    }
 
     try {
       const ctx = audioContextRef.current;
@@ -104,6 +111,9 @@ export const useSound = () => {
    */
   const playPing = useCallback(() => {
     if (isMuted || !audioContextRef.current) return;
+    if (audioContextRef.current.state === 'suspended') {
+      audioContextRef.current.resume();
+    }
 
     try {
       const ctx = audioContextRef.current;
