@@ -177,6 +177,8 @@ const FlightMap = ({
         maxZoom={MAP_CONFIG.maxZoom}
         style={styles.map}
         zoomControl={true}
+        zoomDelta={0.5}
+        zoomSnap={0.5}
       >
         {/* Dark map tiles from CartoDB */}
         <TileLayer
