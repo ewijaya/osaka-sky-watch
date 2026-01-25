@@ -54,6 +54,13 @@ export const fetchFlightData = async () => {
  * [15] spi            - Special position indicator
  * [16] position_source - Source of position (0=ADS-B, 1=ASTERIX, 2=MLAT)
  *
+ * Extended fields (from Skywayz enrichment):
+ * [17] registration   - Aircraft registration (e.g., "JA220A")
+ * [18] airlineName    - Full airline name (e.g., "All Nippon Airways")
+ * [19] airlineIcao    - Airline ICAO code (e.g., "ANA")
+ * [20] aircraftType   - Aircraft type code (e.g., "A20N")
+ * [21] aircraftDesc   - Aircraft description (e.g., "Airbus A320 271NSL")
+ *
  * @param {Array} state - Raw state array from API
  * @returns {Object} Structured flight object
  */
@@ -75,7 +82,13 @@ export const parseFlightState = (state) => {
     geoAltitude: state[13],
     squawk: state[14],
     spi: state[15],
-    positionSource: state[16]
+    positionSource: state[16],
+    // Extended fields from Skywayz enrichment
+    registration: state[17] || null,
+    airlineName: state[18] || null,
+    airlineIcao: state[19] || null,
+    aircraftType: state[20] || null,
+    aircraftDesc: state[21] || null
   };
 };
 

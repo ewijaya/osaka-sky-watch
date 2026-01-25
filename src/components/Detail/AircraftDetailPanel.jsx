@@ -239,7 +239,9 @@ const AircraftDetailPanel = ({ flight, trackHistory = [], onBack }) => {
 
   if (!flight) return null;
 
-  const airline = getAirlineFromCallsign(flight.callsign);
+  // Prefer enriched airline name from Skywayz, fallback to callsign parsing
+  const airlineFromCallsign = getAirlineFromCallsign(flight.callsign);
+  const airlineName = flight.airlineName || airlineFromCallsign.name;
   const status = getFlightStatus(flight.onGround, flight.verticalRate, flight.baroAltitude);
 
   return (
@@ -266,7 +268,12 @@ const AircraftDetailPanel = ({ flight, trackHistory = [], onBack }) => {
           {flight.callsign || flight.icao24?.toUpperCase()}
         </div>
         <div style={styles.airline}>
-          {airline.name}
+          {airlineName}
+          {flight.aircraftDesc && (
+            <span style={{ marginLeft: '8px', opacity: 0.7 }}>
+              · {flight.aircraftDesc}
+            </span>
+          )}
         </div>
         <span style={{ ...styles.statusBadge, ...statusStyles[status] }}>
           {statusLabels[status]}
@@ -335,6 +342,18 @@ const AircraftDetailPanel = ({ flight, trackHistory = [], onBack }) => {
                 <span style={styles.dataLabel}>{t('detail.squawk')}</span>
                 <span style={styles.dataValue}>
                   {flight.squawk || '----'}
+                </span>
+              </div>
+              <div style={styles.dataItem}>
+                <span style={styles.dataLabel}>{t('detail.registration')}</span>
+                <span style={styles.dataValue}>
+                  {flight.registration || '----'}
+                </span>
+              </div>
+              <div style={styles.dataItem}>
+                <span style={styles.dataLabel}>{t('detail.aircraftType')}</span>
+                <span style={styles.dataValue}>
+                  {flight.aircraftType || '----'}
                 </span>
               </div>
             </div>
