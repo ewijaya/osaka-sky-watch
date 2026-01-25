@@ -714,6 +714,65 @@ select:focus {
 }
 
 /* ============================================
+   Sidebar Collapse Toggle (Desktop)
+   ============================================ */
+.sidebar-collapse-wrapper {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.sidebar-collapse-wrapper.collapsed {
+  width: 0;
+}
+
+.sidebar-toggle-btn {
+  display: none;
+  position: relative;
+  z-index: 10;
+  width: 20px;
+  flex-shrink: 0;
+  border: none;
+  border-right: 1px solid var(--green-grid);
+  background: var(--bg-card);
+  color: var(--green-dim);
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--transition-fast);
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--bg-hover);
+  color: var(--green-primary);
+  border-color: var(--green-dim);
+}
+
+.sidebar-toggle-icon {
+  font-size: 0.55rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .sidebar-toggle-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar-collapse-wrapper {
+    width: auto;
+    overflow: visible;
+  }
+  .sidebar-collapse-wrapper.collapsed {
+    width: auto;
+  }
+}
+
+/* ============================================
    Responsive Breakpoints
    ============================================ */
 

@@ -110,6 +110,9 @@ function App() {
   // Theme mode: 'dark' (default) or 'light'
   const [theme, setTheme] = useLocalStorage('theme', 'dark');
 
+  // Sidebar collapsed state (desktop only)
+  const [sidebarCollapsed, setSidebarCollapsed] = useLocalStorage('sidebarCollapsed', false);
+
   // Apply theme to document root
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -252,6 +255,11 @@ function App() {
     setShowNavaids(prev => !prev);
   }, [setShowNavaids]);
 
+  // Toggle sidebar collapse (desktop)
+  const handleSidebarToggle = useCallback(() => {
+    setSidebarCollapsed(prev => !prev);
+  }, [setSidebarCollapsed]);
+
   // ==========================================
   // Render
   // ==========================================
@@ -283,23 +291,38 @@ function App() {
         {/* RADAR VIEW */}
         {viewMode === 'radar' && (
           <>
-            {/* Sidebar - show detail panel or flight list */}
-            {showDetailPanel && selectedFlightData ? (
-              <AircraftDetailPanel
-                flight={selectedFlightData}
-                trackHistory={selectedFlightHistory}
-                onBack={handleDetailBack}
-              />
-            ) : (
-              <Sidebar
-                flights={flights}
-                filteredFlights={filteredFlights}
-                selectedAirline={selectedAirline}
-                onAirlineChange={handleAirlineChange}
-                selectedFlight={selectedFlight}
-                onFlightSelect={handleFlightSelect}
-              />
-            )}
+            {/* Collapsible sidebar wrapper (desktop only) */}
+            <div className={`sidebar-collapse-wrapper ${sidebarCollapsed ? 'collapsed' : ''}`}>
+              {/* Sidebar - show detail panel or flight list */}
+              {showDetailPanel && selectedFlightData ? (
+                <AircraftDetailPanel
+                  flight={selectedFlightData}
+                  trackHistory={selectedFlightHistory}
+                  onBack={handleDetailBack}
+                />
+              ) : (
+                <Sidebar
+                  flights={flights}
+                  filteredFlights={filteredFlights}
+                  selectedAirline={selectedAirline}
+                  onAirlineChange={handleAirlineChange}
+                  selectedFlight={selectedFlight}
+                  onFlightSelect={handleFlightSelect}
+                />
+              )}
+            </div>
+
+            {/* Sidebar toggle button (desktop only) */}
+            <button
+              className="sidebar-toggle-btn"
+              onClick={handleSidebarToggle}
+              title={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+              aria-label={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+            >
+              <span className="sidebar-toggle-icon">
+                {sidebarCollapsed ? '\u25B6' : '\u25C0'}
+              </span>
+            </button>
 
             {/* Map container */}
             <div style={styles.mapContainer}>
@@ -347,14 +370,29 @@ function App() {
         {/* SURFACE VIEW */}
         {viewMode === 'surface' && (
           <>
-            {/* Runway status sidebar */}
-            <RunwayStatusSidebar
-              selectedAirport={selectedAirport}
-              onAirportChange={handleAirportChange}
-              flights={flights}
-              isMobileExpanded={isMobileExpanded}
-              onMobileToggle={handleMobileToggle}
-            />
+            {/* Collapsible sidebar wrapper (desktop only) */}
+            <div className={`sidebar-collapse-wrapper ${sidebarCollapsed ? 'collapsed' : ''}`}>
+              {/* Runway status sidebar */}
+              <RunwayStatusSidebar
+                selectedAirport={selectedAirport}
+                onAirportChange={handleAirportChange}
+                flights={flights}
+                isMobileExpanded={isMobileExpanded}
+                onMobileToggle={handleMobileToggle}
+              />
+            </div>
+
+            {/* Sidebar toggle button (desktop only) */}
+            <button
+              className="sidebar-toggle-btn"
+              onClick={handleSidebarToggle}
+              title={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+              aria-label={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+            >
+              <span className="sidebar-toggle-icon">
+                {sidebarCollapsed ? '\u25B6' : '\u25C0'}
+              </span>
+            </button>
 
             {/* Runway map */}
             <div style={styles.mapContainer}>
