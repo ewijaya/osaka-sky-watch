@@ -83,44 +83,44 @@
   --noise-opacity: 0.03;
 }
 
-/* Light theme overrides - Muted Aviation Chart Mode */
+/* Light theme overrides - Warm Aviation Chart Mode */
 [data-theme="light"] {
-  /* Background colors - warm paper/parchment tones, easier on eyes */
-  --bg-darkest: #d4d8dc;
-  --bg-panel: #dde1e5;
-  --bg-card: #e8ebef;
-  --bg-hover: #cdd2d8;
-  --bg-surface: #e2e6ea;
+  /* Background colors - warm cream/sand parchment tones */
+  --bg-darkest: #d6cec4;
+  --bg-panel: #e0d8ce;
+  --bg-card: #eae3d9;
+  --bg-hover: #cdc5bb;
+  --bg-surface: #e4ddd3;
 
-  /* Slate blue palette - muted, professional */
-  --green-primary: #3d5a80;
-  --green-secondary: #4a6fa5;
-  --green-dim: #7a8fa8;
-  --green-grid: #b8c4d0;
-  --green-highlight: #2c4a6e;
-  --green-glow: rgba(61, 90, 128, 0.12);
-  --green-subtle: rgba(61, 90, 128, 0.06);
+  /* Warm brown/sepia palette - antique aviation chart */
+  --green-primary: #5c4033;
+  --green-secondary: #6b503f;
+  --green-dim: #9a8575;
+  --green-grid: #c4b5a5;
+  --green-highlight: #4a3228;
+  --green-glow: rgba(92, 64, 51, 0.12);
+  --green-subtle: rgba(92, 64, 51, 0.06);
 
-  /* Accent colors - muted amber */
-  --amber-primary: #a85d00;
-  --amber-dim: #7a4400;
-  --amber-glow: rgba(168, 93, 0, 0.15);
+  /* Accent colors - warm burnt orange */
+  --amber-primary: #b06520;
+  --amber-dim: #8a4e10;
+  --amber-glow: rgba(176, 101, 32, 0.15);
 
-  /* Status colors - softer for light backgrounds */
-  --color-warning: #a85d00;
-  --color-stale: #6a7a8a;
-  --color-error: #a82828;
-  --color-success: #2d6a4f;
+  /* Status colors - warm-shifted for light backgrounds */
+  --color-warning: #b06520;
+  --color-stale: #8a7d6d;
+  --color-error: #a83020;
+  --color-success: #3d6a45;
 
-  /* Shadows - subtle depth */
+  /* Shadows - warm-tinted depth */
   --glow-text: none;
   --glow-strong: none;
   --glow-subtle: none;
-  --shadow-panel: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --shadow-panel: 0 2px 8px rgba(80, 50, 20, 0.1), inset 0 1px 0 rgba(255, 250, 240, 0.5);
+  --shadow-card: 0 1px 3px rgba(80, 50, 20, 0.08), inset 0 1px 0 rgba(255, 250, 240, 0.4);
 
-  /* Map tile filter (light mode) */
-  --map-tile-filter: brightness(1.02) contrast(1.05) saturate(0.9);
+  /* Map tile filter (light mode) - subtle sepia for warm consistency */
+  --map-tile-filter: brightness(1.02) contrast(1.05) saturate(0.85) sepia(0.08);
 
   /* Disable CRT effects */
   --crt-opacity: 0;
