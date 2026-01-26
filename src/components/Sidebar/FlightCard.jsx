@@ -6,7 +6,7 @@
  */
 
 import { getAirlineFromCallsign } from '../../utils/airlines';
-import { metersToFeet, msToKnots, getFlightStatus } from '../../utils/formatters';
+import { metersToFeet, getFlightStatus } from '../../utils/formatters';
 
 /**
  * Styles for the flight card component - ATC Data Strip aesthetic
@@ -155,8 +155,11 @@ const statusText = {
  * @returns {JSX.Element} Flight card
  */
 const FlightCard = ({ flight, isSelected, onClick }) => {
-  // Get airline info from callsign
-  const airline = getAirlineFromCallsign(flight.callsign);
+  // Get airline info - prefer enriched data from Skywayz, fallback to callsign parsing
+  const airlineFromCallsign = getAirlineFromCallsign(flight.callsign);
+  const airlineDisplay = flight.airlineName
+    ? (flight.airlineIcao || flight.airlineName.split(' ')[0])
+    : airlineFromCallsign.shortName;
 
   // Get flight status
   const status = getFlightStatus(
@@ -169,6 +172,9 @@ const FlightCard = ({ flight, isSelected, onClick }) => {
   const altitude = flight.onGround
     ? 'GND'
     : `${metersToFeet(flight.baroAltitude)} ft`;
+
+  // Build aircraft info line (type if available)
+  const aircraftInfo = flight.aircraftType || null;
 
   return (
     <div
@@ -196,7 +202,7 @@ const FlightCard = ({ flight, isSelected, onClick }) => {
           {flight.callsign || flight.icao24?.toUpperCase()}
         </span>
         <span style={styles.airline}>
-          {airline.shortName}
+          {airlineDisplay}{aircraftInfo ? ` · ${aircraftInfo}` : ''}
         </span>
       </div>
 

@@ -1,13 +1,21 @@
 /**
  * Vercel Serverless Function - Flight Data Proxy
  *
- * Fetches flight data from Airplanes.live (primary) or OpenSky (fallback)
+ * Fetches flight data from Airplanes.live (primary) with Skywayz enrichment
  * This runs server-side, avoiding CORS issues
  */
 
 // Kansai region center (between KIX, ITM, and UKB airports)
 const KANSAI_CENTER = { lat: 34.55, lon: 135.30 };
 const SEARCH_RADIUS = 50; // nautical miles
+
+// Skywayz API bounding box for Kansai region
+const SKYWAYZ_BOUNDS = {
+  lat_min: 34.03211976741971,
+  lon_min: 134.08371575979572,
+  lat_max: 34.97031891886021,
+  lon_max: 136.28098138479572
+};
 
 // Sample flight data for Kansai region (used as last resort fallback)
 const SAMPLE_DATA = {
@@ -29,37 +37,101 @@ const SAMPLE_DATA = {
 };
 
 /**
+ * Fetch enrichment data from Skywayz API
+ * Returns a Map of hexident -> aircraft metadata for quick lookup
+ */
+async function fetchSkywayzData() {
+  const url = `https://suite.skywayz.id/_api/avgs_map.pl?xtrafeed=1&lat_min=${SKYWAYZ_BOUNDS.lat_min}&lon_min=${SKYWAYZ_BOUNDS.lon_min}&lat_max=${SKYWAYZ_BOUNDS.lat_max}&lon_max=${SKYWAYZ_BOUNDS.lon_max}`;
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
+
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': 'application/json'
+      },
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      console.log('Skywayz API returned status:', response.status);
+      return new Map();
+    }
+
+    const data = await response.json();
+
+    // Create lookup map by hexident (ICAO address)
+    const enrichmentMap = new Map();
+    if (Array.isArray(data)) {
+      data.forEach(aircraft => {
+        if (aircraft.hexident) {
+          enrichmentMap.set(aircraft.hexident.toUpperCase(), {
+            registration: aircraft.rego || null,
+            airlineName: aircraft.aoc || null,
+            airlineIcao: aircraft.icao !== '-' ? aircraft.icao : null,
+            aircraftType: aircraft.acmodel || null,
+            aircraftDesc: aircraft.acdetail || null
+          });
+        }
+      });
+    }
+
+    console.log('Skywayz enrichment loaded:', enrichmentMap.size, 'aircraft');
+    return enrichmentMap;
+  } catch (error) {
+    console.log('Skywayz API unavailable:', error.message);
+    return new Map();
+  }
+}
+
+/**
  * Convert Airplanes.live format to OpenSky format
  * This allows the frontend to use the same parsing logic
+ *
+ * @param {Object} data - Airplanes.live response
+ * @param {Map} enrichmentMap - Optional Skywayz enrichment data
  */
-function convertAirplanesLiveToOpenSky(data) {
+function convertAirplanesLiveToOpenSky(data, enrichmentMap = new Map()) {
   if (!data.ac || !Array.isArray(data.ac)) {
     return { time: Math.floor(Date.now() / 1000), states: [] };
   }
 
   const states = data.ac.map(aircraft => {
+    const hex = (aircraft.hex || '').toUpperCase();
+    const enrichment = enrichmentMap.get(hex) || {};
+
     // Map Airplanes.live fields to OpenSky state array format
     // OpenSky: [icao24, callsign, origin_country, time_position, last_contact,
     //           longitude, latitude, baro_altitude, on_ground, velocity,
-    //           true_track, vertical_rate, sensors, geo_altitude, squawk, spi, position_source]
+    //           true_track, vertical_rate, sensors, geo_altitude, squawk, spi, position_source,
+    //           registration, airlineName, airlineIcao, aircraftType, aircraftDesc]
     return [
-      aircraft.hex || '',                           // icao24
-      aircraft.flight || aircraft.r || '',          // callsign (flight or registration)
-      aircraft.dbFlags ? 'Unknown' : 'Unknown',     // origin_country (not provided)
-      Math.floor(Date.now() / 1000),                // time_position
-      Math.floor(Date.now() / 1000),                // last_contact
-      aircraft.lon,                                  // longitude
-      aircraft.lat,                                  // latitude
-      aircraft.alt_baro === 'ground' ? 0 : (aircraft.alt_baro * 0.3048) || null, // baro_altitude (ft to m)
-      aircraft.alt_baro === 'ground',               // on_ground
-      (aircraft.gs * 0.514444) || null,             // velocity (knots to m/s)
-      aircraft.track || null,                       // true_track
-      (aircraft.baro_rate * 0.00508) || null,       // vertical_rate (ft/min to m/s)
-      null,                                          // sensors
-      aircraft.alt_geom ? (aircraft.alt_geom * 0.3048) : null, // geo_altitude (ft to m)
-      aircraft.squawk || null,                      // squawk
-      false,                                         // spi
-      0                                              // position_source
+      aircraft.hex || '',                           // [0] icao24
+      aircraft.flight || aircraft.r || '',          // [1] callsign (flight or registration)
+      aircraft.dbFlags ? 'Unknown' : 'Unknown',     // [2] origin_country (not provided)
+      Math.floor(Date.now() / 1000),                // [3] time_position
+      Math.floor(Date.now() / 1000),                // [4] last_contact
+      aircraft.lon,                                  // [5] longitude
+      aircraft.lat,                                  // [6] latitude
+      aircraft.alt_baro === 'ground' ? 0 : (aircraft.alt_baro * 0.3048) || null, // [7] baro_altitude (ft to m)
+      aircraft.alt_baro === 'ground',               // [8] on_ground
+      (aircraft.gs * 0.514444) || null,             // [9] velocity (knots to m/s)
+      aircraft.track || null,                       // [10] true_track
+      (aircraft.baro_rate * 0.00508) || null,       // [11] vertical_rate (ft/min to m/s)
+      null,                                          // [12] sensors
+      aircraft.alt_geom ? (aircraft.alt_geom * 0.3048) : null, // [13] geo_altitude (ft to m)
+      aircraft.squawk || null,                      // [14] squawk
+      false,                                         // [15] spi
+      0,                                             // [16] position_source
+      // Extended fields from Skywayz enrichment
+      enrichment.registration || aircraft.r || null, // [17] registration
+      enrichment.airlineName || null,                // [18] airline name
+      enrichment.airlineIcao || null,                // [19] airline ICAO code
+      enrichment.aircraftType || aircraft.t || null, // [20] aircraft type code
+      enrichment.aircraftDesc || null                // [21] aircraft description
     ];
   }).filter(state => state[5] != null && state[6] != null); // Filter out entries without position
 
@@ -86,11 +158,15 @@ export default async function handler(req, res) {
   }
 
   // ===========================================
-  // Fetch from Airplanes.live (free, no auth, cloud-friendly)
-  // Retry up to 2 times to handle cold starts
+  // Fetch from both Airplanes.live and Skywayz in parallel
+  // Airplanes.live = primary flight data
+  // Skywayz = enrichment (airline, aircraft type, registration)
   // ===========================================
   const airplanesUrl = `https://api.airplanes.live/v2/point/${KANSAI_CENTER.lat}/${KANSAI_CENTER.lon}/${SEARCH_RADIUS}`;
   const MAX_RETRIES = 2;
+
+  // Start Skywayz fetch in parallel (non-blocking enrichment)
+  const skywayzPromise = fetchSkywayzData();
 
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
@@ -106,8 +182,20 @@ export default async function handler(req, res) {
 
       if (response.ok) {
         const data = await response.json();
-        const converted = convertAirplanesLiveToOpenSky(data);
-        console.log('Airplanes.live success, flights:', converted.states?.length || 0);
+
+        // Wait for Skywayz enrichment (with timeout fallback)
+        let enrichmentMap = new Map();
+        try {
+          enrichmentMap = await Promise.race([
+            skywayzPromise,
+            new Promise(resolve => setTimeout(() => resolve(new Map()), 3000)) // 3s max wait
+          ]);
+        } catch (e) {
+          console.log('Skywayz enrichment skipped:', e.message);
+        }
+
+        const converted = convertAirplanesLiveToOpenSky(data, enrichmentMap);
+        console.log('Airplanes.live success, flights:', converted.states?.length || 0, 'enriched:', enrichmentMap.size);
         return res.status(200).json(converted);
       }
 

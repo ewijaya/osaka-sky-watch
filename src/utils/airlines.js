@@ -153,6 +153,7 @@ export const getAirlineFromCallsign = (callsign) => {
 /**
  * Gets unique airlines from a list of flights
  * Used for populating the airline filter dropdown
+ * Prefers enriched data from Skywayz when available
  *
  * @param {Array} flights - Array of flight objects with callsigns
  * @returns {Array} Sorted array of unique airline objects
@@ -163,6 +164,21 @@ export const getUniqueAirlines = (flights) => {
   const airlineMap = new Map();
 
   flights.forEach(flight => {
+    // Prefer enriched airline data from Skywayz
+    if (flight.airlineIcao && flight.airlineName) {
+      const code = flight.airlineIcao;
+      if (!airlineMap.has(code)) {
+        airlineMap.set(code, {
+          name: flight.airlineName,
+          shortName: code,
+          code: code,
+          country: 'Unknown'
+        });
+      }
+      return;
+    }
+
+    // Fallback to callsign parsing
     const callsign = flight.callsign || flight[1]; // Support both formats
     const airline = getAirlineFromCallsign(callsign);
 
