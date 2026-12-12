@@ -16,6 +16,18 @@ import NavaidToggle from './NavaidToggle';
 import { MAP_CONFIG, AIRPORTS, RADAR_COLORS } from '../../utils/constants';
 import 'leaflet/dist/leaflet.css';
 
+const cartoKey = import.meta.env.VITE_CARTO_API_KEY?.trim();
+const osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const radarTiles = cartoKey
+  ? {
+      url: `https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
+      attribution: `${osmAttribution} &copy; <a href="https://carto.com/attribution/">CARTO</a>`
+    }
+  : {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: osmAttribution
+    };
+
 /**
  * Creates a custom icon for the KIX airport marker
  */
@@ -176,15 +188,12 @@ const FlightMap = ({
         minZoom={MAP_CONFIG.minZoom}
         maxZoom={MAP_CONFIG.maxZoom}
         style={styles.map}
+        className={cartoKey ? "carto-radar" : ""}
         zoomControl={true}
         zoomDelta={0.5}
         zoomSnap={0.5}
       >
-        {/* Dark map tiles from CartoDB */}
-        <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        />
+        <TileLayer {...radarTiles} />
 
         {/* Map controller for selected flight */}
         <MapController

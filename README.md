@@ -39,6 +39,7 @@ Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a 
 | [Airplanes.live](https://airplanes.live) | Real-time aircraft positions - free, no auth required |
 | [OurAirports](https://ourairports.com/data/) | Runway thresholds and navaid coordinates |
 | [Open-Meteo](https://open-meteo.com) | Weather data |
+| [CARTO](https://carto.com/basemaps/) / [OpenStreetMap](https://www.openstreetmap.org/copyright) | Radar map tiles |
 | Sample Data | Fallback demo mode if API is unavailable |
 
 ## Quick Start
@@ -64,7 +65,12 @@ npm run dev
 
 ### Environment Setup
 
-No environment variables required. Airplanes.live API is free and requires no authentication.
+Radar uses OpenStreetMap tiles by default. To use CARTO's basemap, copy
+`.env.example` to `.env.local`, set `VITE_CARTO_API_KEY` to a
+[CARTO Basemaps key](https://carto.com/basemaps/apikey), and restart Vite.
+On Vercel, set the same variable for the target environment before building.
+Vite includes this key in the browser bundle. Restrict it to your site's
+domains in the CARTO dashboard and keep `.env.local` out of Git.
 
 ## Technology Stack
 

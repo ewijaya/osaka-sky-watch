@@ -414,6 +414,15 @@ select:focus {
   font-family: var(--font-mono) !important;
 }
 
+/* CARTO Dark Matter starts dark, while the OpenStreetMap fallback starts light. */
+.carto-radar {
+  --map-tile-filter: none;
+}
+
+[data-theme="light"] .carto-radar {
+  --map-tile-filter: invert(1) hue-rotate(180deg) sepia(0.08);
+}
+
 /* Map tiles filter - controlled by theme */
 .leaflet-tile-pane {
   filter: var(--map-tile-filter);
