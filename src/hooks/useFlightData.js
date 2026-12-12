@@ -21,8 +21,8 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
   // Current flight data
   const [flights, setFlights] = useState([]);
 
-  // Whether we're showing sample data (API unavailable)
-  const [isSampleData, setIsSampleData] = useState(false);
+  const [source, setSource] = useState(null);
+  const requestPending = useRef(false);
 
   // Timestamp of last successful update
   const [lastUpdated, setLastUpdated] = useState(null);
@@ -73,6 +73,9 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
         history[icao24] = [];
       }
 
+      const timestamp = flight.timePosition * 1000;
+      if (timestamp <= history[icao24].at(-1)?.timestamp) return;
+
       // Add new position with enhanced data
       history[icao24].push({
         lat: latitude,
@@ -80,7 +83,7 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
         altitude: baroAltitude,
         velocity: velocity,
         track: trueTrack,
-        timestamp: Date.now()
+        timestamp
       });
 
       // Trim to max positions
@@ -106,15 +109,16 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
    * Fetches flight data from the API
    */
   const fetchData = useCallback(async () => {
+    if (requestPending.current || document.hidden) return;
+    requestPending.current = true;
     try {
       setIsRefreshing(true);
-      setError(null);
 
       const response = await fetchFlightData();
       const processed = processFlightData(response);
 
-      // Check if this is sample data (API was unavailable)
-      setIsSampleData(!!response._sample);
+      setError(null);
+      setSource(response.source);
 
       // Update trail history before setting new flights
       updateTrailHistory(processed.flights);
@@ -158,6 +162,7 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
       setIsLoading(false);
 
     } finally {
+      requestPending.current = false;
       setIsRefreshing(false);
     }
   }, [updateTrailHistory]);
@@ -178,8 +183,8 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
 
   // Initial fetch and auto-refresh setup
   useEffect(() => {
-    // Initial fetch
     fetchData();
+    document.addEventListener('visibilitychange', fetchData);
 
     // Set up auto-refresh interval
     refreshTimer.current = setInterval(() => {
@@ -188,6 +193,7 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
 
     // Cleanup on unmount
     return () => {
+      document.removeEventListener('visibilitychange', fetchData);
       if (refreshTimer.current) {
         clearInterval(refreshTimer.current);
       }
@@ -199,7 +205,7 @@ export const useFlightData = ({ onRefresh, onNewAircraft } = {}) => {
     lastUpdated,
     isLoading,
     isRefreshing,
-    isSampleData,
+    source,
     error,
     refreshData,
     refreshCount,

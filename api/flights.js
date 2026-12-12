@@ -1,7 +1,7 @@
 /**
  * Vercel Serverless Function - Flight Data Proxy
  *
- * Fetches flight data from Airplanes.live (primary) with Skywayz enrichment
+ * Fetches flight data from adsb.fi or adsb.lol with Skywayz enrichment
  * This runs server-side, avoiding CORS issues
  */
 
@@ -17,23 +17,14 @@ const SKYWAYZ_BOUNDS = {
   lon_max: 136.28098138479572
 };
 
-// Sample flight data for Kansai region (used as last resort fallback)
-const SAMPLE_DATA = {
-  time: Math.floor(Date.now() / 1000),
-  states: [
-    ["86d5e8", "ANA123  ", "Japan", Date.now()/1000, Date.now()/1000, 135.24, 34.43, 2500, false, 180, 60, -8, null, 2600, "1234", false, 0],
-    ["86a1b2", "JAL456  ", "Japan", Date.now()/1000, Date.now()/1000, 135.30, 34.38, 1800, false, 220, 240, 12, null, 1900, "2345", false, 0],
-    ["86c3d4", "APJ789  ", "Japan", Date.now()/1000, Date.now()/1000, 135.18, 34.52, 3200, false, 165, 180, -5, null, 3300, "3456", false, 0],
-    ["71be02", "KAL001  ", "Republic of Korea", Date.now()/1000, Date.now()/1000, 135.35, 34.60, 4500, false, 200, 210, -10, null, 4600, "4567", false, 0],
-    ["780a5c", "CPA888  ", "Hong Kong", Date.now()/1000, Date.now()/1000, 135.10, 34.70, 10000, false, 450, 90, 0, null, 10100, "5678", false, 0],
-    ["76ce88", "SIA619  ", "Singapore", Date.now()/1000, Date.now()/1000, 134.95, 34.55, 11000, false, 480, 45, 2, null, 11100, "6789", false, 0],
-    ["781234", "CES302  ", "China", Date.now()/1000, Date.now()/1000, 135.40, 34.48, 2800, false, 175, 270, -7, null, 2900, "7890", false, 0],
-    ["899012", "EVA195  ", "Taiwan", Date.now()/1000, Date.now()/1000, 135.22, 34.35, 2200, false, 250, 120, 15, null, 2300, "0123", false, 0],
-    ["885e44", "THA623  ", "Thailand", Date.now()/1000, Date.now()/1000, 135.50, 34.80, 9500, false, 460, 30, 0, null, 9600, "1357", false, 0],
-    ["86f7e9", "JJP101  ", "Japan", Date.now()/1000, Date.now()/1000, 135.28, 34.40, 800, false, 140, 60, -12, null, 850, "2468", false, 0],
-    ["86abcd", "ANA999  ", "Japan", Date.now()/1000, Date.now()/1000, 135.2440, 34.4347, 0, true, 0, 0, 0, null, 0, "7700", false, 0],
-    ["780def", "CQH8888 ", "China", Date.now()/1000, Date.now()/1000, 135.42, 34.78, 1500, false, 160, 225, -10, null, 1550, "3579", false, 0],
-  ]
+const radiusPath = `lat/${KANSAI_CENTER.lat}/lon/${KANSAI_CENTER.lon}/dist/${SEARCH_RADIUS}`;
+const feeds = [
+  { name: 'adsb.fi', url: `https://opendata.adsb.fi/api/v3/${radiusPath}` },
+  { name: 'adsb.lol', url: `https://api.adsb.lol/v2/${radiusPath}` }
+];
+const headers = {
+  'User-Agent': 'OsakaSkyWatch/2.0 (+https://osaka-sky-watch.vercel.app/)',
+  'Accept': 'application/json'
 };
 
 /**
@@ -44,17 +35,7 @@ async function fetchSkywayzData() {
   const url = `https://suite.skywayz.id/_api/avgs_map.pl?xtrafeed=1&lat_min=${SKYWAYZ_BOUNDS.lat_min}&lon_min=${SKYWAYZ_BOUNDS.lon_min}&lat_max=${SKYWAYZ_BOUNDS.lat_max}&lon_max=${SKYWAYZ_BOUNDS.lon_max}`;
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
-
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'application/json'
-      },
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(1500) });
 
     if (!response.ok) {
       console.log('Skywayz API returned status:', response.status);
@@ -79,7 +60,6 @@ async function fetchSkywayzData() {
       });
     }
 
-    console.log('Skywayz enrichment loaded:', enrichmentMap.size, 'aircraft');
     return enrichmentMap;
   } catch (error) {
     console.log('Skywayz API unavailable:', error.message);
@@ -87,58 +67,51 @@ async function fetchSkywayzData() {
   }
 }
 
-/**
- * Convert Airplanes.live format to OpenSky format
- * This allows the frontend to use the same parsing logic
- *
- * @param {Object} data - Airplanes.live response
- * @param {Map} enrichmentMap - Optional Skywayz enrichment data
- */
-function convertAirplanesLiveToOpenSky(data, enrichmentMap = new Map()) {
-  if (!data.ac || !Array.isArray(data.ac)) {
-    return { time: Math.floor(Date.now() / 1000), states: [] };
+// Both sources use the same ADS-B fields. Preserve observation times so that
+// repeated positions are distinguishable from new reports.
+function convertSnapshot(data, enrichmentMap) {
+  if (!Array.isArray(data.ac) || !Number.isFinite(data.now) ||
+      Math.abs(Date.now() - data.now) > 60000) {
+    throw new Error('Invalid or outdated flight snapshot');
   }
 
-  const states = data.ac.map(aircraft => {
-    const hex = (aircraft.hex || '').toUpperCase();
-    const enrichment = enrichmentMap.get(hex) || {};
+  const time = Math.floor(data.now / 1000);
+  const states = data.ac.filter(a =>
+    a.hex && Number.isFinite(a.lat) && Number.isFinite(a.lon)
+  ).map(aircraft => {
+    const enrichment = enrichmentMap.get(aircraft.hex.toUpperCase()) || {};
+    const positionTime = Math.floor(data.now / 1000 - (aircraft.seen_pos ?? aircraft.seen ?? 0));
+    const lastContact = Math.floor(data.now / 1000 - (aircraft.seen ?? 0));
+    const ground = aircraft.alt_baro === 'ground';
 
-    // Map Airplanes.live fields to OpenSky state array format
-    // OpenSky: [icao24, callsign, origin_country, time_position, last_contact,
-    //           longitude, latitude, baro_altitude, on_ground, velocity,
-    //           true_track, vertical_rate, sensors, geo_altitude, squawk, spi, position_source,
-    //           registration, airlineName, airlineIcao, aircraftType, aircraftDesc]
+    // Keep the OpenSky state array and metric units used by the frontend.
     return [
-      aircraft.hex || '',                           // [0] icao24
-      aircraft.flight || aircraft.r || '',          // [1] callsign (flight or registration)
-      aircraft.dbFlags ? 'Unknown' : 'Unknown',     // [2] origin_country (not provided)
-      Math.floor(Date.now() / 1000),                // [3] time_position
-      Math.floor(Date.now() / 1000),                // [4] last_contact
-      aircraft.lon,                                  // [5] longitude
-      aircraft.lat,                                  // [6] latitude
-      aircraft.alt_baro === 'ground' ? 0 : (aircraft.alt_baro * 0.3048) || null, // [7] baro_altitude (ft to m)
-      aircraft.alt_baro === 'ground',               // [8] on_ground
-      (aircraft.gs * 0.514444) || null,             // [9] velocity (knots to m/s)
-      aircraft.track || null,                       // [10] true_track
-      (aircraft.baro_rate * 0.00508) || null,       // [11] vertical_rate (ft/min to m/s)
-      null,                                          // [12] sensors
-      aircraft.alt_geom ? (aircraft.alt_geom * 0.3048) : null, // [13] geo_altitude (ft to m)
-      aircraft.squawk || null,                      // [14] squawk
-      false,                                         // [15] spi
-      0,                                             // [16] position_source
-      // Extended fields from Skywayz enrichment
-      enrichment.registration || aircraft.r || null, // [17] registration
-      enrichment.airlineName || null,                // [18] airline name
-      enrichment.airlineIcao || null,                // [19] airline ICAO code
-      enrichment.aircraftType || aircraft.t || null, // [20] aircraft type code
-      enrichment.aircraftDesc || null                // [21] aircraft description
+      aircraft.hex.toLowerCase(),
+      aircraft.flight?.trim() || aircraft.r || '',
+      'Unknown',
+      positionTime,
+      lastContact,
+      aircraft.lon,
+      aircraft.lat,
+      ground ? 0 : (Number.isFinite(aircraft.alt_baro) ? aircraft.alt_baro * 0.3048 : null),
+      ground,
+      Number.isFinite(aircraft.gs) ? aircraft.gs * 0.514444 : null,
+      aircraft.track ?? aircraft.true_heading ?? null,
+      Number.isFinite(aircraft.baro_rate) ? aircraft.baro_rate * 0.00508 : null,
+      null,
+      Number.isFinite(aircraft.alt_geom) ? aircraft.alt_geom * 0.3048 : null,
+      aircraft.squawk || null,
+      Boolean(aircraft.spi),
+      0,
+      enrichment.registration || aircraft.r || null,
+      enrichment.airlineName || aircraft.ownOp || null,
+      enrichment.airlineIcao || null,
+      enrichment.aircraftType || aircraft.t || null,
+      enrichment.aircraftDesc || aircraft.desc || null
     ];
-  }).filter(state => state[5] != null && state[6] != null); // Filter out entries without position
+  });
 
-  return {
-    time: Math.floor(Date.now() / 1000),
-    states
-  };
+  return { time, states };
 }
 
 export default async function handler(req, res) {
@@ -157,75 +130,26 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // ===========================================
-  // Fetch from both Airplanes.live and Skywayz in parallel
-  // Airplanes.live = primary flight data
-  // Skywayz = enrichment (airline, aircraft type, registration)
-  // ===========================================
-  const airplanesUrl = `https://api.airplanes.live/v2/point/${KANSAI_CENTER.lat}/${KANSAI_CENTER.lon}/${SEARCH_RADIUS}`;
-  const MAX_RETRIES = 2;
-
-  // Start Skywayz fetch in parallel (non-blocking enrichment)
-  const skywayzPromise = fetchSkywayzData();
-
-  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  const enrichment = fetchSkywayzData();
+  for (const feed of feeds) {
+    if (feed.retryAt > Date.now()) continue;
     try {
-      console.log(`Fetching from Airplanes.live (attempt ${attempt}/${MAX_RETRIES})...`);
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000); // 12 second timeout
-
-      const response = await fetch(airplanesUrl, {
-        headers: { 'User-Agent': 'OsakaSkyWatch/1.0' },
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-
-      if (response.ok) {
-        const data = await response.json();
-
-        // Wait for Skywayz enrichment (with timeout fallback)
-        let enrichmentMap = new Map();
-        try {
-          enrichmentMap = await Promise.race([
-            skywayzPromise,
-            new Promise(resolve => setTimeout(() => resolve(new Map()), 3000)) // 3s max wait
-          ]);
-        } catch (e) {
-          console.log('Skywayz enrichment skipped:', e.message);
-        }
-
-        const converted = convertAirplanesLiveToOpenSky(data, enrichmentMap);
-        console.log('Airplanes.live success, flights:', converted.states?.length || 0, 'enriched:', enrichmentMap.size);
-        return res.status(200).json(converted);
+      const response = await fetch(feed.url, { headers, signal: AbortSignal.timeout(3000) });
+      if (response.status === 429) {
+        const seconds = Number(response.headers.get('Retry-After')) || 60;
+        feed.retryAt = Date.now() + seconds * 1000;
       }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const snapshot = convertSnapshot(await response.json(), await enrichment);
 
-      console.log('Airplanes.live failed with status:', response.status);
+      // Share one snapshot across visitors, but refresh it before the next poll.
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=2, must-revalidate');
+      return res.status(200).json({ ...snapshot, source: feed.name });
     } catch (error) {
-      console.error(`Airplanes.live attempt ${attempt} error:`, error.name, error.message);
-
-      // If not the last attempt, wait briefly before retrying
-      if (attempt < MAX_RETRIES) {
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      }
+      console.warn(`${feed.name} unavailable:`, error.message);
     }
   }
 
-  // ===========================================
-  // Fallback: return sample data
-  // ===========================================
-  console.log('API unavailable, returning sample data');
-
-  const now = Math.floor(Date.now() / 1000);
-  const sampleWithCurrentTime = {
-    time: now,
-    states: SAMPLE_DATA.states.map(state => {
-      const newState = [...state];
-      newState[3] = now;
-      newState[4] = now;
-      return newState;
-    }),
-    _sample: true
-  };
-
-  return res.status(200).json(sampleWithCurrentTime);
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(503).json({ error: 'Flight data unavailable' });
 }

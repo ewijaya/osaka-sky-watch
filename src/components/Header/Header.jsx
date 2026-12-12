@@ -169,23 +169,10 @@ const styles = {
     fontVariantNumeric: 'tabular-nums'
   },
 
-  demoIndicator: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '4px',
-    padding: '3px 10px',
-    backgroundColor: 'rgba(255, 191, 0, 0.15)',
-    border: '1px solid var(--amber-dim)',
-    borderRadius: '2px',
-    color: 'var(--amber-primary)',
-    fontFamily: "'Orbitron', monospace",
-    fontSize: '0.55rem',
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: '0.15em',
-    marginLeft: '12px',
-    textShadow: '0 0 4px var(--amber-glow)',
-    animation: 'pulse 2s ease-in-out infinite'
+  sourceLink: {
+    color: 'var(--green-secondary)',
+    fontSize: '0.65rem',
+    marginLeft: '6px'
   }
 };
 
@@ -206,7 +193,7 @@ const mobileStyles = `
  * @param {number} props.filteredCount - Number of flights after filtering
  * @param {number} props.lastUpdated - Unix timestamp of last update
  * @param {boolean} props.isRefreshing - Whether data is currently being fetched
- * @param {boolean} props.isSampleData - Whether showing sample data (API unavailable)
+ * @param {string} props.source - Provider of the latest flight snapshot
  * @param {number} props.refreshCount - Counter for refresh cycles
  * @param {Function} props.onAboutClick - Handler for About button
  * @param {boolean} props.isMuted - Whether sound is muted
@@ -222,7 +209,7 @@ const Header = ({
   filteredCount = 0,
   lastUpdated,
   isRefreshing,
-  isSampleData = false,
+  source,
   refreshCount,
   onAboutClick,
   isMuted = true,
@@ -311,10 +298,11 @@ const Header = ({
                   : flightCount
                 }
               </span>
-              {isSampleData && (
-                <span style={styles.demoIndicator}>
-                  DEMO
-                </span>
+              {source && (
+                <a href={source === 'adsb.fi' ? 'https://adsb.fi/' : 'https://www.adsb.lol/'}
+                  style={styles.sourceLink} target="_blank" rel="noreferrer">
+                  {source}
+                </a>
               )}
             </div>
           </div>

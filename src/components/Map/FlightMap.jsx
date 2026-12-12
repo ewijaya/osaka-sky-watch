@@ -10,7 +10,6 @@ import { useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import L from 'leaflet';
 import AircraftMarker from './AircraftMarker';
-import FlightTrail from './FlightTrail';
 import NavaidLayer from './NavaidLayer';
 import NavaidToggle from './NavaidToggle';
 import { MAP_CONFIG, AIRPORTS, RADAR_COLORS } from '../../utils/constants';
@@ -258,21 +257,12 @@ const FlightMap = ({
           </span>
         ))}
 
-        {/* Flight trails */}
-        {flights.map(flight => (
-          <FlightTrail
-            key={`trail-${flight.icao24}`}
-            positions={getTrailPositions(flight.icao24)}
-            altitude={flight.baroAltitude}
-            onGround={flight.onGround}
-          />
-        ))}
-
         {/* Aircraft markers */}
         {flights.map(flight => (
           <AircraftMarker
             key={flight.icao24}
             flight={flight}
+            trailPositions={getTrailPositions(flight.icao24)}
             isSelected={selectedFlight === flight.icao24}
             onClick={() => onFlightSelect(flight.icao24)}
           />

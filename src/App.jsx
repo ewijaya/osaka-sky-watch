@@ -143,7 +143,7 @@ function App() {
     lastUpdated,
     isLoading,
     isRefreshing,
-    isSampleData,
+    source,
     error,
     refreshData,
     refreshCount,
@@ -186,12 +186,7 @@ function App() {
   }, [selectedFlight, flights]);
 
   // Get track history for selected flight
-  const selectedFlightHistory = useMemo(() => {
-    if (!selectedFlight) return [];
-    const positions = getTrailPositions(selectedFlight);
-    // Return in reverse order (most recent first)
-    return [...positions].reverse();
-  }, [selectedFlight, getTrailPositions]);
+  const selectedFlightHistory = selectedFlight ? [...getTrailPositions(selectedFlight)].reverse() : [];
 
   // ==========================================
   // Event Handlers
@@ -275,7 +270,7 @@ function App() {
         filteredCount={filteredFlights.length}
         lastUpdated={lastUpdated}
         isRefreshing={isRefreshing}
-        isSampleData={isSampleData}
+        source={source}
         refreshCount={refreshCount}
         onAboutClick={handleAboutOpen}
         isMuted={isMuted}

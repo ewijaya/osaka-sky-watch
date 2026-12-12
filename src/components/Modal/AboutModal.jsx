@@ -236,7 +236,10 @@ const AboutModal = ({ isOpen, onClose }) => {
           {/* Data source */}
           <div style={styles.infoSection}>
             <p style={styles.infoLabel}>{t('about.dataSource')}</p>
-            <p style={styles.infoValue}>Airplanes.live</p>
+            <p style={styles.infoValue}>
+              <a href="https://adsb.fi/">adsb.fi</a> · <a href="https://www.adsb.lol/">adsb.lol</a>
+              {' '}(<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Skywayz
+            </p>
           </div>
 
           <div style={styles.divider} />

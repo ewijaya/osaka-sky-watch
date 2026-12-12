@@ -8,7 +8,7 @@ Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a 
 
 ### Radar View
 - **Live Aircraft Tracking**: Real-time positions of aircraft in the Osaka/Kansai region
-- **Auto-Refresh**: Data updates every 20 seconds
+- **Auto-Refresh**: Checks for new reports every 5 seconds while the tab is visible. Radar markers move between reported positions and stop at the latest known position.
 - **Aircraft Detail Panel**: Click any aircraft to see detailed position, transponder data, and track history
 - **Arrivals/Departures**: Sidebar list showing incoming and outgoing flights
 - **Airline Filter**: Filter aircraft by airline
@@ -36,11 +36,12 @@ Real-time flight tracking for the Kansai region (KIX, ITM, UKB airports) with a 
 
 | Source | Description |
 |--------|-------------|
-| [Airplanes.live](https://airplanes.live) | Real-time aircraft positions - free, no auth required |
+| [adsb.fi](https://adsb.fi/) | Primary aircraft positions for personal, non-commercial use |
+| [adsb.lol](https://www.adsb.lol/) | Backup positions under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| [Skywayz](https://suite.skywayz.id/) | Optional aircraft and airline details |
 | [OurAirports](https://ourairports.com/data/) | Runway thresholds and navaid coordinates |
 | [Open-Meteo](https://open-meteo.com) | Weather data |
 | [CARTO](https://carto.com/basemaps/) / [OpenStreetMap](https://www.openstreetmap.org/copyright) | Radar map tiles |
-| Sample Data | Fallback demo mode if API is unavailable |
 
 ## Quick Start
 
@@ -88,7 +89,10 @@ domains in the CARTO dashboard and keep `.env.local` out of Git.
 2. Import project in Vercel
 3. Deploy
 
-The serverless function at `/api/flights.js` handles the data fetching.
+The serverless function at `/api/flights.js` handles the data fetching. A valid
+empty response means no aircraft were detected. If both feeds fail, the radar
+shows an offline notice and keeps the last known positions until service resumes.
+Run `node --test` to test the flight endpoint with mocked feeds.
 
 ### Manual Build
 
@@ -109,11 +113,12 @@ npm run build
 
 | Source | Limit | App Usage |
 |--------|-------|-----------|
-| Airplanes.live | 1 req/sec | 1 req/20 sec (well under limit) |
+| [adsb.fi](https://github.com/adsbfi/opendata) | 1 request/second | One poll every 5 seconds per active tab, with shared CDN caching |
+| [adsb.lol](https://www.adsb.lol/docs/open-data/api) | 500 requests/day per IP without a key | Only when the primary feed fails |
 
 ## Known Limitations
 
-1. **No Origin/Destination Info**: The Airplanes.live API provides real-time position data but does not include flight origin or destination. Determining which specific airport a flight is arriving at or departing from would require paid APIs (FlightAware, FlightRadar24).
+1. **No Origin/Destination Info**: The position feeds do not include flight origin or destination. Determining which specific airport a flight is arriving at or departing from would require paid APIs (FlightAware, FlightRadar24).
 
 2. **Arrivals/Departures Classification**: The "Arrivals" and "Departures" tabs use a heuristic based on altitude and vertical rate:
    - **Arriving**: Altitude < 3,000m AND descending

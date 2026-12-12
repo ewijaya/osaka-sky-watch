@@ -6,6 +6,8 @@
  * Includes popup with flight details
  */
 
+import { useEffect, useRef, useState } from 'react';
+import FlightTrail from './FlightTrail';
 import { Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +19,7 @@ import {
   formatHeading,
   isDataStale
 } from '../../utils/formatters';
-import { RADAR_COLORS, getAltitudeColor } from '../../utils/constants';
+import { API_CONFIG, RADAR_COLORS, getAltitudeColor } from '../../utils/constants';
 
 /**
  * Creates a rotated aircraft icon as SVG
@@ -157,14 +159,14 @@ const popupStyles = {
  * @param {Array} props.trailPositions - Array of past positions for trail
  * @returns {JSX.Element} Marker with popup
  */
-const AircraftMarker = ({ flight, isSelected, onClick }) => {
+const AircraftMarker = ({ flight, isSelected, onClick, trailPositions }) => {
   const { t } = useTranslation();
 
   // Get airline info
   const airline = getAirlineFromCallsign(flight.callsign);
 
   // Check if data is stale
-  const stale = isDataStale(flight.lastContact);
+  const stale = isDataStale(flight.timePosition);
 
   // Create icon with altitude-based coloring
   const icon = createAircraftIcon(
@@ -175,82 +177,124 @@ const AircraftMarker = ({ flight, isSelected, onClick }) => {
     flight.baroAltitude
   );
 
-  // Position for marker
-  const position = [flight.latitude, flight.longitude];
+  // Leaflet owns the display position after mount. Move only between reports,
+  // never beyond the latest fix or across a gap in reception.
+  const { latitude, longitude } = flight;
+  const [initialPosition] = useState([latitude, longitude]);
+  const markerRef = useRef(null);
+  const tipRef = useRef(null);
+  const previous = trailPositions.at(-2);
+  const gap = flight.timePosition * 1000 - previous?.timestamp;
+
+  useEffect(() => {
+    const marker = markerRef.current;
+    const start = marker.getLatLng();
+    const end = L.latLng(latitude, longitude);
+    if (start.equals(end)) return;
+    if (!previous || stale || gap > 3 * API_CONFIG.refreshInterval ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      marker.setLatLng(end);
+      return;
+    }
+
+    const started = performance.now();
+    let frame;
+    const move = now => {
+      const t = Math.min(1, Math.max(0, (now - started) / API_CONFIG.refreshInterval));
+      const point = [
+        start.lat + t * (end.lat - start.lat),
+        start.lng + t * (end.lng - start.lng)
+      ];
+      marker.setLatLng(point);
+      tipRef.current?.setLatLngs([previous, point]);
+      if (t < 1) frame = requestAnimationFrame(move);
+    };
+    frame = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(frame);
+  }, [latitude, longitude, gap, previous, stale]);
 
   return (
-    <Marker
-      position={position}
-      icon={icon}
-      eventHandlers={{
-        click: onClick
-      }}
-    >
-      <Popup>
-        <div style={popupStyles.container}>
-          {/* Header with callsign and airline */}
-          <div style={popupStyles.header}>
-            <div style={popupStyles.callsign}>
-              <span style={popupStyles.icon}>✈</span>
-              {flight.callsign || flight.icao24?.toUpperCase()}
+    <>
+      <FlightTrail
+        positions={trailPositions}
+        altitude={flight.baroAltitude}
+        onGround={flight.onGround}
+        tipRef={tipRef}
+      />
+      <Marker
+        ref={markerRef}
+        position={initialPosition}
+        icon={icon}
+        eventHandlers={{
+          click: onClick
+        }}
+      >
+        <Popup>
+          <div style={popupStyles.container}>
+            {/* Header with callsign and airline */}
+            <div style={popupStyles.header}>
+              <div style={popupStyles.callsign}>
+                <span style={popupStyles.icon}>✈</span>
+                {flight.callsign || flight.icao24?.toUpperCase()}
+              </div>
+              <div style={popupStyles.airline}>
+                {airline.name}
+                {airline.country !== 'Unknown' && ` (${airline.country})`}
+              </div>
             </div>
-            <div style={popupStyles.airline}>
-              {airline.name}
-              {airline.country !== 'Unknown' && ` (${airline.country})`}
+
+            {/* Data grid */}
+            <div style={popupStyles.dataGrid}>
+              {/* Altitude */}
+              <span style={popupStyles.label}>{t('flightCard.altitude')}</span>
+              <span style={popupStyles.value}>
+                {flight.onGround ? 'GND' : `${metersToFeet(flight.baroAltitude)} ft`}
+              </span>
+
+              {/* Speed */}
+              <span style={popupStyles.label}>{t('flightCard.speed')}</span>
+              <span style={popupStyles.value}>
+                {msToKnots(flight.velocity)} kts
+              </span>
+
+              {/* Heading */}
+              <span style={popupStyles.label}>{t('flightCard.heading')}</span>
+              <span style={popupStyles.value}>
+                {formatHeading(flight.trueTrack)}
+              </span>
+
+              {/* Vertical rate */}
+              <span style={popupStyles.label}>Vert. Rate</span>
+              <span style={popupStyles.value}>
+                {msToFtMin(flight.verticalRate)} ft/min
+              </span>
+
+              {/* Country of origin */}
+              <span style={popupStyles.label}>Origin</span>
+              <span style={popupStyles.value}>
+                {flight.originCountry || 'N/A'}
+              </span>
+
+              {/* Squawk code if available */}
+              {flight.squawk && (
+                <>
+                  <span style={popupStyles.label}>Squawk</span>
+                  <span style={popupStyles.value}>
+                    {flight.squawk}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {/* Footer with ICAO24 */}
+            <div style={popupStyles.footer}>
+              ICAO24: {flight.icao24?.toUpperCase()}
+              {stale && ' • DATA STALE'}
             </div>
           </div>
-
-          {/* Data grid */}
-          <div style={popupStyles.dataGrid}>
-            {/* Altitude */}
-            <span style={popupStyles.label}>{t('flightCard.altitude')}</span>
-            <span style={popupStyles.value}>
-              {flight.onGround ? 'GND' : `${metersToFeet(flight.baroAltitude)} ft`}
-            </span>
-
-            {/* Speed */}
-            <span style={popupStyles.label}>{t('flightCard.speed')}</span>
-            <span style={popupStyles.value}>
-              {msToKnots(flight.velocity)} kts
-            </span>
-
-            {/* Heading */}
-            <span style={popupStyles.label}>{t('flightCard.heading')}</span>
-            <span style={popupStyles.value}>
-              {formatHeading(flight.trueTrack)}
-            </span>
-
-            {/* Vertical rate */}
-            <span style={popupStyles.label}>Vert. Rate</span>
-            <span style={popupStyles.value}>
-              {msToFtMin(flight.verticalRate)} ft/min
-            </span>
-
-            {/* Country of origin */}
-            <span style={popupStyles.label}>Origin</span>
-            <span style={popupStyles.value}>
-              {flight.originCountry || 'N/A'}
-            </span>
-
-            {/* Squawk code if available */}
-            {flight.squawk && (
-              <>
-                <span style={popupStyles.label}>Squawk</span>
-                <span style={popupStyles.value}>
-                  {flight.squawk}
-                </span>
-              </>
-            )}
-          </div>
-
-          {/* Footer with ICAO24 */}
-          <div style={popupStyles.footer}>
-            ICAO24: {flight.icao24?.toUpperCase()}
-            {stale && ' • DATA STALE'}
-          </div>
-        </div>
-      </Popup>
-    </Marker>
+        </Popup>
+      </Marker>
+    </>
   );
 };
 

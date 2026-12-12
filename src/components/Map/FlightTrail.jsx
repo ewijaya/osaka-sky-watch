@@ -17,7 +17,7 @@ import { TRAIL_CONFIG, getAltitudeColor } from '../../utils/constants';
  * @param {boolean} props.onGround - Whether aircraft is on ground
  * @returns {JSX.Element|null} Polyline trail or null if not enough positions
  */
-const FlightTrail = ({ positions, altitude, onGround }) => {
+const FlightTrail = ({ positions, altitude, onGround, tipRef }) => {
   // Need at least 2 positions to draw a line
   if (!positions || positions.length < 2) {
     return null;
@@ -44,6 +44,7 @@ const FlightTrail = ({ positions, altitude, onGround }) => {
       {latLngs.slice(0, -1).map((pos, index) => (
         <Polyline
           key={index}
+          ref={index === latLngs.length - 2 ? tipRef : null}
           positions={[pos, latLngs[index + 1]]}
           pathOptions={{
             color: trailColor,
